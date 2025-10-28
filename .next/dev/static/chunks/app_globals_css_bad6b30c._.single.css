@@ -1,0 +1,165 @@
+/* [project]/app/globals.css [app-client] (css) */
+@tailwind base;
+
+@tailwind components;
+
+@tailwind utilities;
+
+@custom-variant dark (& :is(. dark * ));
+
+:root {
+  --background: #fcfcfc;
+  --foreground: #0b0b0b;
+  --card: #fcfcfc;
+  --card-foreground: #0b0b0b;
+  --popover: #fcfcfc;
+  --popover-foreground: #0b0b0b;
+  --primary: #0b0b0b;
+  --primary-foreground: #fcfcfc;
+  --secondary: #f2f2f2;
+  --secondary-foreground: #0b0b0b;
+  --muted: #f2f2f2;
+  --muted-foreground: #636363;
+  --accent: #f2f2f2;
+  --accent-foreground: #0b0b0b;
+  --destructive: #e40014;
+  --destructive-foreground: #fcfcfc;
+  --border: #dedede;
+  --input: #dedede;
+  --ring: #0b0b0b;
+  --chart-1: #f05100;
+  --chart-2: #009588;
+  --chart-3: #104e64;
+  --chart-4: #fcbb00;
+  --chart-5: #f99c00;
+  --radius: 0rem;
+  --sidebar: #fcfcfc;
+  --sidebar-foreground: #0b0b0b;
+  --sidebar-primary: #0b0b0b;
+  --sidebar-primary-foreground: #fcfcfc;
+  --sidebar-accent: #f2f2f2;
+  --sidebar-accent-foreground: #0b0b0b;
+  --sidebar-border: #dedede;
+  --sidebar-ring: #0b0b0b;
+}
+
+@supports (color: lab(0% 0 0)) {
+  :root {
+    --background: lab(98.84% 0 0);
+    --foreground: lab(3.04863% 0 0);
+    --card: lab(98.84% 0 0);
+    --card-foreground: lab(3.04863% 0 0);
+    --popover: lab(98.84% 0 0);
+    --popover-foreground: lab(3.04863% 0 0);
+    --primary: lab(3.04863% 0 0);
+    --primary-foreground: lab(98.84% 0 0);
+    --secondary: lab(95.36% .0000596046 0);
+    --secondary-foreground: lab(3.04863% 0 0);
+    --muted: lab(95.36% .0000596046 0);
+    --muted-foreground: lab(42% 0 0);
+    --accent: lab(95.36% .0000596046 0);
+    --accent-foreground: lab(3.04863% 0 0);
+    --destructive: lab(48.4493% 77.4328 61.5452);
+    --destructive-foreground: lab(98.84% 0 0);
+    --border: lab(88.4% 0 .0000119209);
+    --input: lab(88.4% 0 .0000119209);
+    --ring: lab(3.04863% 0 0);
+    --chart-1: lab(57.1026% 64.2584 89.8886);
+    --chart-2: lab(55.0223% -41.0774 -3.90277);
+    --chart-3: lab(30.372% -13.1853 -18.7887);
+    --chart-4: lab(80.1641% 16.6016 99.2089);
+    --chart-5: lab(72.7183% 31.8672 97.9407);
+    --sidebar: lab(98.84% 0 0);
+    --sidebar-foreground: lab(3.04863% 0 0);
+    --sidebar-primary: lab(3.04863% 0 0);
+    --sidebar-primary-foreground: lab(98.84% 0 0);
+    --sidebar-accent: lab(95.36% .0000596046 0);
+    --sidebar-accent-foreground: lab(3.04863% 0 0);
+    --sidebar-border: lab(88.4% 0 .0000119209);
+    --sidebar-ring: lab(3.04863% 0 0);
+  }
+}
+
+.dark {
+  --background: #0b0b0b;
+  --foreground: #fcfcfc;
+  --card: #0b0b0b;
+  --card-foreground: #fcfcfc;
+  --popover: #0b0b0b;
+  --popover-foreground: #fcfcfc;
+  --primary: #fcfcfc;
+  --primary-foreground: #0b0b0b;
+  --secondary: #222;
+  --secondary-foreground: #fcfcfc;
+  --muted: #222;
+  --muted-foreground: gray;
+  --accent: #222;
+  --accent-foreground: #fcfcfc;
+  --destructive: #82181a;
+  --destructive-foreground: #fcfcfc;
+  --border: #222;
+  --input: #222;
+  --ring: gray;
+  --chart-1: #1447e6;
+  --chart-2: #00bb7f;
+  --chart-3: #f99c00;
+  --chart-4: #ac4bff;
+  --chart-5: #ff2357;
+  --sidebar: #0b0b0b;
+  --sidebar-foreground: #fcfcfc;
+  --sidebar-primary: #1447e6;
+  --sidebar-primary-foreground: #fcfcfc;
+  --sidebar-accent: #222;
+  --sidebar-accent-foreground: #fcfcfc;
+  --sidebar-border: #222;
+  --sidebar-ring: gray;
+}
+
+@supports (color: lab(0% 0 0)) {
+  .dark {
+    --background: lab(3.04863% 0 0);
+    --foreground: lab(98.84% 0 0);
+    --card: lab(3.04863% 0 0);
+    --card-foreground: lab(98.84% 0 0);
+    --popover: lab(3.04863% 0 0);
+    --popover-foreground: lab(98.84% 0 0);
+    --primary: lab(98.84% 0 0);
+    --primary-foreground: lab(3.04863% 0 0);
+    --secondary: lab(13% 0 0);
+    --secondary-foreground: lab(98.84% 0 0);
+    --muted: lab(13% 0 0);
+    --muted-foreground: lab(53.6% 0 0);
+    --accent: lab(13% 0 0);
+    --accent-foreground: lab(98.84% 0 0);
+    --destructive: lab(28.5139% 44.5539 29.0463);
+    --destructive-foreground: lab(98.84% 0 0);
+    --border: lab(13% 0 0);
+    --input: lab(13% 0 0);
+    --ring: lab(53.6% 0 0);
+    --chart-1: lab(36.9089% 35.0961 -85.6872);
+    --chart-2: lab(66.9756% -58.27 19.5419);
+    --chart-3: lab(72.7183% 31.8672 97.9407);
+    --chart-4: lab(52.0183% 66.11 -78.2316);
+    --chart-5: lab(56.101% 79.4329 31.4532);
+    --sidebar: lab(3.04863% 0 0);
+    --sidebar-foreground: lab(98.84% 0 0);
+    --sidebar-primary: lab(36.9089% 35.0961 -85.6872);
+    --sidebar-primary-foreground: lab(98.84% 0 0);
+    --sidebar-accent: lab(13% 0 0);
+    --sidebar-accent-foreground: lab(98.84% 0 0);
+    --sidebar-border: lab(13% 0 0);
+    --sidebar-ring: lab(53.6% 0 0);
+  }
+}
+
+@theme inline {
+  --font-sans: "Geist", "Geist Fallback"; --font-mono: "Geist Mono", "Geist Mono Fallback"; --color-background: var(--background) ; --color-foreground: var(--foreground) ; --color-card: var(--card) ; --color-card-foreground: var(--card-foreground) ; --color-popover: var(--popover) ; --color-popover-foreground: var(--popover-foreground) ; --color-primary: var(--primary) ; --color-primary-foreground: var(--primary-foreground) ; --color-secondary: var(--secondary) ; --color-secondary-foreground: var(--secondary-foreground) ; --color-muted: var(--muted) ; --color-muted-foreground: var(--muted-foreground) ; --color-accent: var(--accent) ; --color-accent-foreground: var(--accent-foreground) ; --color-destructive: var(--destructive) ; --color-destructive-foreground: var(--destructive-foreground) ; --color-border: var(--border) ; --color-input: var(--input) ; --color-ring: var(--ring) ; --color-chart-1: var(--chart-1) ; --color-chart-2: var(--chart-2) ; --color-chart-3: var(--chart-3) ; --color-chart-4: var(--chart-4) ; --color-chart-5: var(--chart-5) ; --radius-sm: calc(var(--radius)  - 4px) ; --radius-md: calc(var(--radius)  - 2px) ; --radius-lg: var(--radius) ; --radius-xl: calc(var(--radius)  + 4px) ; --color-sidebar: var(--sidebar) ; --color-sidebar-foreground: var(--sidebar-foreground) ; --color-sidebar-primary: var(--sidebar-primary) ; --color-sidebar-primary-foreground: var(--sidebar-primary-foreground) ; --color-sidebar-accent: var(--sidebar-accent) ; --color-sidebar-accent-foreground: var(--sidebar-accent-foreground) ; --color-sidebar-border: var(--sidebar-border) ; --color-sidebar-ring: var(--sidebar-ring) ;
+}
+
+@layer base {
+  @apply border-border outline-ring / 50;
+
+  @apply bg-background text-foreground;
+}
+
+/*# sourceMappingURL=app_globals_css_bad6b30c._.single.css.map*/
