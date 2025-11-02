@@ -9,6 +9,9 @@ export const metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
+      <head>
+        <link rel="stylesheet" href="https://use.typekit.net/abo7eot.css" />
+      </head>
       <body className="bg-background text-foreground">
         {children}
       </body>

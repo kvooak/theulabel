@@ -8,7 +8,12 @@ export default {
     "./src/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      fontFamily: {
+        serif: ['var(--font-serif)', 'serif'],
+        sans: ['var(--font-good-sans)', 'sans-serif'],
+      },
+    },
   },
   plugins: [
     require('tw-animate-css'),

@@ -34,8 +34,8 @@ export function ProductCard({ product }: { product: Product }) {
         )}
       </div>
       <div className="p-4">
-        <h3 className="text-sm font-light mb-1">{product.name}</h3>
-        <p className="text-sm text-muted-foreground">${product.price}</p>
+        <h3 className="text-xl font-light mb-1">{product.name}</h3>
+        <p className="text-md text-muted-foreground">${product.price}</p>
       </div>
     </div>
   )

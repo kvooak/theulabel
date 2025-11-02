@@ -96,7 +96,7 @@ const products = [
     {
         id: 1,
         name: "Cowl Neck Halter Top",
-        price: 295,
+        price: 295_000,
         image: "/fashion-model-wearing-light-blue-cowl-neck-halter-.jpg",
         badge: null
     },
