@@ -11,8 +11,11 @@ export function ShopHeader() {
   return (
     <header>
       {/* Top announcement bar */}
-      <div className="bg-foreground text-background py-2 text-center text-sm">
-        <p>Come shop with us in Brooklyn, New York. Book your appointment today by following the link →</p>
+      <div className="bg-background text-foreground py-[10.5px] text-center text-xs italic">
+        <p>New Drop coming soon.</p>
+      </div>
+      <div className="bg-foreground text-background py-[10.5px] text-center text-xs italic">
+        <p>Come shop with us in HCMC, Vietnam. Book your appointment today by following the link →</p>
       </div>
 
       {/* Main navigation */}
@@ -64,11 +67,11 @@ export function ShopHeader() {
 
           <div className="flex items-center gap-4">
             <Button variant="ghost" size="sm" className="flex items-center gap-1">
-              <ShoppingBag className="h-4 w-4" />
+              <ShoppingBag className="h-4 w-4"/>
               <span className="text-xs">BAG 00</span>
             </Button>
             <div className="relative">
-              <Input type="search" placeholder="SEARCH" className="w-48 pr-10 border-foreground/20" />
+              <Input type="search" placeholder="SEARCH" className="w-48 pr-10 border-foreground/20"/>
               <Button variant="ghost" size="icon" className="absolute right-0 top-0 h-full">
                 <span className="text-xs">ENTER</span>
               </Button>
@@ -77,12 +80,12 @@ export function ShopHeader() {
         </div>
 
         {/* Filter bar */}
-        <div className="py-4">
-          <div className="flex items-center gap-2">
-            <span className="text-xs">SIZE:</span>
+        <div className="py-8">
+          <div className="flex items-center gap-5">
+            <span className="text-sm">SIZE:</span>
             <Select defaultValue="all">
-              <SelectTrigger className="text-xs px-1">
-                <SelectValue />
+              <SelectTrigger className="data-[size=default]:h-5 gap-4 border-black text-xs px-1">
+                <SelectValue/>
               </SelectTrigger>
               <SelectContent>
                 <SelectItem className="text-xs" value="all">ALL</SelectItem>

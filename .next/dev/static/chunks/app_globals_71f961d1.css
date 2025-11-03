@@ -491,11 +491,6 @@
     aspect-ratio: 3 / 4;
   }
 
-  .size-2 {
-    width: calc(var(--spacing) * 2);
-    height: calc(var(--spacing) * 2);
-  }
-
   .size-3\.5 {
     width: calc(var(--spacing) * 3.5);
     height: calc(var(--spacing) * 3.5);
@@ -535,10 +530,6 @@
 
   .h-4 {
     height: calc(var(--spacing) * 4);
-  }
-
-  .h-6 {
-    height: calc(var(--spacing) * 6);
   }
 
   .h-8 {
@@ -587,10 +578,6 @@
 
   .w-4 {
     width: calc(var(--spacing) * 4);
-  }
-
-  .w-32 {
-    width: calc(var(--spacing) * 32);
   }
 
   .w-48 {
@@ -698,24 +685,16 @@
     gap: calc(var(--spacing) * 2);
   }
 
-  .gap-3 {
-    gap: calc(var(--spacing) * 3);
-  }
-
   .gap-4 {
     gap: calc(var(--spacing) * 4);
   }
 
+  .gap-5 {
+    gap: calc(var(--spacing) * 5);
+  }
+
   .gap-8 {
     gap: calc(var(--spacing) * 8);
-  }
-
-  .gap-10 {
-    gap: calc(var(--spacing) * 10);
-  }
-
-  .gap-20 {
-    gap: calc(var(--spacing) * 20);
   }
 
   .gap-25 {
@@ -761,18 +740,8 @@
     border-width: 1px;
   }
 
-  .border-t {
-    border-top-style: var(--tw-border-style);
-    border-top-width: 1px;
-  }
-
-  .border-b {
-    border-bottom-style: var(--tw-border-style);
-    border-bottom-width: 1px;
-  }
-
-  .border-border {
-    border-color: var(--border);
+  .border-black {
+    border-color: var(--color-black);
   }
 
   .border-foreground\/20 {
@@ -843,10 +812,6 @@
     padding: calc(var(--spacing) * 4);
   }
 
-  .px-0 {
-    padding-inline: calc(var(--spacing) * 0);
-  }
-
   .px-1 {
     padding-inline: calc(var(--spacing) * 1);
   }
@@ -867,10 +832,6 @@
     padding-inline: calc(var(--spacing) * 6);
   }
 
-  .py-0 {
-    padding-block: calc(var(--spacing) * 0);
-  }
-
   .py-1 {
     padding-block: calc(var(--spacing) * 1);
   }
@@ -883,12 +844,32 @@
     padding-block: calc(var(--spacing) * 2);
   }
 
+  .py-3 {
+    padding-block: calc(var(--spacing) * 3);
+  }
+
   .py-4 {
     padding-block: calc(var(--spacing) * 4);
   }
 
   .py-8 {
     padding-block: calc(var(--spacing) * 8);
+  }
+
+  .py-\[10\.5px\] {
+    padding-block: 10.5px;
+  }
+
+  .py-\[10px\] {
+    padding-block: 10px;
+  }
+
+  .py-\[11px\] {
+    padding-block: 11px;
+  }
+
+  .py-\[20px\] {
+    padding-block: 20px;
   }
 
   .pr-8 {
@@ -955,10 +936,6 @@
     color: var(--background);
   }
 
-  .text-black {
-    color: var(--color-black);
-  }
-
   .text-foreground {
     color: var(--foreground);
   }
@@ -987,12 +964,12 @@
     color: var(--color-white);
   }
 
-  .underline-offset-4 {
-    text-underline-offset: 4px;
+  .italic {
+    font-style: italic;
   }
 
-  .opacity-50 {
-    opacity: .5;
+  .underline-offset-4 {
+    text-underline-offset: 4px;
   }
 
   .shadow {
@@ -1347,6 +1324,10 @@
     --tw-enter-translate-y: calc(2 * var(--spacing));
   }
 
+  .data-\[size\=default\]\:h-5[data-size="default"] {
+    height: calc(var(--spacing) * 5);
+  }
+
   .data-\[size\=default\]\:h-9[data-size="default"] {
     height: calc(var(--spacing) * 9);
   }
@@ -1686,7 +1667,7 @@
   --font-good-sans: "good-sans-regular", sans-serif;
   --font-serif: "adobe-garamond-pro", serif;
   --background: #fcfbf5;
-  --foreground: 36, 30, 22;
+  --foreground: #0b0b0b;
   --card: #fcfcfc;
   --card-foreground: #0b0b0b;
   --popover: #fcfcfc;
@@ -1722,6 +1703,7 @@
 
 @supports (color: lab(0% 0 0)) {
   :root {
+    --foreground: lab(3.04863% 0 0);
     --card: lab(98.84% 0 0);
     --card-foreground: lab(3.04863% 0 0);
     --popover: lab(98.84% 0 0);
