@@ -3,9 +3,20 @@
 import { ShoppingBag, Menu } from "lucide-react"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList } from "@/components/ui/navigation-menu"
-import { Sheet, SheetContent, SheetHeader, SheetTrigger } from "@/components/ui/sheet"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+import {
+  NavigationMenu,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+} from "@/components/ui/navigation-menu"
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 import Link from "next/link"
 import { cn } from "@/lib/utils"
 
@@ -58,34 +69,50 @@ export function ShopHeader() {
                   </Button>
                 </SheetTrigger>
 
-                {/* ✅ Custom slide panel (full width, below header, transparent overlay) */}
+                {/* ✅ Custom mobile sheet: full width, transparent overlay, search at top */}
                 <SheetContent
                   side="left"
                   className={cn(
-                    "w-full border-none shadow-none p-6",
-                    "mt-[calc(var(--header-height,140px))]", // leave header visible
+                    "w-full border-none shadow-none px-8 py-4",
+                    "mt-[calc(var(--header-height,140px))]",
                     "h-[calc(100vh-var(--header-height,140px))]",
                     "animate-slide-in-left data-[state=closed]:animate-slide-out-left",
-                    "duration-[150ms]",
-                    "bg-background" // solid background for the panel itself
+                    "bg-background"
                   )}
-                  // hide overlay mask
-                  style={{
-                    '--radix-overlay-background': 'transparent',
-                  } as React.CSSProperties}
                 >
-                  <SheetHeader className="mb-6">
-                    <h2 className="text-sm font-medium tracking-wider">THE U LABEL</h2>
-                    <span className="text-xs text-muted-foreground">VIETNAM</span>
-                  </SheetHeader>
-                  <nav className="mt-6 flex flex-col gap-4">
+                  {/* Search bar inside the sheet */}
+                  <div className="relative pt-0 mt-0 mb-12">
+                    <Input
+                      id="mobile-search"
+                      type="search"
+                      placeholder=" "
+                      className="peer w-full h-12 rounded-4xl bg-background text-foreground text-sm border border-black pl-4 pr-[5rem] outline-none appearance-none transition-[box-shadow] duration-[var(--duration-short)] ease-in-out [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
+                    />
+                    <label
+                      htmlFor="mobile-search"
+                      className="absolute left-5 text-[10px] text-foreground pointer-events-none transition-all duration-200 ease-in-out top-1/2 -translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-[10px]"
+                    >
+                      SEARCH
+                    </label>
+                    <Button
+                      type="submit"
+                      variant="link"
+                      aria-label="Search"
+                      className="absolute right-1 top-[6px] flex items-center justify-start text-[10px]"
+                    >
+                      ENTER →
+                    </Button>
+                  </div>
+
+                  {/* Nav items */}
+                  <nav className="flex flex-col gap-3">
                     {navItems.map((label) => (
                       <Link
                         key={label}
                         href="#"
                         className={cn(
                           buttonVariants({ variant: "link" }),
-                          "text-base justify-start px-0"
+                          "text-4xl font-bold text-balance justify-start px-0"
                         )}
                       >
                         {label}
@@ -105,7 +132,7 @@ export function ShopHeader() {
             </h1>
           </div>
 
-          {/* Right: Search + Bag */}
+          {/* Right: Search + Bag (hidden on mobile) */}
           <div className="flex items-center gap-4 md:gap-8">
             <Button variant="outline" size="sm" className="flex items-center gap-1">
               <ShoppingBag className="h-4 w-4" />
@@ -121,7 +148,7 @@ export function ShopHeader() {
               />
               <label
                 htmlFor="search-input"
-                className="absolute left-4 text-xs text-foreground pointer-events-none transition-all duration-200 ease-in-out top-1/2 -translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-[2px]"
+                className="absolute left-5 text-xs text-foreground pointer-events-none transition-all duration-200 ease-in-out top-1/2 -translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-[10px]"
               >
                 SEARCH
               </label>
@@ -129,7 +156,7 @@ export function ShopHeader() {
                 type="submit"
                 variant="link"
                 aria-label="Search"
-                className="absolute right-1 top-[4px] flex items-center justify-start text-xs"
+                className="absolute right-1 top-[5.5px] flex items-center justify-start text-xs"
               >
                 ENTER →
               </Button>
