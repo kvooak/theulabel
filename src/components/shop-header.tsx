@@ -41,7 +41,7 @@ export function ShopHeader() {
           <div className="flex items-center">
             {/* Desktop navigation */}
             <NavigationMenu className="hidden md:block">
-              <NavigationMenuList className="justify-between">
+              <NavigationMenuList className="gap-1 lg:gap-15 justify-between">
                 {navItems.map((label) => (
                   <NavigationMenuItem className="flex-1 text-center" key={label}>
                     <NavigationMenuLink asChild>
@@ -139,19 +139,19 @@ export function ShopHeader() {
             </h1>
           </div>
 
-          {/* Right: Search + Bag (hidden on mobile) */}
-          <div className="flex items-center gap-4 md:gap-8">
-            <Button variant="outline" size="sm" className="flex items-center gap-1">
+          {/* Right: Bag + Search (search is hidden on mobile) */}
+          <div className="flex items-center gap-1 lg:gap-8 lg:pr-18">
+            <Button variant="outline" size="sm" className="relative flex items-center gap-1">
               <ShoppingBag className="h-4 w-4" />
               <span className="text-xs">BAG 00</span>
             </Button>
 
-            <div className="relative hidden sm:flex w-52 md:w-68">
+            <div className="relative hidden md:flex md:w-50 lg:w-80">
               <Input
                 id="search-input"
                 type="search"
                 placeholder=" "
-                className="peer w-full h-10 md:h-12 rounded-3xl bg-background text-foreground text-sm border border-black pl-4 pr-[5rem] outline-none appearance-none transition-[box-shadow] duration-[var(--duration-short)] ease-in-out [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
+                className="peer w-full h-10 md:h-13 rounded-4xl bg-background text-foreground text-sm border border-black pl-4 pr-[2rem] lg:pr-[5rem] outline-none appearance-none transition-[box-shadow] duration-[var(--duration-short)] ease-in-out [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
               />
               <label
                 htmlFor="search-input"
@@ -163,9 +163,10 @@ export function ShopHeader() {
                 type="submit"
                 variant="link"
                 aria-label="Search"
-                className="absolute right-1 top-[5.5px] flex items-center justify-start text-xs"
+                className="absolute right-1 top-[7px] flex items-center justify-start text-xs"
               >
-                ENTER →
+                <span className="hidden lg:block">ENTER</span>
+                <span>→</span>
               </Button>
             </div>
           </div>
