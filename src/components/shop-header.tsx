@@ -16,7 +16,8 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
 } from "@/components/ui/navigation-menu"
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
+import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
+import {Sheet, SheetContent, SheetTitle, SheetTrigger} from "@/components/ui/sheet"
 import Link from "next/link"
 import { cn } from "@/lib/utils"
 
@@ -80,6 +81,12 @@ export function ShopHeader() {
                     "bg-background"
                   )}
                 >
+                  <VisuallyHidden>
+                    <SheetTitle>
+                      Mobile Menu
+                    </SheetTitle>
+                  </VisuallyHidden>
+
                   {/* Search bar inside the sheet */}
                   <div className="relative pt-0 mt-0 mb-12">
                     <Input
