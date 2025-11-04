@@ -17,10 +17,10 @@ import {
   NavigationMenuList,
 } from "@/components/ui/navigation-menu"
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
-import {Sheet, SheetContent, SheetTitle, SheetTrigger} from "@/components/ui/sheet"
-import Link from "next/link"
-import { cn } from "@/lib/utils"
-import {NavigationDropdown, ShopDropdown} from "@/components/ui/navigation-dropdown.tsx";
+import {Sheet, SheetContent, SheetTitle, SheetTrigger} from "@/components/ui/sheet";
+import Link from "next/link";
+import { cn } from "@/lib/utils";
+import { NavigationDropdown } from "@/components/ui/navigation-dropdown.tsx";
 
 export function ShopHeader() {
   const navItems = ["HOME", "SHOP", "NEW ARRIVALS"]
