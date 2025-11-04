@@ -20,6 +20,7 @@ import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import {Sheet, SheetContent, SheetTitle, SheetTrigger} from "@/components/ui/sheet"
 import Link from "next/link"
 import { cn } from "@/lib/utils"
+import {NavigationDropdown, ShopDropdown} from "@/components/ui/navigation-dropdown.tsx";
 
 export function ShopHeader() {
   const navItems = ["HOME", "SHOP", "NEW ARRIVALS"]
@@ -45,15 +46,28 @@ export function ShopHeader() {
                 {navItems.map((label) => (
                   <NavigationMenuItem className="flex-1 text-center" key={label}>
                     <NavigationMenuLink asChild>
-                      <Link
-                        href="#"
-                        className={cn(
-                          buttonVariants({ variant: "link" }),
-                          "px-4 text-xs w-full justify-center"
-                        )}
-                      >
-                        {label}
-                      </Link>
+                      {
+                        label === 'SHOP' ? (
+                          <NavigationDropdown
+                            label={label}
+                            items={[
+                              { label: "VIEW ALL", href: "#" },
+                              { label: "TOPS", href: "#" },
+                              { label: "BOTTOMS", href: "#" },
+                            ]}
+                          />
+                        ) : (
+                          <Link
+                            href="#"
+                            className={cn(
+                              buttonVariants({ variant: "link" }),
+                              "px-4 text-xs w-full justify-center"
+                            )}
+                          >
+                            {label}
+                          </Link>
+                        )
+                      }
                     </NavigationMenuLink>
                   </NavigationMenuItem>
                 ))}
