@@ -19,6 +19,7 @@ import {
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import {Sheet, SheetContent, SheetTitle, SheetTrigger} from "@/components/ui/sheet";
 import Link from "next/link";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { NavigationDropdown } from "@/components/ui/navigation-dropdown.tsx";
 
@@ -146,11 +147,14 @@ export function ShopHeader() {
           </div>
 
           {/* Center: Brand */}
-          <div className="absolute left-1/2 -translate-x-1/2 text-center">
-            <h1 className="text-xl font-light tracking-wider">
-              THE U LABEL
-              <span className="block text-xs text-center mt-0.5">VIETNAM</span>
-            </h1>
+          <div className="absolute left-1/2 -translate-x-1/2 text-center pt-3">
+            <Image
+              src="/logo.svg"
+              alt="The U Label Vietnam"
+              width={300}
+              height={300}
+              priority
+            /> 
           </div>
 
           {/* Right: Bag + Search (search is hidden on mobile) */}
