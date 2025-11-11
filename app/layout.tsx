@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import React, { ReactNode } from 'react';
 import './globals.css';
 
 export const metadata = {
@@ -11,6 +11,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <link rel="stylesheet" href="https://use.typekit.net/abo7eot.css" />
+        <title>THE U LABEL SHOP</title>
       </head>
       <body className="bg-background text-foreground">
         {children}
