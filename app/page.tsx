@@ -1,3 +1,4 @@
+import React from "react";
 import { ShopHeader } from "@/components/shop-header";
 import { ProductGrid } from "@/components/product-grid";
 
