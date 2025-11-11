@@ -50,6 +50,7 @@ export function ShopHeader() {
                       {
                         label === 'SHOP' ? (
                           <NavigationDropdown
+                            contentClassName="shadow-none border-none bg-[color-mix(in srgb, var(--bg-background) 80%, transparent)] w-[133px]" 
                             label={label}
                             items={[
                               { label: "VIEW ALL", href: "#" },
