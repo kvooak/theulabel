@@ -27,7 +27,9 @@ export class ShopifyStorefrontClient {
   private client: GraphQLClient;
 
   constructor() {
+    // @ts-ignore
     const domain = process.env.SHOPIFY_STORE_DOMAIN;
+    // @ts-ignore
     const token = process.env.SHOPIFY_STOREFRONT_TOKEN;
 
     if (!domain) throw new Error("Missing SHOPIFY_STORE_DOMAIN");

@@ -15,6 +15,18 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+export function formatPrice(value: string | number): string {
+  // Convert to number safely
+  const num = typeof value === "string" ? parseFloat(value) : value;
+
+  if (isNaN(num)) return "0";
+
+  // Format with commas
+  return num.toLocaleString("en-US", {
+    maximumFractionDigits: 0,
+  });
+}
+
 // ------------------------
 //  Image Mappers
 // ------------------------

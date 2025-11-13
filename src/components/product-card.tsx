@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { cn } from "@/lib/utils.ts";
+import { cn, formatPrice } from "@/lib/utils.ts";
 import { type Product } from "@/types/shopify.ts";
 
 export function ProductCard({ product }: { product: Product }) {
@@ -19,7 +19,7 @@ export function ProductCard({ product }: { product: Product }) {
       onMouseLeave={() => setIsHovered(false)}
     >
       <div
-        className="w-full block aspect-[1/1.8] relative transition-opacity duration-300 ease-out border border-transparent hover:border-[var(--foreground)] overflow-hidden">
+        className="w-full block aspect-[1/1.8] relative transition-opacity duration-500 ease-out border-2 border-transparent hover:border-[var(--foreground)] overflow-hidden">
         {/* Base image */}
         <Image
           src={baseImage}
@@ -34,7 +34,7 @@ export function ProductCard({ product }: { product: Product }) {
           alt={product.title}
           fill
           className={cn(
-            "absolute inset-0 object-cover transition-opacity duration-300 ease-out",
+            "absolute inset-0 object-cover transition-opacity duration-500 ease-out",
             isHovered ? "opacity-100 scale-105" : "opacity-0 scale-100",
           )}
         />
@@ -51,7 +51,7 @@ export function ProductCard({ product }: { product: Product }) {
         className="absolute bottom-0 left-0 w-full bg-none px-4 py-3 translate-y-2 opacity-0 transition-all duration-300 ease-out group-hover:-translate-y-3 group-hover:opacity-100 hidden md:block">
         <div className="flex items-center justify-between">
           <h3 className="text-2xl font-serif tracking-wide">{product.title}</h3>
-          <p className="text-xs font-good-sans underline-offset-5 underline">{product.variants[0].currency}{product.variants[0].price}</p>
+          <p className="text-xs font-good-sans underline-offset-5 underline">{product.variants[0].currency}{formatPrice(product.variants[0].price)}</p>
         </div>
       </div>
 
@@ -62,7 +62,7 @@ export function ProductCard({ product }: { product: Product }) {
         </h3>
         <p
           className="text-[8px] lg:text-xs font-good-sans underline-offset-2 lg:underline-offset-5 underline leading-none">
-          {product.variants[0].currency}{product.variants[0].price}
+          {product.variants[0].currency}{formatPrice(product.variants[0].price)}
         </p>
       </div>
     </div>
