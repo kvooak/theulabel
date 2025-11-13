@@ -1,6 +1,27 @@
 import { GraphQLClient, gql } from "graphql-request";
-import { type ShopifyProductResponse, type Product } from "@/types/shopify";
-import { mapProduct } from "@/lib/utils.ts";
+import { mapProduct } from "@/lib/utils";
+import type { Product, ShopifyProductResponse } from "@/types/shopify";
+
+type PaginationArgs = {
+  limit?: number;
+  cursor?: string | null;
+};
+
+type PaginatedResult<T> = {
+  items: T[];
+  nextCursor: string | null;
+  hasNextPage: boolean;
+};
+
+export type CollectionSummary = {
+  id: string;
+  title: string;
+  description: string | null;
+};
+
+export type CollectionProductsResult = PaginatedResult<Product> & {
+  collection: CollectionSummary;
+};
 
 export class ShopifyStorefrontClient {
   private client: GraphQLClient;
@@ -23,7 +44,10 @@ export class ShopifyStorefrontClient {
     );
   }
 
-  private async request<T>(query: string, variables?: any): Promise<T> {
+  private async request<T>(
+    query: string,
+    variables?: Record<string, any>,
+  ): Promise<T> {
     try {
       return await this.client.request<T>(query, variables);
     } catch (err: any) {
@@ -33,56 +57,9 @@ export class ShopifyStorefrontClient {
   }
 
   // -------------------------------------------------------------------------
-  // Get multiple products
+  // Single product by handle
   // -------------------------------------------------------------------------
-  async getProducts(limit = 20): Promise<Product[]> {
-    const query = gql`
-      query Products($limit: Int!) {
-        products(first: $limit) {
-          nodes {
-            id
-            title
-            handle
-            description
-
-            featuredImage {
-              url
-              altText
-            }
-
-            images(first: 50) {
-              nodes {
-                url
-                altText
-              }
-            }
-
-            variants(first: 20) {
-              nodes {
-                id
-                price {
-                  amount
-                  currencyCode
-                }
-              }
-            }
-          }
-        }
-      }
-    `;
-
-    const data = await this.request<{ products: { nodes: ShopifyProductResponse[] } }>(
-      query,
-      { limit },
-    );
-
-    return data.products.nodes.map(mapProduct);
-  }
-
-  // -------------------------------------------------------------------------
-  // Get a single product by handle
-  // -------------------------------------------------------------------------
-  async getProduct(handle: string): Promise<Product | null> {
+  async getProductByHandle(handle: string): Promise<Product | null> {
     const query = gql`
       query Product($handle: String!) {
         product(handle: $handle) {
@@ -90,18 +67,14 @@ export class ShopifyStorefrontClient {
           title
           handle
           description
-          featuredMedia {
-            previewImage {
+          featuredImage {
+            url
+            altText
+          }
+          images(first: 50) {
+            nodes {
               url
               altText
-            }
-          }
-          media(first: 50) {
-            nodes {
-              previewImage {
-                url
-                altText
-              }
             }
           }
           variants(first: 20) {
@@ -117,38 +90,40 @@ export class ShopifyStorefrontClient {
       }
     `;
 
-    const data = await this.request<{ product: ShopifyProductResponse | null }>(
-      query,
-      { handle },
-    );
+    const data = await this.request<{
+      product: ShopifyProductResponse | null;
+    }>(query, { handle });
 
-    return data.product ? mapProduct(data.product) : null;
+    if (!data.product) return null;
+    return mapProduct(data.product);
   }
 
   // -------------------------------------------------------------------------
-  // Search products
+  // Paginated products
   // -------------------------------------------------------------------------
-  async searchProducts(queryText: string): Promise<Product[]> {
+  async getProducts(
+    { limit = 10, cursor = null }: PaginationArgs = {},
+  ): Promise<PaginatedResult<Product>> {
     const query = gql`
-      query Search($query: String!) {
-        products(query: $query, first: 20) {
+      query Products($limit: Int!, $cursor: String) {
+        products(first: $limit, after: $cursor) {
+          pageInfo {
+            hasNextPage
+            endCursor
+          }
           nodes {
             id
             title
             handle
             description
-            featuredMedia {
-              previewImage {
+            featuredImage {
+              url
+              altText
+            }
+            images(first: 50) {
+              nodes {
                 url
                 altText
-              }
-            }
-            media(first: 50) {
-              nodes {
-                previewImage {
-                  url
-                  altText
-                }
               }
             }
             variants(first: 20) {
@@ -165,11 +140,91 @@ export class ShopifyStorefrontClient {
       }
     `;
 
-    const data = await this.request<{ products: { nodes: ShopifyProductResponse[] } }>(
-      query,
-      { query: queryText },
-    );
+    const data = await this.request<{
+      products: {
+        pageInfo: { hasNextPage: boolean; endCursor: string | null };
+        nodes: ShopifyProductResponse[];
+      };
+    }>(query, { limit, cursor });
 
-    return data.products.nodes.map(mapProduct);
+    const { pageInfo, nodes } = data.products;
+
+    return {
+      items: nodes.map(mapProduct),
+      nextCursor: pageInfo.endCursor,
+      hasNextPage: pageInfo.hasNextPage,
+    };
+  }
+
+  // -------------------------------------------------------------------------
+  // Collection → products by handle (paginated)
+  // -------------------------------------------------------------------------
+  async getCollectionProductsByHandle(
+    handle: string,
+    { limit = 10, cursor = null }: PaginationArgs = {},
+  ): Promise<CollectionProductsResult | null> {
+    const query = gql`
+      query CollectionProducts($handle: String!, $limit: Int!, $cursor: String) {
+        collectionByHandle(handle: $handle) {
+          id
+          title
+          description
+          products(first: $limit, after: $cursor) {
+            pageInfo {
+              hasNextPage
+              endCursor
+            }
+            nodes {
+              id
+              title
+              handle
+              description
+              featuredImage {
+                url
+                altText
+              }
+              images(first: 50) {
+                nodes {
+                  url
+                  altText
+                }
+              }
+              variants(first: 20) {
+                nodes {
+                  id
+                  price {
+                    amount
+                    currencyCode
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    `;
+
+    const data = await this.request<{
+      collectionByHandle: {
+        id: string;
+        title: string;
+        description: string | null;
+        products: {
+          pageInfo: { hasNextPage: boolean; endCursor: string | null };
+          nodes: ShopifyProductResponse[];
+        };
+      } | null;
+    }>(query, { handle, limit, cursor });
+
+    if (!data.collectionByHandle) return null;
+
+    const { id, title, description, products } = data.collectionByHandle;
+
+    return {
+      collection: { id, title, description },
+      items: products.nodes.map(mapProduct),
+      nextCursor: products.pageInfo.endCursor,
+      hasNextPage: products.pageInfo.hasNextPage,
+    };
   }
 }
