@@ -7,7 +7,7 @@ const products: Array<Product> = [
     price: 295_000,
     image: "/fashion-model-wearing-light-blue-cowl-neck-halter-.jpg",
     hoverImage: "/fashion-model-wearing-white-fitted-tank-dress.jpg",
-    badge: null
+    badge: null,
   },
   {
     id: 2,
@@ -15,7 +15,7 @@ const products: Array<Product> = [
     price: 325,
     image: "/fashion-model-wearing-white-fitted-tank-dress.jpg",
     hoverImage: "/fashion-model-wearing-white-fitted-tank-dress.jpg",
-    badge: "Final Few"
+    badge: "Final Few",
   },
   {
     id: 3,
@@ -23,7 +23,7 @@ const products: Array<Product> = [
     price: 395,
     image: "/fashion-model-wearing-black-button-front-cardigan.jpg",
     hoverImage: "/fashion-model-wearing-black-button-front-cardigan.jpg",
-    badge: null
+    badge: null,
   },
   {
     id: 4,
@@ -31,7 +31,7 @@ const products: Array<Product> = [
     price: 345,
     image: "/fashion-model-wearing-black-strapless-midi-dress.jpg",
     hoverImage: "/fashion-model-wearing-black-strapless-midi-dress.jpg",
-    badge: null
+    badge: null,
   },
   {
     id: 5,
@@ -39,7 +39,7 @@ const products: Array<Product> = [
     price: 275,
     image: "/fashion-model-wearing-cream-cowl-halter-top-with-j.jpg",
     hoverImage: "/fashion-model-wearing-cream-cowl-halter-top-with-j.jpg",
-    badge: null
+    badge: null,
   },
   {
     id: 6,
@@ -47,8 +47,8 @@ const products: Array<Product> = [
     price: 285,
     image: "/fashion-model-wearing-white-tshirt-with-black-slim.jpg",
     hoverImage: "/fashion-model-wearing-white-tshirt-with-black-slim.jpg",
-    badge: "Final Few"
-  }
+    badge: "Final Few",
+  },
 ];
 
 export function ProductGrid() {

@@ -1,4 +1,11 @@
 {
   "plugins": ["prettier-plugin-tailwindcss"],
-  "eslintIntegration": true
+  "eslintIntegration": true,
+  "printWidth": 300,
+  "jsxSingleQuote": false,
+  "singleQuote": false,
+  "trailingComma": "es5",
+  "jsxBracketSameLine": false,
+  "proseWrap": "never",
+  "singleAttributePerLine": false
 }

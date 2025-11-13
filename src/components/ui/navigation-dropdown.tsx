@@ -6,7 +6,7 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuTrigger
+  DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import Link from "next/link";
 import { cn } from "@/lib/utils.ts";
@@ -26,12 +26,12 @@ interface NavDropdownProps {
 }
 
 export function NavigationDropdown({
-  label,
-  items,
-  triggerClassName,
-  contentClassName,
-  itemClassName
-}: NavDropdownProps) {
+                                     label,
+                                     items,
+                                     triggerClassName,
+                                     contentClassName,
+                                     itemClassName,
+                                   }: NavDropdownProps) {
   const [open, setOpen] = React.useState(false);
 
   return (
@@ -39,7 +39,7 @@ export function NavigationDropdown({
       <DropdownMenuTrigger
         className={cn(
           "flex items-center gap-1 text-xs uppercase py-3 ",
-          triggerClassName
+          triggerClassName,
         )}
       >
         {label} {open ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
@@ -49,7 +49,7 @@ export function NavigationDropdown({
         align="start"
         className={cn(
           "mt-2 w-48 bg-background text-foreground border border-border rounded-none shadow-md",
-          contentClassName
+          contentClassName,
         )}
       >
         {items.map((item) => (
@@ -59,7 +59,7 @@ export function NavigationDropdown({
               className={cn(
                 "block w-full text-left text-xs uppercase tracking-widest py-1.5 hover:bg-muted/40",
                 itemClassName,
-                item.className
+                item.className,
               )}
             >
               {item.label}

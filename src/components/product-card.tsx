@@ -52,9 +52,19 @@ export function ProductCard({ product }: { product: Product }) {
         )}
       </div>
 
-      <div className="p-4">
-        <h3 className="text-xl font-light mb-1">{product.name}</h3>
-        <p className="text-md text-muted-foreground">${product.price}</p>
+      {/* --- Sliding Drawer (desktop only) --- */}
+      <div
+        className="absolute bottom-0 left-0 w-full bg-background/90 backdrop-blur-sm px-4 py-3 translate-y-full opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 hidden md:block">
+        <div className="flex items-center justify-between">
+          <h3 className="text-sm font-light tracking-wide">{product.name}</h3>
+          <p className="text-sm font-medium">${product.price}</p>
+        </div>
+      </div>
+
+      {/* --- Mobile static info (always visible) --- */}
+      <div className="flex items-center justify-between p-3 md:hidden">
+        <h3 className="text-sm font-light">{product.name}</h3>
+        <p className="text-sm font-medium">${product.price}</p>
       </div>
     </div>
   );
