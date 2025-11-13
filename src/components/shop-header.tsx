@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import { ShoppingBag, Menu } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -9,13 +9,13 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
+} from "@/components/ui/select";
 import {
   NavigationMenu,
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuList,
-} from "@/components/ui/navigation-menu"
+} from "@/components/ui/navigation-menu";
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import Link from "next/link";
@@ -24,20 +24,20 @@ import { cn } from "@/lib/utils";
 import { NavigationDropdown } from "@/components/ui/navigation-dropdown.tsx";
 
 export function ShopHeader() {
-  const navItems = ["HOME", "SHOP", "NEW ARRIVALS"]
+  const navItems = ["HOME", "SHOP", "NEW ARRIVALS"];
 
   return (
     <header>
       {/* Top announcement bars */}
-      <div className="w-full bg-background text-foreground py-[10.5px] text-center text-xs italic">
+      <div className="font-good-sans w-full bg-background text-foreground py-[10.5px] text-center text-xs italic">
         <p>New Drop coming soon.</p>
       </div>
-      <div className="w-full bg-foreground text-background py-[10.5px] text-center text-xs italic">
+      <div className="font-good-sans w-full bg-foreground text-background py-[10.5px] text-center text-xs italic">
         <p>Chat with us by following the link →</p>
       </div>
 
       {/* Main navigation */}
-      <div className="container mx-auto">
+      <div className="font-good-sans container mx-auto">
         <div className="flex items-center justify-between py-4 relative">
           {/* Left: Navigation or Menu */}
           <div className="flex items-center">
@@ -48,9 +48,9 @@ export function ShopHeader() {
                   <NavigationMenuItem className="flex-1 text-center" key={label}>
                     <NavigationMenuLink asChild>
                       {
-                        label === 'SHOP' ? (
+                        label === "SHOP" ? (
                           <NavigationDropdown
-                            contentClassName="shadow-none border-none bg-[color-mix(in srgb, var(--bg-background) 80%, transparent)] w-[133px]" 
+                            contentClassName="shadow-none border-none bg-[color-mix(in srgb, var(--bg-background) 80%, transparent)] w-[133px]"
                             label={label}
                             items={[
                               { label: "VIEW ALL", href: "#" },
@@ -63,7 +63,7 @@ export function ShopHeader() {
                             href="#"
                             className={cn(
                               buttonVariants({ variant: "link" }),
-                              "px-4 text-xs w-full justify-center"
+                              "px-4 text-xs w-full justify-center",
                             )}
                           >
                             {label}
@@ -94,7 +94,7 @@ export function ShopHeader() {
                     "mt-[calc(var(--header-height,140px))]",
                     "h-[calc(100vh-var(--header-height,140px))]",
                     "animate-slide-in-left data-[state=closed]:animate-slide-out-left",
-                    "bg-background"
+                    "bg-background",
                   )}
                 >
                   <VisuallyHidden>
@@ -135,7 +135,7 @@ export function ShopHeader() {
                         href="#"
                         className={cn(
                           buttonVariants({ variant: "link" }),
-                          "text-4xl font-bold text-balance justify-start px-0"
+                          "text-4xl font-bold text-balance justify-start px-0",
                         )}
                       >
                         {label}
@@ -155,7 +155,7 @@ export function ShopHeader() {
               width={300}
               height={300}
               priority
-            /> 
+            />
           </div>
 
           {/* Right: Bag + Search (search is hidden on mobile) */}
@@ -221,5 +221,5 @@ export function ShopHeader() {
         </div>
       </div>
     </header>
-  )
+  );
 }

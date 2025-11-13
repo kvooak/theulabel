@@ -11,8 +11,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
+        "good-sans": ['var(--font-good-sans)', 'sans-serif'],
         serif: ['var(--font-serif)', 'serif'],
-        sans: ['var(--font-good-sans)', 'sans-serif'],
       },
     },
   },

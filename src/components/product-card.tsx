@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { cn } from "@/lib/utils.ts";
 
 export interface Product {
   id: number;
@@ -26,7 +27,7 @@ export function ProductCard({ product }: { product: Product }) {
       onMouseLeave={() => setIsHovered(false)}
     >
       <div
-        className="aspect-[3/4] transition-opacity duration-300 ease-out hover:border hover:border-[var(--foreground)] relative overflow-hidden">
+        className="w-full block aspect-[3/4] relative transition-opacity duration-300 ease-out hover:border hover:border-[var(--foreground)] overflow-hidden">
         {/* Base image */}
         <Image
           src={baseImage}
@@ -40,9 +41,10 @@ export function ProductCard({ product }: { product: Product }) {
           src={hoverImage}
           alt={product.name}
           fill
-          className={`absolute inset-0 object-cover transition-opacity duration-300 ease-out
-            ${isHovered ? "opacity-100 scale-105" : "opacity-0 scale-100"}
-          `}
+          className={cn(
+            "absolute inset-0 object-cover transition-opacity duration-300 ease-out",
+            isHovered ? "opacity-100 scale-105" : "opacity-0 scale-100",
+          )}
         />
 
         {product.badge && (
@@ -54,17 +56,22 @@ export function ProductCard({ product }: { product: Product }) {
 
       {/* --- Sliding Drawer (desktop only) --- */}
       <div
-        className="absolute bottom-0 left-0 w-full bg-background/90 backdrop-blur-sm px-4 py-3 translate-y-full opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 hidden md:block">
+        className="absolute bottom-0 left-0 w-full bg-none px-4 py-3 translate-y-2 opacity-0 transition-all duration-300 ease-out group-hover:-translate-y-3 group-hover:opacity-100 hidden md:block">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-light tracking-wide">{product.name}</h3>
-          <p className="text-sm font-medium">${product.price}</p>
+          <h3 className="text-2xl font-serif tracking-wide">{product.name}</h3>
+          <p className="text-xs font-good-sans underline-offset-5 underline">${product.price}</p>
         </div>
       </div>
 
       {/* --- Mobile static info (always visible) --- */}
-      <div className="flex items-center justify-between p-3 md:hidden">
-        <h3 className="text-sm font-light">{product.name}</h3>
-        <p className="text-sm font-medium">${product.price}</p>
+      <div className="flex items-start lg:items-center justify-between p-3 lg:hidden">
+        <h3 className="w-20 lg:w-auto text-sm lg:text-2xl font-serif leading-none">
+          {product.name}
+        </h3>
+        <p
+          className="text-[8px] lg:text-xs font-good-sans underline-offset-2 lg:underline-offset-5 underline leading-none">
+          ${product.price}
+        </p>
       </div>
     </div>
   );

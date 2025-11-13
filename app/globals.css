@@ -35,6 +35,9 @@
   .animate-slide-out-left {
     animation: slide-out-left 50ms ease forwards;
   }
+  .font-good-sans {
+    font-family: var(--font-good-sans), sans-serif;
+  }
 }
 
 :root {
@@ -158,6 +161,5 @@
   }
   body {
     @apply bg-background text-foreground font-sans;
-    font-family: var(--font-good-sans), sans-serif;
   }
 }
