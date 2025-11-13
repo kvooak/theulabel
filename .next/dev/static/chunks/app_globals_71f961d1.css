@@ -785,6 +785,20 @@
     scale: var(--tw-scale-x) var(--tw-scale-y);
   }
 
+  .scale-108 {
+    --tw-scale-x: 108%;
+    --tw-scale-y: 108%;
+    --tw-scale-z: 108%;
+    scale: var(--tw-scale-x) var(--tw-scale-y);
+  }
+
+  .scale-110 {
+    --tw-scale-x: 110%;
+    --tw-scale-y: 110%;
+    --tw-scale-z: 110%;
+    scale: var(--tw-scale-x) var(--tw-scale-y);
+  }
+
   .rotate-45 {
     rotate: 45deg;
   }

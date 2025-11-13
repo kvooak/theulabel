@@ -2,18 +2,24 @@ import type {
   Product,
   ProductImage,
   ProductVariant,
-  ShopifyMedia,
-  ShopifyPreviewImage, ShopifyProductResponse,
+  ShopifyImage,
+  ShopifyProductResponse,
   ShopifyProductVariantResponse,
 } from "@/types/shopify";
+
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
+// Utility
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export function mapPreviewImage(img: ShopifyPreviewImage | null): ProductImage | null {
+// ------------------------
+//  Image Mappers
+// ------------------------
+
+export function mapPreviewImage(img: ShopifyImage | null): ProductImage | null {
   if (!img) return null;
   return {
     url: img.url,
@@ -21,20 +27,30 @@ export function mapPreviewImage(img: ShopifyPreviewImage | null): ProductImage |
   };
 }
 
-export function mapMedia(media: ShopifyMedia[]): ProductImage[] {
-  return media
-    .map((m) => m.previewImage)
-    .filter((img): img is ShopifyPreviewImage => !!img)
-    .map((img) => mapPreviewImage(img) as ProductImage);
+export function mapImages(images: ShopifyImage[]): ProductImage[] {
+  return images.map((img) => ({
+    url: img.url,
+    alt: img.altText ?? null,
+  }));
 }
 
-export function mapVariants(variants: ShopifyProductVariantResponse[]): ProductVariant[] {
+// ------------------------
+//  Variant Mapper
+// ------------------------
+
+export function mapVariants(
+  variants: ShopifyProductVariantResponse[]
+): ProductVariant[] {
   return variants.map((v) => ({
     id: v.id,
     price: v.price.amount,
     currency: v.price.currencyCode,
   }));
 }
+
+// ------------------------
+//  Product Mapper
+// ------------------------
 
 export function mapProduct(p: ShopifyProductResponse): Product {
   return {
@@ -43,9 +59,11 @@ export function mapProduct(p: ShopifyProductResponse): Product {
     handle: p.handle,
     description: p.description ?? null,
 
-    featuredImage: mapPreviewImage(p.featuredMedia?.previewImage ?? null),
+    // Featured image (Storefront API)
+    featuredImage: mapPreviewImage(p.featuredImage ?? null),
 
-    images: mapMedia(p.media.nodes),
+    // All product images (Storefront API)
+    images: mapImages(p.images.nodes),
 
     variants: mapVariants(p.variants.nodes),
   };

@@ -1,12 +1,8 @@
 // ---------- Raw Shopify Response Types ----------
 
-export interface ShopifyPreviewImage {
+export interface ShopifyImage {
   url: string;
   altText?: string | null;
-}
-
-export interface ShopifyMedia {
-  previewImage: ShopifyPreviewImage | null;
 }
 
 export interface ShopifyProductVariantResponse {
@@ -23,12 +19,10 @@ export interface ShopifyProductResponse {
   handle: string;
   description: string | null;
 
-  featuredMedia: {
-    previewImage: ShopifyPreviewImage | null;
-  } | null;
+  featuredImage: ShopifyImage | null;
 
-  media: {
-    nodes: ShopifyMedia[];
+  images: {
+    nodes: ShopifyImage[];
   };
 
   variants: {

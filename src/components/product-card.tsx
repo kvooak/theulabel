@@ -10,7 +10,7 @@ export function ProductCard({ product }: { product: Product }) {
 
   const placeholder = "/placeholder.svg";
   const baseImage = product.featuredImage?.url || placeholder;
-  const hoverImage = product.images[0].url || baseImage;
+  const hoverImage = product.images[1].url || baseImage;
 
   return (
     <div

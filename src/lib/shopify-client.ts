@@ -44,21 +44,20 @@ export class ShopifyStorefrontClient {
             title
             handle
             description
-            featuredMedia {
-              previewImage {
+
+            featuredImage {
+              url
+              altText
+            }
+
+            images(first: 50) {
+              nodes {
                 url
                 altText
               }
             }
-            media(first: 10) {
-              nodes {
-                previewImage {
-                  url
-                  altText
-                }
-              }
-            }
-            variants(first: 10) {
+
+            variants(first: 20) {
               nodes {
                 id
                 price {
