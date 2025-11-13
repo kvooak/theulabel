@@ -1,32 +1,38 @@
-"use client"
+"use client";
 
-import * as React from "react"
-import { ChevronDown, ChevronUp } from "lucide-react"
+import * as React from "react";
+import { ChevronDown, ChevronUp } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import Link from "next/link"
-import { cn } from "@/lib/utils.ts"
+  DropdownMenuTrigger
+} from "@/components/ui/dropdown-menu";
+import Link from "next/link";
+import { cn } from "@/lib/utils.ts";
 
 interface NavDropdownItem {
-  label: string
-  href: string
-  className?: string
+  label: string;
+  href: string;
+  className?: string;
 }
 
 interface NavDropdownProps {
-  label: string
-  items: NavDropdownItem[]
-  triggerClassName?: string
-  contentClassName?: string
-  itemClassName?: string
+  label: string;
+  items: NavDropdownItem[];
+  triggerClassName?: string;
+  contentClassName?: string;
+  itemClassName?: string;
 }
 
-export function NavigationDropdown({ label, items, triggerClassName, contentClassName, itemClassName }: NavDropdownProps) {
-  const [open, setOpen] = React.useState(false)
+export function NavigationDropdown({
+  label,
+  items,
+  triggerClassName,
+  contentClassName,
+  itemClassName
+}: NavDropdownProps) {
+  const [open, setOpen] = React.useState(false);
 
   return (
     <DropdownMenu open={open} onOpenChange={setOpen}>
@@ -62,5 +68,5 @@ export function NavigationDropdown({ label, items, triggerClassName, contentClas
         ))}
       </DropdownMenuContent>
     </DropdownMenu>
-  )
+  );
 }

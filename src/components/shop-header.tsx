@@ -1,8 +1,8 @@
 "use client"
 
-import { ShoppingBag, Menu } from "lucide-react"
-import { Button, buttonVariants } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { ShoppingBag, Menu } from "lucide-react";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -17,7 +17,7 @@ import {
   NavigationMenuList,
 } from "@/components/ui/navigation-menu"
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
-import {Sheet, SheetContent, SheetTitle, SheetTrigger} from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import Link from "next/link";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
