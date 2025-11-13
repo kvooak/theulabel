@@ -27,7 +27,7 @@ export function ProductCard({ product }: { product: Product }) {
       onMouseLeave={() => setIsHovered(false)}
     >
       <div
-        className="w-full block aspect-[3/4] relative transition-opacity duration-300 ease-out hover:border hover:border-[var(--foreground)] overflow-hidden">
+        className="w-full block aspect-[3/4] relative transition-opacity duration-300 ease-out border border-transparent hover:border-[var(--foreground)] overflow-hidden">
         {/* Base image */}
         <Image
           src={baseImage}
@@ -48,7 +48,7 @@ export function ProductCard({ product }: { product: Product }) {
         />
 
         {product.badge && (
-          <div className="absolute top-4 right-4 bg-background/90 px-3 py-1 text-xs tracking-wider">
+          <div className="font-serif absolute top-4 right-4 px-3 py-1 text-lg tracking-wider text-background bg-foreground/100 transition-colors duration-300 group-hover:bg-foreground/40">
             {product.badge}
           </div>
         )}

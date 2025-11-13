@@ -71,6 +71,8 @@
     --text-base--line-height: calc(1.5 / 1);
     --text-lg: 1.125rem;
     --text-lg--line-height: calc(1.75 / 1.125);
+    --text-xl: 1.25rem;
+    --text-xl--line-height: calc(1.75 / 1.25);
     --text-2xl: 1.5rem;
     --text-2xl--line-height: calc(2 / 1.5);
     --text-4xl: 2.25rem;
@@ -78,6 +80,8 @@
     --font-weight-medium: 500;
     --font-weight-semibold: 600;
     --font-weight-bold: 700;
+    --tracking-tight: -.025em;
+    --tracking-normal: 0em;
     --tracking-wide: .025em;
     --tracking-wider: .05em;
     --tracking-widest: .1em;
@@ -992,8 +996,52 @@
     border-color: var(--input);
   }
 
+  .border-transparent {
+    border-color: #0000;
+  }
+
   .bg-background {
     background-color: var(--background);
+  }
+
+  .bg-background\/20 {
+    background-color: var(--background);
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-background\/20 {
+      background-color: color-mix(in oklab, var(--background) 20%, transparent);
+    }
+  }
+
+  .bg-background\/40 {
+    background-color: var(--background);
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-background\/40 {
+      background-color: color-mix(in oklab, var(--background) 40%, transparent);
+    }
+  }
+
+  .bg-background\/50 {
+    background-color: var(--background);
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-background\/50 {
+      background-color: color-mix(in oklab, var(--background) 50%, transparent);
+    }
+  }
+
+  .bg-background\/70 {
+    background-color: var(--background);
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-background\/70 {
+      background-color: color-mix(in oklab, var(--background) 70%, transparent);
+    }
   }
 
   .bg-background\/90 {
@@ -1025,6 +1073,20 @@
   }
 
   .bg-foreground {
+    background-color: var(--foreground);
+  }
+
+  .bg-foreground\/20 {
+    background-color: var(--foreground);
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-foreground\/20 {
+      background-color: color-mix(in oklab, var(--foreground) 20%, transparent);
+    }
+  }
+
+  .bg-foreground\/100 {
     background-color: var(--foreground);
   }
 
@@ -1213,6 +1275,11 @@
     line-height: var(--tw-leading, var(--text-sm--line-height));
   }
 
+  .text-xl {
+    font-size: var(--text-xl);
+    line-height: var(--tw-leading, var(--text-xl--line-height));
+  }
+
   .text-xs {
     font-size: var(--text-xs);
     line-height: var(--tw-leading, var(--text-xs--line-height));
@@ -1244,6 +1311,16 @@
   .font-semibold {
     --tw-font-weight: var(--font-weight-semibold);
     font-weight: var(--font-weight-semibold);
+  }
+
+  .tracking-normal {
+    --tw-tracking: var(--tracking-normal);
+    letter-spacing: var(--tracking-normal);
+  }
+
+  .tracking-tight {
+    --tw-tracking: var(--tracking-tight);
+    letter-spacing: var(--tracking-tight);
   }
 
   .tracking-wide {
@@ -1491,6 +1568,72 @@
   }
 
   @media (hover: hover) {
+    .group-hover\:bg-background:is(:where(.group):hover *) {
+      background-color: var(--background);
+    }
+  }
+
+  @media (hover: hover) {
+    .group-hover\:bg-background\/40:is(:where(.group):hover *) {
+      background-color: var(--background);
+    }
+
+    @supports (color: color-mix(in lab, red, red)) {
+      .group-hover\:bg-background\/40:is(:where(.group):hover *) {
+        background-color: color-mix(in oklab, var(--background) 40%, transparent);
+      }
+    }
+  }
+
+  @media (hover: hover) {
+    .group-hover\:bg-background\/50:is(:where(.group):hover *) {
+      background-color: var(--background);
+    }
+
+    @supports (color: color-mix(in lab, red, red)) {
+      .group-hover\:bg-background\/50:is(:where(.group):hover *) {
+        background-color: color-mix(in oklab, var(--background) 50%, transparent);
+      }
+    }
+  }
+
+  @media (hover: hover) {
+    .group-hover\:bg-background\/70:is(:where(.group):hover *) {
+      background-color: var(--background);
+    }
+
+    @supports (color: color-mix(in lab, red, red)) {
+      .group-hover\:bg-background\/70:is(:where(.group):hover *) {
+        background-color: color-mix(in oklab, var(--background) 70%, transparent);
+      }
+    }
+  }
+
+  @media (hover: hover) {
+    .group-hover\:bg-background\/80:is(:where(.group):hover *) {
+      background-color: var(--background);
+    }
+
+    @supports (color: color-mix(in lab, red, red)) {
+      .group-hover\:bg-background\/80:is(:where(.group):hover *) {
+        background-color: color-mix(in oklab, var(--background) 80%, transparent);
+      }
+    }
+  }
+
+  @media (hover: hover) {
+    .group-hover\:bg-foreground\/40:is(:where(.group):hover *) {
+      background-color: var(--foreground);
+    }
+
+    @supports (color: color-mix(in lab, red, red)) {
+      .group-hover\:bg-foreground\/40:is(:where(.group):hover *) {
+        background-color: color-mix(in oklab, var(--foreground) 40%, transparent);
+      }
+    }
+  }
+
+  @media (hover: hover) {
     .group-hover\:opacity-100:is(:where(.group):hover *) {
       opacity: 1;
     }
@@ -1633,6 +1776,45 @@
   @media (hover: hover) {
     .hover\:opacity-100:hover {
       opacity: 1;
+    }
+  }
+
+  @media (hover: hover) {
+    .hover\:shadow-\[inset_0_0_0_1px_var\(--foreground\)\]:hover {
+      --tw-shadow: inset 0 0 0 1px var(--tw-shadow-color, var(--foreground));
+      box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    }
+  }
+
+  @media (hover: hover) {
+    .hover\:outline:hover {
+      outline-style: var(--tw-outline-style);
+      outline-width: 1px;
+    }
+  }
+
+  @media (hover: hover) {
+    .hover\:outline-\[1px\]:hover {
+      outline-style: var(--tw-outline-style);
+      outline-width: 1px;
+    }
+  }
+
+  @media (hover: hover) {
+    .hover\:-outline-offset-1:hover {
+      outline-offset: calc(1px * -1);
+    }
+  }
+
+  @media (hover: hover) {
+    .hover\:outline-offset-1:hover {
+      outline-offset: 1px;
+    }
+  }
+
+  @media (hover: hover) {
+    .hover\:outline-\[var\(--foreground\)\]:hover {
+      outline-color: var(--foreground);
     }
   }
 

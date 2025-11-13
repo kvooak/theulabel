@@ -15,7 +15,7 @@ const products: Array<Product> = [
     price: 325,
     image: "/fashion-model-wearing-white-fitted-tank-dress.jpg",
     hoverImage: "/fashion-model-wearing-white-fitted-tank-dress.jpg",
-    badge: "Final Few",
+    badge: "Few",
   },
   {
     id: 3,
@@ -47,7 +47,7 @@ const products: Array<Product> = [
     price: 285,
     image: "/fashion-model-wearing-white-tshirt-with-black-slim.jpg",
     hoverImage: "/fashion-model-wearing-white-tshirt-with-black-slim.jpg",
-    badge: "Final Few",
+    badge: "Few",
   },
 ];
 
