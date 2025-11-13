@@ -81,83 +81,11 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$product
 ;
 __turbopack_context__.n(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$product$2d$card$2e$tsx__$5b$app$2d$rsc$5d$__$28$client__reference__proxy$29$__);
 }),
-"[project]/src/components/product-grid.tsx [app-rsc] (ecmascript)", ((__turbopack_context__) => {
-"use strict";
+"[project]/src/components/product-grid.tsx [app-rsc] (ecmascript)", ((__turbopack_context__, module, exports) => {
 
-__turbopack_context__.s([
-    "ProductGrid",
-    ()=>ProductGrid
-]);
-var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/.pnpm/next@16.0.0_react-dom@19.2.0_react@19.2.0__react@19.2.0/node_modules/next/dist/server/route-modules/app-page/vendored/rsc/react-jsx-dev-runtime.js [app-rsc] (ecmascript)");
-var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$product$2d$card$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/product-card.tsx [app-rsc] (ecmascript)");
-;
-;
-const products = [
-    {
-        id: 1,
-        name: "Cowl Neck Halter Top",
-        price: 295_000,
-        image: "/fashion-model-wearing-light-blue-cowl-neck-halter-.jpg",
-        hoverImage: "/fashion-model-wearing-white-fitted-tank-dress.jpg",
-        badge: null
-    },
-    {
-        id: 2,
-        name: "Fitted Tank Dress",
-        price: 325,
-        image: "/fashion-model-wearing-white-fitted-tank-dress.jpg",
-        hoverImage: "/fashion-model-wearing-white-fitted-tank-dress.jpg",
-        badge: "Few"
-    },
-    {
-        id: 3,
-        name: "Button Front Cardigan",
-        price: 395,
-        image: "/fashion-model-wearing-black-button-front-cardigan.jpg",
-        hoverImage: "/fashion-model-wearing-black-button-front-cardigan.jpg",
-        badge: null
-    },
-    {
-        id: 4,
-        name: "Strapless Midi Dress",
-        price: 345,
-        image: "/fashion-model-wearing-black-strapless-midi-dress.jpg",
-        hoverImage: "/fashion-model-wearing-black-strapless-midi-dress.jpg",
-        badge: null
-    },
-    {
-        id: 5,
-        name: "Cowl Halter Top",
-        price: 275,
-        image: "/fashion-model-wearing-cream-cowl-halter-top-with-j.jpg",
-        hoverImage: "/fashion-model-wearing-cream-cowl-halter-top-with-j.jpg",
-        badge: null
-    },
-    {
-        id: 6,
-        name: "Slim Fit Pants",
-        price: 285,
-        image: "/fashion-model-wearing-white-tshirt-with-black-slim.jpg",
-        hoverImage: "/fashion-model-wearing-white-tshirt-with-black-slim.jpg",
-        badge: "Few"
-    }
-];
-function ProductGrid() {
-    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-        className: "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-px bg-border",
-        children: products.map((product)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f2e$pnpm$2f$next$40$16$2e$0$2e$0_react$2d$dom$40$19$2e$2$2e$0_react$40$19$2e$2$2e$0_$5f$react$40$19$2e$2$2e$0$2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$product$2d$card$2e$tsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["ProductCard"], {
-                product: product
-            }, product.id, false, {
-                fileName: "[project]/src/components/product-grid.tsx",
-                lineNumber: 58,
-                columnNumber: 9
-            }, this))
-    }, void 0, false, {
-        fileName: "[project]/src/components/product-grid.tsx",
-        lineNumber: 56,
-        columnNumber: 5
-    }, this);
-}
+const e = new Error("Could not parse module '[project]/src/components/product-grid.tsx'\n\n'import', and 'export' cannot be used outside of module code");
+e.code = 'MODULE_UNPARSABLE';
+throw e;
 }),
 "[project]/app/page.tsx [app-rsc] (ecmascript)", ((__turbopack_context__) => {
 "use strict";
