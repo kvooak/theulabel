@@ -1,8 +1,19 @@
 // ---------- Raw Shopify Response Types ----------
 
+// @ts-ignore
+export enum ShopifySelectedOptionsNames {
+  COLOR = 'Color',
+  SIZE = 'Size',
+}
+
 export interface ShopifyImage {
   url: string;
   altText?: string | null;
+}
+
+export interface ShopifySelectedOptions {
+  name: ShopifySelectedOptionsNames;
+  value: string;
 }
 
 export interface ShopifyProductVariantResponse {
@@ -11,6 +22,7 @@ export interface ShopifyProductVariantResponse {
     amount: string;
     currencyCode: string;
   };
+  selectedOptions: ShopifySelectedOptions[];
 }
 
 export interface ShopifyProductResponse {
@@ -39,6 +51,7 @@ export interface ProductImage {
 
 export interface ProductVariant {
   id: string;
+  size: string;
   price: string;
   currency: string;
 }

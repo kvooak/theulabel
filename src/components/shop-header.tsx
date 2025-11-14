@@ -150,6 +150,7 @@ export function ShopHeader() {
           {/* Center: Brand */}
           <div className="absolute left-1/2 -translate-x-1/2 text-center pt-3">
             <Image
+              className="text-foreground"
               src="/logo.svg"
               alt="The U Label Vietnam"
               width={300}

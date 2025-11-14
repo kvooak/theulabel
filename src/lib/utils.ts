@@ -1,13 +1,14 @@
-import type {
-  Product,
-  ProductImage,
-  ProductVariant,
-  ShopifyImage,
-  ShopifyProductResponse,
-  ShopifyProductVariantResponse,
+import {
+  type Product,
+  type ProductImage,
+  type ProductVariant,
+  type ShopifyImage,
+  type ShopifyProductResponse,
+  type ShopifyProductVariantResponse,
+  ShopifySelectedOptionsNames,
 } from "@/types/shopify";
 
-import { clsx, type ClassValue } from "clsx";
+import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 
 // Utility
@@ -51,10 +52,12 @@ export function mapImages(images: ShopifyImage[]): ProductImage[] {
 // ------------------------
 
 export function mapVariants(
-  variants: ShopifyProductVariantResponse[]
+  variants: ShopifyProductVariantResponse[],
 ): ProductVariant[] {
-  return variants.map((v) => ({
+  return variants.map((v: ShopifyProductVariantResponse) => ({
     id: v.id,
+    size: v.selectedOptions.find((v) => v.name === ShopifySelectedOptionsNames.SIZE)?.value || "",
+    color: v.selectedOptions.find((v) => v.name === ShopifySelectedOptionsNames.COLOR)?.value || "",
     price: v.price.amount,
     currency: v.price.currencyCode,
   }));

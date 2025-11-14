@@ -135,6 +135,10 @@ export class ShopifyStorefrontClient {
                   amount
                   currencyCode
                 }
+                selectedOptions {
+                  name
+                  value
+                }
               }
             }
           }

@@ -43,21 +43,23 @@
 :root {
   --font-good-sans: 'good-sans-regular', sans-serif;
   --font-serif: 'adobe-garamond-pro', serif;
+  --color-brown: #241e16;
+  /*--color-brown: #3F352C;*/
   
   --background: #fcfbf5;
-  --foreground: #241e16;
+  --foreground: var(--color-brown);
   --card: oklch(0.99 0 0);
-  --card-foreground: #241e16;
+  --card-foreground: var(--color-brown);
   --popover: oklch(0.99 0 0);
-  --popover-foreground: #241e16;
-  --primary: #241e16;
+  --popover-foreground: var(--color-brown);
+  --primary: var(--color-brown);
   --primary-foreground: oklch(0.99 0 0);
   --secondary: oklch(0.96 0 0);
-  --secondary-foreground: #241e16;
+  --secondary-foreground: var(--color-brown);
   --muted: oklch(0.96 0 0);
   --muted-foreground: oklch(0.5 0 0);
   --accent: oklch(0.96 0 0);
-  --accent-foreground: #241e16;
+  --accent-foreground: var(--color-brown);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.99 0 0);
   --border: oklch(0.9 0 0);
@@ -70,13 +72,13 @@
   --chart-5: oklch(0.769 0.188 70.08);
   --radius: 0rem;
   --sidebar: oklch(0.99 0 0);
-  --sidebar-foreground: #241e16;
-  --sidebar-primary: #241e16;
+  --sidebar-foreground: var(--color-brown);
+  --sidebar-primary: var(--color-brown);
   --sidebar-primary-foreground: oklch(0.99 0 0);
   --sidebar-accent: oklch(0.96 0 0);
-  --sidebar-accent-foreground: #241e16;
+  --sidebar-accent-foreground: var(--color-brown);
   --sidebar-border: oklch(0.9 0 0);
-  --sidebar-ring: #241e16;
+  --sidebar-ring: var(--color-brown);
 }
 
 .dark {

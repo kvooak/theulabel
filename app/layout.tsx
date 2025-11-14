@@ -3,7 +3,10 @@ import './globals.css';
 
 export const metadata = {
   title: 'The U Label',
-  description: '',
+  description: 'THE U LABEL™ UNIQUE AS YOU ARE - Online based | Worldwide shipping',
+  icons: {
+    icon: "/favicon.svg",
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

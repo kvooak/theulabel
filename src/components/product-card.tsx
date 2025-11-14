@@ -35,7 +35,7 @@ export function ProductCard({ product }: { product: Product }) {
           fill
           className={cn(
             "absolute inset-0 object-cover transition-opacity duration-500 ease-out",
-            isHovered ? "opacity-100 scale-105" : "opacity-0 scale-100",
+            isHovered ? "opacity-100" : "opacity-0 scale-100",
           )}
         />
 
