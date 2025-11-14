@@ -8,10 +8,10 @@ import { type Product } from "@/types/shopify.ts";
 
 export function ProductCard({ product }: { product: Product }) {
   const [isHovered, setIsHovered] = useState(false);
-
+  
   const placeholder = "/placeholder.svg";
   const baseImage = product.featuredImage?.url || placeholder;
-  const hoverImage = product.images[1].url || baseImage;
+  const hoverImage = product.images[1]?.url || baseImage;
 
   return (
     <Link href={`/products/${product.handle}`}>

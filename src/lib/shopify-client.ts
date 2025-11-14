@@ -23,43 +23,78 @@ export type CollectionProductsResult = PaginatedResult<Product> & {
   collection: CollectionSummary;
 };
 
-export class ShopifyStorefrontClient {
-  private client: GraphQLClient;
+export class ShopifyClient {
+  private storefront: GraphQLClient;
+  private admin: GraphQLClient;
 
-  constructor() {
+
+  private static instance: ShopifyClient;
+
+  static getInstance() {
+    if (!ShopifyClient.instance) {
+      ShopifyClient.instance = new ShopifyClient();
+    }
+    return ShopifyClient.instance;
+  }
+
+  private constructor() {
     // @ts-ignore
     const domain = process.env.SHOPIFY_STORE_DOMAIN;
     // @ts-ignore
-    const token = process.env.SHOPIFY_STOREFRONT_TOKEN;
+    const sf_token = process.env.SHOPIFY_STOREFRONT_TOKEN;
+    // @ts-ignore
+    const admin_token = process.env.SHOPIFY_ADMIN_TOKEN;
 
     if (!domain) throw new Error("Missing SHOPIFY_STORE_DOMAIN");
-    if (!token) throw new Error("Missing SHOPIFY_STOREFRONT_TOKEN");
+    if (!sf_token) throw new Error("Missing SHOPIFY_STOREFRONT_TOKEN");
+    if (!admin_token) throw new Error("Missing SHOPIFY_ADMIN_TOKEN");
 
-    this.client = new GraphQLClient(
+    // Storefront (public data)
+    this.storefront = new GraphQLClient(
       `https://${domain}/api/2025-10/graphql.json`,
       {
         headers: {
-          "X-Shopify-Storefront-Access-Token": token,
+          "X-Shopify-Storefront-Access-Token": sf_token,
+          "Content-Type": "application/json",
+        },
+      },
+    );
+
+    // Admin (private data)
+    this.admin = new GraphQLClient(
+      `https://${domain}/admin/api/2025-01/graphql.json`,
+      {
+        headers: {
+          "X-Shopify-Access-Token": admin_token,
           "Content-Type": "application/json",
         },
       },
     );
   }
 
-  private async request<T>(
-    query: string,
-    variables?: Record<string, any>,
-  ): Promise<T> {
+  // -------------------------------------------------------------------------
+  // Internal requester: Safe unified wrapper
+  // -------------------------------------------------------------------------
+  private async sfRequest<T>(query: string, variables?: Record<string, any>): Promise<T> {
     try {
-      return await this.client.request<T>(query, variables);
+      return await this.storefront.request<T>(query, variables);
     } catch (err: any) {
-      console.error("Shopify GraphQL Error:", err.response?.errors || err);
-      throw new Error("Shopify API request failed");
+      console.error("Storefront GraphQL Error:", err.response?.errors || err);
+      throw new Error("Storefront API request failed");
+    }
+  }
+
+  private async adminRequest<T>(query: string, variables?: Record<string, any>): Promise<T> {
+    try {
+      return await this.admin.request<T>(query, variables);
+    } catch (err: any) {
+      console.error("Admin GraphQL Error:", err.response?.errors || err);
+      throw new Error("Admin API request failed");
     }
   }
 
   // -------------------------------------------------------------------------
-  // Single product by handle
+  // Storefront API — Products
   // -------------------------------------------------------------------------
   async getProductByHandle(handle: string): Promise<Product | null> {
     const query = gql`
@@ -92,16 +127,17 @@ export class ShopifyStorefrontClient {
       }
     `;
 
-    const data = await this.request<{
-      product: ShopifyProductResponse | null;
-    }>(query, { handle });
+    const data = await this.sfRequest<{ product: ShopifyProductResponse | null }>(
+      query,
+      { handle },
+    );
 
     if (!data.product) return null;
     return mapProduct(data.product);
   }
 
   // -------------------------------------------------------------------------
-  // Paginated products
+  // Storefront API — Paginated products
   // -------------------------------------------------------------------------
   async getProducts(
     { limit = 10, cursor = null }: PaginationArgs = {},
@@ -146,7 +182,7 @@ export class ShopifyStorefrontClient {
       }
     `;
 
-    const data = await this.request<{
+    const data = await this.sfRequest<{
       products: {
         pageInfo: { hasNextPage: boolean; endCursor: string | null };
         nodes: ShopifyProductResponse[];
@@ -163,7 +199,7 @@ export class ShopifyStorefrontClient {
   }
 
   // -------------------------------------------------------------------------
-  // Collection → products by handle (paginated)
+  // Storefront API — Collection → products
   // -------------------------------------------------------------------------
   async getCollectionProductsByHandle(
     handle: string,
@@ -210,7 +246,7 @@ export class ShopifyStorefrontClient {
       }
     `;
 
-    const data = await this.request<{
+    const data = await this.sfRequest<{
       collectionByHandle: {
         id: string;
         title: string;
@@ -232,5 +268,42 @@ export class ShopifyStorefrontClient {
       nextCursor: products.pageInfo.endCursor,
       hasNextPage: products.pageInfo.hasNextPage,
     };
+  }
+
+  // -------------------------------------------------------------------------
+  // ADMIN API — storeAvailability for a variant
+  // -------------------------------------------------------------------------
+  async getVariantAvailability(variantId: string) {
+    const query = gql`
+      query VariantAvailability($id: ID!) {
+        productVariant(id: $id) {
+          id
+          storeAvailability(first: 20) {
+            pickupEnabled
+            available
+            location {
+              name
+              address {
+                city
+                country
+              }
+            }
+          }
+        }
+      }
+    `;
+
+    const data = await this.adminRequest<{
+      productVariant: {
+        id: string;
+        storeAvailability: {
+          pickupEnabled: boolean;
+          available: boolean;
+          location: { name: string; address: { city: string; country: string } };
+        }[];
+      };
+    }>(query, { id: variantId });
+
+    return data.productVariant.storeAvailability;
   }
 }

@@ -1,10 +1,9 @@
 import { ProductCard } from "@/components/product-card";
-import { ShopifyStorefrontClient } from "@/lib/shopify-client";
 import { type Product } from "@/types/shopify.ts";
+import { ShopifyClient } from "@/lib/shopify-client.ts";
 
 export async function ProductGrid() {
-  const shopify = new ShopifyStorefrontClient();
-
+  const shopify = ShopifyClient.getInstance();
 // 1. Basic products (first page, 10 items)
   const page1 = await shopify.getProducts({ limit: 20 });
 
@@ -23,9 +22,9 @@ export async function ProductGrid() {
 //   const product = await shopify.getProductByHandle("monica-long-dress");
 
   return (
-    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-1 w-screen max-w-none relative left-1/2 right-1/2 -translate-x-1/2">
+    <div
+      className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-1 w-screen max-w-none relative left-1/2 right-1/2 -translate-x-1/2">
       {page1.items.map((product: Product) => (
-        console.log(product),
         <ProductCard key={product.id} product={product} />
       ))}
     </div>
