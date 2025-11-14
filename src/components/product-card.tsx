@@ -50,8 +50,9 @@ export function ProductCard({ product }: { product: Product }) {
       <div
         className="absolute bottom-0 left-0 w-full bg-none px-4 py-3 translate-y-2 opacity-0 transition-all duration-300 ease-out group-hover:-translate-y-3 group-hover:opacity-100 hidden md:block">
         <div className="flex items-center justify-between">
-          <h3 className="text-2xl font-serif tracking-wide">{product.title}</h3>
-          <p className="text-xs font-good-sans underline-offset-5 underline">{product.variants[0].currency}{formatPrice(product.variants[0].price)}</p>
+          <h3 className="text-2xl italic font-thin font-serif tracking-wide">{product.title}</h3>
+          <p
+            className="text-xs font-good-sans underline-offset-5 underline">{product.variants[0].currency}{formatPrice(product.variants[0].price)}</p>
         </div>
       </div>
 

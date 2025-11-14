@@ -1,20 +1,59 @@
-@import url('https://fonts.cdnfonts.com/css/adobe-garamond-pro-2');
-
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* Good Sans Regular */
 @font-face {
-  font-family: good-sans-regular;
-  src: url('/fonts/Good-Sans-Regular.ttf') format('truetype');
+  font-family: "good-sans-regular";
+  src: url("/fonts/GoodSansRegular.woff2") format("woff2"),
+  url("/fonts/GoodSansRegular.woff") format("woff");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
+
+/* Good Sans Black */
 @font-face {
-  font-family: good-sans-black;
-  src: url('/fonts/Good-Sans-Black.ttf') format('truetype');
+  font-family: "good-sans-black";
+  src: url("/fonts/GoodSansBlack.woff2") format("woff2"),
+  url("/fonts/GoodSansBlack.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Garamond Pro Regular */
+@font-face {
+  font-family: "garamond-pro";
+  src: url("/fonts/GaramondPro-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
+  font-display: swap;
+}
+
+/* Garamond Pro Italic */
+@font-face {
+  font-family: "garamond-pro";
+  src: url("/fonts/GaramondPro-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Garamond Pro Bold */
+@font-face {
+  font-family: "garamond-pro";
+  src: url("/fonts/GaramondPro-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Garamond Pro Bold Italic */
+@font-face {
+  font-family: "garamond-pro";
+  src: url("/fonts/GaramondPro-BoldItalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
   font-display: swap;
 }
 
@@ -42,7 +81,7 @@
 
 :root {
   --font-good-sans: 'good-sans-regular', sans-serif;
-  --font-serif: 'adobe-garamond-pro', serif;
+  --font-serif: 'garamond-pro', serif;
   --color-brown: #241e16;
   /*--color-brown: #3F352C;*/
   
