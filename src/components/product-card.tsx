@@ -58,7 +58,7 @@ export function ProductCard({ product }: { product: Product }) {
 
       {/* --- Mobile static info (always visible) --- */}
       <div className="flex items-start lg:items-center justify-between p-3 lg:hidden">
-        <h3 className="w-20 lg:w-auto text-sm lg:text-2xl font-serif leading-none">
+        <h3 className="w-20 lg:w-auto text-sm lg:text-2xl italic font-serif leading-none">
           {product.title}
         </h3>
         <p
