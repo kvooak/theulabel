@@ -2,19 +2,14 @@
 
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
-
-const PRODUCT_IMAGES = [
-  "",
-  "",
-  "",
-  "",
-];
+import { type Product } from "@/types/shopify.ts";
 
 interface ProductGalleryProps {
+  product: Product;
   isMobile: boolean;
 }
 
-export default function ProductGallery({ isMobile }: ProductGalleryProps) {
+export default function ProductGallery({ product, isMobile }: ProductGalleryProps) {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [canScrollUp, setCanScrollUp] = useState(false);
   const [canScrollDown, setCanScrollDown] = useState(true);
@@ -61,7 +56,7 @@ export default function ProductGallery({ isMobile }: ProductGalleryProps) {
       // Update current image index based on scroll position
       const imageHeight = container.clientHeight;
       const index = Math.round(container.scrollTop / imageHeight);
-      setCurrentImageIndex(Math.min(index, PRODUCT_IMAGES.length - 1));
+      setCurrentImageIndex(Math.min(index, product.images.length - 1));
     };
 
     container.addEventListener("scroll", handleScrollUpdate);
@@ -92,13 +87,13 @@ export default function ProductGallery({ isMobile }: ProductGalleryProps) {
       `}</style>
 
       <div className="flex flex-col">
-        {PRODUCT_IMAGES.map((image, index) => (
+        {product.images.map((image, index) => (
           <div
             key={index}
             className={`w-full ${isMobile ? "h-96" : "h-screen"} flex-shrink-0 relative overflow-hidden bg-muted flex items-center justify-center`}
           >
             <Image
-              src={image || "/placeholder.svg"}
+              src={image.url || "/placeholder.svg"}
               alt={`Product image ${index + 1}`}
               width={600}
               height={900}

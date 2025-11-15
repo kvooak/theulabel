@@ -121,6 +121,10 @@ export class ShopifyClient {
                 amount
                 currencyCode
               }
+              selectedOptions {
+                name
+                value
+              }
             }
           }
         }
@@ -306,4 +310,59 @@ export class ShopifyClient {
 
     return data.productVariant.storeAvailability;
   }
+
+// -------------------------------------------------------------------------
+// ADMIN API — Get product options for a product
+// -------------------------------------------------------------------------
+  async getProductOptions(productId: string) {
+    const query = gql`
+      query GetProductOptions($id: ID!) {
+        product(id: $id) {
+          id
+          title
+
+          options {
+            id
+            name
+            optionValues {
+              id
+              name
+              value
+
+              metafields(first: 10) {
+                edges {
+                  node {
+                    namespace
+                    key
+                    type
+                    value
+                  }
+                }
+              }
+
+              image {
+                url
+                altText
+              }
+            }
+          }
+        }
+      }
+    `;
+
+    const data = await this.adminRequest<{
+      productVariant: {
+        id: string;
+        storeAvailability: {
+          pickupEnabled: boolean;
+          available: boolean;
+          location: { name: string; address: { city: string; country: string } };
+        }[];
+      };
+    }>(query, { id: productId });
+
+    return data.productVariant.storeAvailability;
+  }
 }
+
+

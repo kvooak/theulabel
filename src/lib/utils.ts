@@ -5,7 +5,7 @@ import {
   type ShopifyImage,
   type ShopifyProductResponse,
   type ShopifyProductVariantResponse,
-  ShopifySelectedOptionsNames,
+  ShopifyProductOptionsNames,
 } from "@/types/shopify";
 
 import { type ClassValue, clsx } from "clsx";
@@ -56,11 +56,26 @@ export function mapVariants(
 ): ProductVariant[] {
   return variants.map((v: ShopifyProductVariantResponse) => ({
     id: v.id,
-    size: v.selectedOptions.find((v) => v.name === ShopifySelectedOptionsNames.SIZE)?.value || "",
-    color: v.selectedOptions.find((v) => v.name === ShopifySelectedOptionsNames.COLOR)?.value || "",
+    size: v.selectedOptions.find((v) => v.name === ShopifyProductOptionsNames.SIZE)?.value || "",
+    color: v.selectedOptions.find((v) => v.name === ShopifyProductOptionsNames.COLOR)?.value || "",
     price: v.price.amount,
     currency: v.price.currencyCode,
   }));
+}
+
+
+// ------------------------
+//  Color Mapper
+// ------------------------
+
+export function mapColors(
+  variants: ShopifyProductVariantResponse[],
+): string[] {
+  const colors = variants
+    .map(v => v.selectedOptions.find(o => o.name === 'Color')?.value)
+    .filter(Boolean);
+
+  return Array.from(new Set(colors));
 }
 
 // ------------------------
@@ -73,6 +88,7 @@ export function mapProduct(p: ShopifyProductResponse): Product {
     title: p.title,
     handle: p.handle,
     description: p.description ?? null,
+    colors: mapColors(p.variants.nodes),
 
     // Featured image (Storefront API)
     featuredImage: mapPreviewImage(p.featuredImage ?? null),
@@ -80,6 +96,7 @@ export function mapProduct(p: ShopifyProductResponse): Product {
     // All product images (Storefront API)
     images: mapImages(p.images.nodes),
 
+    // Full variants details
     variants: mapVariants(p.variants.nodes),
   };
 }

@@ -1,7 +1,7 @@
 // ---------- Raw Shopify Response Types ----------
 
 // @ts-ignore
-export enum ShopifySelectedOptionsNames {
+export enum ShopifyProductOptionsNames {
   COLOR = 'Color',
   SIZE = 'Size',
 }
@@ -12,7 +12,7 @@ export interface ShopifyImage {
 }
 
 export interface ShopifySelectedOptions {
-  name: ShopifySelectedOptionsNames;
+  name: ShopifyProductOptionsNames;
   value: string;
 }
 
@@ -51,6 +51,7 @@ export interface ProductImage {
 
 export interface ProductVariant {
   id: string;
+  color: string;
   size: string;
   price: string;
   currency: string;
@@ -61,7 +62,52 @@ export interface Product {
   title: string;
   handle: string;
   description: string | null;
+  colors: string[];
+
   featuredImage: ProductImage | null;
   images: ProductImage[];
   variants: ProductVariant[];
+}
+
+// ---------- GPT suggested Types ----------
+
+export interface MetaColor {
+  color?: string | null; // hex
+  image?: string | null; // URL
+  baseColor?: string | null;
+  basePattern?: string | null;
+}
+
+export interface OptionValue {
+  name: string;
+  value: string;
+  meta?: MetaColor | null;
+}
+
+export interface ProductOption {
+  name: ShopifyProductOptionsNames
+  values: OptionValue[];
+}
+
+export interface VariantOption {
+  name: string;
+  value: string;
+}
+
+export interface _ProductVariant {
+  id: string;
+  title: string;
+  price: number;
+  available: boolean;
+  inventoryQuantity: number | null;
+  selectedOptions: VariantOption[];
+  image: string | null;
+}
+
+export interface ProductFullData {
+  id: string;
+  title: string;
+  options: ProductOption[];
+  variants: _ProductVariant[];
+  grouped: Record<string, Record<string, _ProductVariant | null>>; // Color → Size → Variant
 }

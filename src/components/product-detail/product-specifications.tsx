@@ -4,8 +4,13 @@ import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
+import type { Product, ProductVariant } from "@/types/shopify.ts";
 
-export default function ProductSpecifications() {
+interface ProductSpecificationsProps {
+  product: Product;
+}
+
+export default function ProductSpecifications({ product }: ProductSpecificationsProps) {
   const [expandedDetails, setExpandedDetails] = useState<string | null>(null);
 
   const toggleDetail = (detail: string) => {
@@ -17,19 +22,28 @@ export default function ProductSpecifications() {
       className="hidden lg:flex flex-col w-1/3 px-8 py-12 overflow-y-auto scrollable-container bg-background border-l border-border gap-8">
       {/* Product Title and ID */}
       <div className="flex flex-col gap-1">
-        <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-          Item ID
-        </p>
-        <h1 className="text-4xl italic font-light text-foreground">The Workwear Pant</h1>
+        <h1 className="text-4xl italic font-light text-foreground">{product.title}</h1>
+      </div>
+
+      {/* Color Selection */}
+      <div className="flex flex-col gap-4">
+        <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">Color</p>
+        <div className="flex flex-col gap-2">
+          <p className="text-sm font-medium text-foreground">{product.colors}</p>
+          <div className="flex gap-2">
+            <div className="w-8 h-8 bg-yellow-100 border border-border rounded"></div>
+            <div className="w-8 h-8 bg-amber-600 border border-border rounded"></div>
+          </div>
+        </div>
       </div>
 
       {/* Size Selection */}
       <div className="flex flex-col gap-4">
         <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">Size</p>
         <div className="flex gap-2">
-          {["XS", "S", "M", "L", "XL"].map((size) => (
+          {product.variants.map((v: ProductVariant) => v.size).map((size) => (
             <Button
-              key={size}
+              key={`${product.title.toLowerCase()}-size`}
               variant="outline"
               className="w-10 h-10 p-0 font-semibold text-sm"
             >
@@ -38,19 +52,7 @@ export default function ProductSpecifications() {
           ))}
         </div>
       </div>
-
-      {/* Color Selection */}
-      <div className="flex flex-col gap-4">
-        <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">Color</p>
-        <div className="flex flex-col gap-2">
-          <p className="text-sm font-medium text-foreground">TAN/BLACK PLAID</p>
-          <div className="flex gap-2">
-            <div className="w-8 h-8 bg-yellow-100 border border-border rounded"></div>
-            <div className="w-8 h-8 bg-amber-600 border border-border rounded"></div>
-          </div>
-        </div>
-      </div>
-
+      
       {/* Price */}
       <div className="flex flex-col gap-2">
         <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">Price</p>
