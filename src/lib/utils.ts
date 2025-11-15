@@ -5,6 +5,7 @@ import {
   type ShopifyImage,
   type ShopifyProductResponse,
   type ShopifyProductVariantResponse,
+  type MetaColor,
   ShopifyProductOptionsNames,
 } from "@/types/shopify";
 
@@ -14,6 +15,19 @@ import { twMerge } from "tailwind-merge";
 // Utility
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
+}
+
+export function metaobjectToRecord(meta: any): MetaColor | null {
+  if (!meta || meta.__typename !== "Metaobject") return null;
+
+  const out: any = {};
+
+  for (const f of meta.fields) {
+    if (f.reference?.image?.url) out[f.key] = f.reference.image.url;
+    else out[f.key] = f.value;
+  }
+
+  return out;
 }
 
 export function formatPrice(value: string | number): string {
@@ -63,7 +77,6 @@ export function mapVariants(
   }));
 }
 
-
 // ------------------------
 //  Color Mapper
 // ------------------------
@@ -72,7 +85,7 @@ export function mapColors(
   variants: ShopifyProductVariantResponse[],
 ): string[] {
   const colors = variants
-    .map(v => v.selectedOptions.find(o => o.name === 'Color')?.value)
+    .map(v => v.selectedOptions.find(o => o.name === "Color")?.value)
     .filter(Boolean);
 
   return Array.from(new Set(colors));
