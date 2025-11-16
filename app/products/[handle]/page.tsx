@@ -8,8 +8,11 @@ export default async function Page({ params }: { params: Promise<{ handle: strin
   const shopify = ShopifyClient.getInstance();
 
   const product = await shopify.getProductByHandle(resolved.handle);
+  // console.log(product);
 
   if (!product) return null;
+  const fullOptions = await shopify.getProductFullOptions(product.handle);
+  console.log(JSON.stringify(fullOptions, null, 2));
   
   return (
     <div className="min-h-screen bg-background">

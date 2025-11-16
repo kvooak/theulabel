@@ -564,10 +564,6 @@
     margin-top: calc(var(--header-height, 140px));
   }
 
-  .mb-2 {
-    margin-bottom: calc(var(--spacing) * 2);
-  }
-
   .mb-12 {
     margin-bottom: calc(var(--spacing) * 12);
   }
