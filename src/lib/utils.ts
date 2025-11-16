@@ -6,7 +6,6 @@ import {
   type ShopifyProductResponse,
   type ShopifyProductVariantResponse,
   type MetaColor,
-  ShopifyProductOptionsNames,
 } from "@/types/shopify";
 
 import { type ClassValue, clsx } from "clsx";
@@ -65,16 +64,17 @@ export function mapImages(images: ShopifyImage[]): ProductImage[] {
 //  Variant Mapper
 // ------------------------
 
-export function mapVariants(
-  variants: ShopifyProductVariantResponse[],
-): ProductVariant[] {
-  return variants.map((v: ShopifyProductVariantResponse) => ({
+export function mapVariant(v: ShopifyProductVariantResponse): ProductVariant {
+  return ({
     id: v.id,
-    size: v.selectedOptions.find((v) => v.name === ShopifyProductOptionsNames.SIZE)?.value || "",
-    color: v.selectedOptions.find((v) => v.name === ShopifyProductOptionsNames.COLOR)?.value || "",
-    price: v.price.amount,
+    title: v.title,
+    price: parseFloat(v.price.amount),
     currency: v.price.currencyCode,
-  }));
+    available: v.availableForSale,
+    inventoryQuantity: v.quantityAvailable,
+    selectedOptions: v.selectedOptions,
+    image: v.image,
+  });
 }
 
 // ------------------------
@@ -110,6 +110,6 @@ export function mapProduct(p: ShopifyProductResponse): Product {
     images: mapImages(p.images.nodes),
 
     // Full variants details
-    variants: mapVariants(p.variants.nodes),
+    variants: p.variants.nodes.map(mapVariant),
   };
 }
