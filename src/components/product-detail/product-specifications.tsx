@@ -1,10 +1,10 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import type { Product, ProductVariant } from "@/types/shopify.ts";
+import type { ProductFullData, ProductVariant } from "@/types/shopify.ts";
 
 interface ProductSpecificationsProps {
-  product: Product;
+  product: ProductFullData;
 }
 
 export default function ProductSpecifications({ product }: ProductSpecificationsProps) {

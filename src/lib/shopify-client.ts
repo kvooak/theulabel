@@ -13,7 +13,7 @@ import type {
 // GRAPHQL QUERIES (STOREFRONT ONLY)
 // -----------------------------------------------------------------------------
 
-export const PRODUCT_STOREFRONT_QUERY = gql`
+export const PRODUCT_BY_HANDLE_QUERY = gql`
   query ProductFullStorefront($handle: String!) {
     product(handle: $handle) {
       id
@@ -71,6 +71,81 @@ export const PRODUCT_STOREFRONT_QUERY = gql`
                     image {
                       url
                       altText
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+export const PRODUCT_BY_LIMIT_QUERY = gql`
+  query ProductsByLimit($limit: Int!, $cursor: String) {
+    products(first: $limit, after: $cursor) {
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
+      nodes {
+        id
+        title
+        handle
+        description
+        featuredImage {
+          url
+          altText
+        }
+        images(first: 50) {
+          nodes {
+            url
+            altText
+          }
+        }
+        options {
+          name
+          values
+        }
+        variants(first: 100) {
+          nodes {
+            id
+            title
+            availableForSale
+            quantityAvailable
+            price {
+              amount
+              currencyCode
+            }
+            image {
+              url
+              altText
+            }
+            selectedOptions {
+              name
+              value
+            }
+          }
+        }
+        metafield(namespace: "custom", key: "swatches") {
+          references(first: 100) {
+            nodes {
+              __typename
+              ... on Metaobject {
+                id
+                type
+                fields {
+                  key
+                  value
+                  reference {
+                    __typename
+                    ... on MediaImage {
+                      image {
+                        url
+                        altText
+                      }
                     }
                   }
                 }
@@ -166,7 +241,7 @@ export class ShopifyClient {
 
   async getProductByHandle(handle: string): Promise<Product | null> {
     const data = await this.sfRequest<{ product: ShopifyProductResponse | null }>(
-      PRODUCT_STOREFRONT_QUERY,
+      PRODUCT_BY_HANDLE_QUERY,
       { handle },
     );
 
@@ -186,7 +261,7 @@ export class ShopifyClient {
         pageInfo: { hasNextPage: boolean; endCursor: string | null };
         nodes: ShopifyProductResponse[];
       };
-    }>(PRODUCT_STOREFRONT_QUERY, { limit, cursor });
+    }>(PRODUCT_BY_LIMIT_QUERY, { limit, cursor });
 
     const { pageInfo, nodes } = data.products;
 
@@ -203,7 +278,7 @@ export class ShopifyClient {
 
   async getProductFullOptions(handle: string): Promise<ProductFullData | null> {
     const sf = await this.sfRequest<{ product: ShopifyProductResponse }>(
-      PRODUCT_STOREFRONT_QUERY,
+      PRODUCT_BY_HANDLE_QUERY,
       { handle },
     );
 
