@@ -8,11 +8,11 @@ import { type Product } from "@/types/shopify.ts";
 
 export function ProductCard({ product }: { product: Product }) {
   const [isHovered, setIsHovered] = useState(false);
-  
+
   const placeholder = "/placeholder.svg";
   const baseImage = product.featuredImage?.url || placeholder;
   const hoverImage = product.images[1]?.url || baseImage;
-
+  
   return (
     <Link href={`/products/${product.handle}`}>
       <div
@@ -27,14 +27,16 @@ export function ProductCard({ product }: { product: Product }) {
             src={baseImage || "/placeholder.svg"}
             alt={product.title}
             fill
+            sizes="(max-width: 768px) 100vw, 25vw"
             className="object-cover"
           />
 
           {/* Hover image (fades and scales in) */}
           <Image
             src={hoverImage || "/placeholder.svg"}
-            alt={product.title}
+            alt={product.featuredImage?.alt || product.title}
             fill
+            sizes="(max-width: 768px) 100vw, 25vw"
             className={cn(
               "absolute inset-0 object-cover transition-opacity duration-500 ease-out",
               isHovered ? "opacity-100" : "opacity-0 scale-100",
@@ -65,7 +67,7 @@ export function ProductCard({ product }: { product: Product }) {
           </h3>
           <p
             className="text-[8px] lg:text-xs font-good-sans underline-offset-2 lg:underline-offset-5 underline leading-none">
-            {product.variants[0].currency}{formatPrice(product.variants[0].price)}
+            {product.currency}{formatPrice(product.variants[0].price)}
           </p>
         </div>
       </div>

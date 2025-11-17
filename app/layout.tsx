@@ -1,5 +1,6 @@
 import React, { ReactNode } from 'react';
 import './globals.css';
+import { ShopHeader } from "@/components/shop-header.tsx";
 
 export const metadata = {
   title: 'The U Label',
@@ -17,8 +18,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <title>THE U LABEL SHOP</title>
       </head>
       <body className="bg-background text-foreground">
+      <div className="min-h-screen bg-background">
+        <ShopHeader />
         {children}
+      </div>
       </body>
     </html>
-  );
+);
 }

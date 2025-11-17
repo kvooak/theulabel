@@ -13,7 +13,7 @@ export interface ShopifyImage {
 }
 
 // Returned inside variant.selectedOptions
-export interface ShopifySelectedOptions {
+export interface ShopifySelectedOption {
   name:  string;
   value: string;
 }
@@ -30,7 +30,7 @@ export interface ShopifyProductVariantResponse {
     currencyCode: string;
   };
 
-  selectedOptions: ShopifySelectedOptions[];
+  selectedOptions: ShopifySelectedOption[];
 
   image: ShopifyImage | null;
 }
@@ -109,7 +109,7 @@ export interface ProductVariant {
   currency: string;
   available: boolean;
   inventoryQuantity: number | null;
-  selectedOptions: ShopifySelectedOptions[];
+  selectedOptions: ShopifySelectedOption[];
   image: ShopifyImage | null;
 }
 
@@ -129,7 +129,7 @@ export interface Product {
   title: string;
   handle: string;
   description: string | null;
-  colors: string[];
+  currency: string | null;
 
   options?: ProductOption;
   featuredImage: ProductImage | null;

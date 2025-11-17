@@ -4,13 +4,6 @@ import { ShoppingBag, Menu } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import {
   NavigationMenu,
   NavigationMenuItem,
   NavigationMenuLink,
@@ -60,7 +53,7 @@ export function ShopHeader() {
                           />
                         ) : (
                           <Link
-                            href="#"
+                            href="/"
                             className={cn(
                               buttonVariants({ variant: "link" }),
                               "px-4 text-xs w-full justify-center",
@@ -189,35 +182,6 @@ export function ShopHeader() {
                 <span>→</span>
               </Button>
             </div>
-          </div>
-        </div>
-
-        {/* Filter bar */}
-        <div className="py-6 md:py-8">
-          <div className="flex items-center ml-4 gap-5">
-            <span className="text-xs">SIZE:</span>
-            <Select defaultValue="all">
-              <SelectTrigger className="data-[size=default]:h-5 w-[68px] gap-4 border-black text-xs px-1">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem className="text-xs" value="all">
-                  ALL
-                </SelectItem>
-                <SelectItem className="text-xs" value="os">
-                  OS
-                </SelectItem>
-                <SelectItem className="text-xs" value="s">
-                  S
-                </SelectItem>
-                <SelectItem className="text-xs" value="m">
-                  M
-                </SelectItem>
-                <SelectItem className="text-xs" value="l">
-                  L
-                </SelectItem>
-              </SelectContent>
-            </Select>
           </div>
         </div>
       </div>

@@ -70,10 +70,10 @@ export default function ProductGallery({ product, isMobile }: ProductGalleryProp
   return (
     <div
       ref={scrollContainerRef}
-      className={`product-gallery bg-muted overflow-y-scroll ${
+      className={`product-gallery overflow-y-scroll ${
         isMobile
-          ? "w-full h-96"
-          : "w-1/3 h-screen sticky top-0 flex-shrink-0"
+          ? "w-full h-auto"
+          : "w-1/3 h-screen sticky top-0 "
       }`}
       style={{
         scrollbarWidth: "none",
@@ -86,17 +86,17 @@ export default function ProductGallery({ product, isMobile }: ProductGalleryProp
         }
       `}</style>
 
-      <div className="flex flex-col">
+      <div className="flex flex-col gap-y-1 px-1">
         {product.images.map((image, index) => (
           <div
             key={index}
-            className={`w-full ${isMobile ? "h-96" : "h-screen"} flex-shrink-0 relative overflow-hidden bg-muted flex items-center justify-center`}
+            className={`w-full h-auto flex-shrink-0 relative overflow-hidden flex items-center justify-center`}
           >
             <Image
               src={image.url || "/placeholder.svg"}
               alt={`Product image ${index + 1}`}
-              width={600}
-              height={900}
+              width={800}
+              height={1200}
               className="w-full h-full object-cover"
               priority={index === 0}
             />

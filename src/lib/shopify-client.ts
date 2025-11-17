@@ -1,5 +1,5 @@
 import { GraphQLClient } from "graphql-request";
-import { mapProduct, mapProductOptions, mapVariant, ShopifyProductOptionsName } from "@/lib/utils";
+import { mapProduct, mapProductOptions, mapVariant, ShopifyProductOptionName } from "@/lib/utils";
 import type {
   ProductVariant,
   Product,
@@ -148,8 +148,8 @@ export class ShopifyClient {
       for (const size of options.sizes) {
         const match = variants.find((v) => {
           return (
-            v.selectedOptions.some((o: any) => o.name.toLowerCase() === ShopifyProductOptionsName.COLOR && o.value === color.name)
-            && v.selectedOptions.some((o: any) => o.name.toLowerCase() === ShopifyProductOptionsName.SIZE && o.value === size.name)
+            v.selectedOptions.some((o: any) => o.name.toLowerCase() === ShopifyProductOptionName.COLOR && o.value === color.name)
+            && v.selectedOptions.some((o: any) => o.name.toLowerCase() === ShopifyProductOptionName.SIZE && o.value === size.name)
           );
         });
 

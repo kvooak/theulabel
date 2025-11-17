@@ -79,7 +79,7 @@ export const PRODUCT_BY_HANDLE_QUERY = gql`
                 url
                 altText
             }
-            images(first: 50) {
+            images(first: 10) {
                 nodes {
                     url
                     altText
@@ -138,75 +138,23 @@ export const PRODUCT_BY_LIMIT_QUERY = gql`
                 id
                 title
                 handle
-                description
                 featuredImage {
                     url
                     altText
                 }
-                images(first: 50) {
+                images(first: 2) {
                     nodes {
                         url
                         altText
                     }
                 }
-                options {
-                    name
-                    optionValues {
-                        id
-                        name
-                        swatch {
-                            color
-                            image {
-                                previewImage {
-                                    url
-                                    altText
-                                }
-                                alt
-                            }
-                        }
-                    }
-                }
-                variants(first: 100) {
+                variants(first: 1) {
                     nodes {
                         id
                         title
-                        availableForSale
-                        quantityAvailable
                         price {
                             amount
                             currencyCode
-                        }
-                        image {
-                            url
-                            altText
-                        }
-                        selectedOptions {
-                            name
-                            value
-                        }
-                    }
-                }
-                metafield(namespace: "custom", key: "swatches") {
-                    references(first: 100) {
-                        nodes {
-                            __typename
-                            ... on Metaobject {
-                                id
-                                type
-                                fields {
-                                    key
-                                    value
-                                    reference {
-                                        __typename
-                                        ... on MediaImage {
-                                            image {
-                                                url
-                                                altText
-                                            }
-                                        }
-                                    }
-                                }
-                            }
                         }
                     }
                 }

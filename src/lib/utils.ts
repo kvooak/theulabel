@@ -1,19 +1,21 @@
 import {
   type Product,
-  type ProductImage, ProductOption,
+  type ProductImage,
+  type ProductOption,
   type ProductVariant,
   type ShopifyImage,
   type ShopifyProductOption,
   type ShopifyProductOptionValue,
   type ShopifyProductResponse,
   type ShopifyProductVariantResponse,
+  type ShopifySelectedOption,
 } from "@/types/shopify";
 
 import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 
 // @ts-ignore
-export enum ShopifyProductOptionsName {
+export enum ShopifyProductOptionName {
   COLOR = "color",
   SIZE = "size",
 }
@@ -79,8 +81,8 @@ export function mapColors(
   variants: ShopifyProductVariantResponse[],
 ): string[] {
   const colors = variants
-    .map(v => v.selectedOptions.find(o => o.name === "Color")?.value)
-    .filter(Boolean);
+    .map(v => v.selectedOptions.find((o: ShopifySelectedOption) => o.name.toLowerCase() === ShopifyProductOptionName.COLOR)?.value)
+    .filter((v) => v !== undefined);
 
   return Array.from(new Set(colors));
 }
@@ -95,7 +97,7 @@ export function mapProduct(p: ShopifyProductResponse): Product {
     title: p.title,
     handle: p.handle,
     description: p.description ?? null,
-    colors: mapColors(p.variants.nodes),
+    currency: p.variants.nodes[0].price.currencyCode,
 
     // Featured image (Storefront API)
     featuredImage: mapPreviewImage(p.featuredImage ?? null),
@@ -117,26 +119,26 @@ export function mapProductOptions(options: ShopifyProductOption[]): ProductOptio
     colors: [],
     sizes: [],
   };
-  
+
   options.forEach((o: ShopifyProductOption) => {
     switch (o.name.toLowerCase()) {
-      case ShopifyProductOptionsName.COLOR:
+      case ShopifyProductOptionName.COLOR:
         o.optionValues.map((color: ShopifyProductOptionValue) => {
           option.colors.push({
             id: color.id,
             name: color.name,
             hex: color.swatch.color,
             image: color.swatch.image?.previewImage.url ?? null,
-          })
-        })
+          });
+        });
         break;
-      case ShopifyProductOptionsName.SIZE:
+      case ShopifyProductOptionName.SIZE:
         o.optionValues.map((color: ShopifyProductOptionValue) => {
           option.sizes.push({
             id: color.id,
             name: color.name,
-          })
-        })
+          });
+        });
         break;
       default:
         break;
