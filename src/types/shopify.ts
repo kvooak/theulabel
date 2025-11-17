@@ -6,12 +6,6 @@
 // RAW STOREFRONT RESPONSE TYPES
 // -----------------------------------------------------------------------------
 
-// @ts-ignore
-export enum ShopifyProductOptionsNames {
-  COLOR = "Color",
-  SIZE = "Size",
-}
-
 // Basic storefront image
 export interface ShopifyImage {
   url: string;
@@ -20,7 +14,7 @@ export interface ShopifyImage {
 
 // Returned inside variant.selectedOptions
 export interface ShopifySelectedOptions {
-  name: ShopifyProductOptionsNames | string;
+  name:  string;
   value: string;
 }
 
@@ -54,42 +48,11 @@ export interface ShopifyProductResponse {
     nodes: ShopifyImage[];
   };
 
-  options: {
-    name: string;
-    values: string[];
-  }[];
+  options: ShopifyProductOption[];
 
   variants: {
     nodes: ShopifyProductVariantResponse[];
   };
-
-  // Swatch metafield reference list (metaobject)
-  metafield?: {
-    references?: {
-      nodes: MetaobjectNode[];
-    };
-  } | null;
-}
-
-// -----------------------------------------------------------------------------
-// RAW METAOBJECT TYPE (Storefront API)
-// -----------------------------------------------------------------------------
-
-export interface MetaobjectNode {
-  __typename: "Metaobject";
-  id: string;
-  type: string;
-  fields: {
-    key: string;
-    value: string | null;
-    reference?: {
-      __typename: string;
-      image?: {
-        url: string;
-        altText: string | null;
-      } | null;
-    } | null;
-  }[];
 }
 
 // -----------------------------------------------------------------------------
@@ -102,29 +65,41 @@ export interface ProductImage {
   alt: string | null;
 }
 
-// Metaobject-enriched option metadata (swatch)
-export interface MetaColor {
-  label?: string | null;
-  hex?: string | null;
-  image?: string | null;
-  imageAlt?: string | null;
-  baseColor?: string | null;
-  basePattern?: string | null;
-}
-
-// One option value inside "Color" or "Size"
-export interface OptionValue {
+export interface ProductColor {
+  id: string;
   name: string;
-  value: string;
-  meta?: MetaColor | null;
+  hex: string;
+  image: string | null;
 }
 
-// A product option (Color or Size)
+export interface ProductSize {
+  id: string;
+  name: string;
+}
+
 export interface ProductOption {
-  name: ShopifyProductOptionsNames | string;
-  values: OptionValue[];
+  colors: ProductColor[];
+  sizes: ProductSize[];
 }
 
+export interface ShopifySwatch {
+  color: string;
+  image: {
+    previewImage: ShopifyImage;
+    alt: string;
+  } | null;
+}
+
+export interface ShopifyProductOptionValue {
+  id: string;
+  name: string;
+  swatch: ShopifySwatch;
+}
+
+export interface ShopifyProductOption {
+  name: string;
+  optionValues: ShopifyProductOptionValue[];
+}
 
 // Full variant used for ProductFullData
 export interface ProductVariant {
@@ -140,7 +115,6 @@ export interface ProductVariant {
 
 // Final mapped product with enriched options + swatches
 export interface ProductFullData extends Product {
-  options: ProductOption[];
   variants: ProductVariant[];
   // grouped[color][size] = variant | null
   grouped: Record<string, Record<string, ProductVariant | null>>;
@@ -157,6 +131,7 @@ export interface Product {
   description: string | null;
   colors: string[];
 
+  options?: ProductOption;
   featuredImage: ProductImage | null;
   images: ProductImage[];
   variants: ProductVariant[];

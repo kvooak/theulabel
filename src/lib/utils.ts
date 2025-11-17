@@ -1,32 +1,26 @@
 import {
   type Product,
-  type ProductImage,
+  type ProductImage, ProductOption,
   type ProductVariant,
   type ShopifyImage,
+  type ShopifyProductOption,
+  type ShopifyProductOptionValue,
   type ShopifyProductResponse,
   type ShopifyProductVariantResponse,
-  type MetaColor,
 } from "@/types/shopify";
 
 import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 
+// @ts-ignore
+export enum ShopifyProductOptionsName {
+  COLOR = "color",
+  SIZE = "size",
+}
+
 // Utility
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
-}
-
-export function metaobjectToRecord(meta: any): MetaColor | null {
-  if (!meta || meta.__typename !== "Metaobject") return null;
-
-  const out: any = {};
-
-  for (const f of meta.fields) {
-    if (f.reference?.image?.url) out[f.key] = f.reference.image.url;
-    else out[f.key] = f.value;
-  }
-
-  return out;
 }
 
 export function formatPrice(value: string | number): string {
@@ -112,4 +106,42 @@ export function mapProduct(p: ShopifyProductResponse): Product {
     // Full variants details
     variants: p.variants.nodes.map(mapVariant),
   };
+}
+
+// ------------------------
+//  Product Option Mapper
+// ------------------------
+
+export function mapProductOptions(options: ShopifyProductOption[]): ProductOption {
+  const option: ProductOption = {
+    colors: [],
+    sizes: [],
+  };
+  
+  options.forEach((o: ShopifyProductOption) => {
+    switch (o.name.toLowerCase()) {
+      case ShopifyProductOptionsName.COLOR:
+        o.optionValues.map((color: ShopifyProductOptionValue) => {
+          option.colors.push({
+            id: color.id,
+            name: color.name,
+            hex: color.swatch.color,
+            image: color.swatch.image?.previewImage.url ?? null,
+          })
+        })
+        break;
+      case ShopifyProductOptionsName.SIZE:
+        o.optionValues.map((color: ShopifyProductOptionValue) => {
+          option.sizes.push({
+            id: color.id,
+            name: color.name,
+          })
+        })
+        break;
+      default:
+        break;
+    }
+  });
+
+  return option;
 }

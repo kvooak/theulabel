@@ -8,7 +8,7 @@ export default async function Page({ params }: { params: Promise<{ handle: strin
   const resolved = await params;
   const shopify = ShopifyClient.getInstance();
 
-  const product: ProductFullData | null = await shopify.getProductFullOptions(resolved.handle);
+  const product: ProductFullData | null = await shopify.getFullProduct(resolved.handle);
   console.log(JSON.stringify(product, null, 2));
 
   if (!product) return null;

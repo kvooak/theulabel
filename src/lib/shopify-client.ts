@@ -1,215 +1,12 @@
-import { GraphQLClient, gql } from "graphql-request";
-import { mapProduct, mapVariant, metaobjectToRecord } from "@/lib/utils";
+import { GraphQLClient } from "graphql-request";
+import { mapProduct, mapProductOptions, mapVariant, ShopifyProductOptionsName } from "@/lib/utils";
 import type {
   ProductVariant,
-  OptionValue,
   Product,
   ProductFullData,
-  ProductOption,
-  ShopifyProductResponse,
+  ShopifyProductResponse, ProductOption,
 } from "@/types/shopify";
-
-// -----------------------------------------------------------------------------
-// GRAPHQL QUERIES (STOREFRONT ONLY)
-// -----------------------------------------------------------------------------
-
-export const PRODUCT_BY_TAG_QUERY = gql`
-query ProductsByTagStorefront($tag: String!, $limit: Int!) {
-  products(first: $limit, query: $tag) {
-    edges {
-      node {
-        id
-        title
-        handle
-        description
-        tags
-        featuredImage {
-          url
-          altText
-        }
-        images(first: 50) {
-          nodes {
-            url
-            altText
-          }
-        }
-        options {
-          name
-          optionValues {
-            id
-            name
-            swatch {
-              color
-              image {
-                previewImage {
-                  url
-                  altText
-                }
-                alt
-              }
-            }
-          }
-        }
-        variants(first: 50) {
-          nodes {
-            id
-            title
-            availableForSale
-            quantityAvailable
-            price {
-              amount
-              currencyCode
-            }
-            image {
-              url
-              altText
-            }
-            selectedOptions {
-              name
-              value
-            }
-          }
-        }
-      }
-    }
-  }
-}
-`;
-
-export const PRODUCT_BY_HANDLE_QUERY = gql`
-  query ProductFullStorefront($handle: String!) {
-    product(handle: $handle) {
-      id
-      title
-      handle
-      description
-      tags
-      featuredImage {
-        url
-        altText
-      }
-      images(first: 50) {
-        nodes {
-          url
-          altText
-        }
-      }
-      options {
-        name
-        optionValues {
-          id
-          name
-          swatch {
-            color
-            image {
-              previewImage {
-                url
-                altText
-              }
-              alt    
-            }
-          }
-        }
-      }
-      variants(first: 100) {
-        nodes {
-          id
-          title
-          sku
-          availableForSale
-          quantityAvailable
-          price {
-            amount
-            currencyCode
-          }
-          image {
-            url
-            altText
-          }
-          selectedOptions {
-            name
-            value
-          }
-        }
-      }
-    }
-  }
-`;
-
-export const PRODUCT_BY_LIMIT_QUERY = gql`
-  query ProductsByLimitStorefront($limit: Int!, $cursor: String) {
-    products(first: $limit, after: $cursor) {
-      pageInfo {
-        hasNextPage
-        endCursor
-      }
-      nodes {
-        id
-        title
-        handle
-        description
-        featuredImage {
-          url
-          altText
-        }
-        images(first: 50) {
-          nodes {
-            url
-            altText
-          }
-        }
-        options {
-          name
-          values
-        }
-        variants(first: 100) {
-          nodes {
-            id
-            title
-            availableForSale
-            quantityAvailable
-            price {
-              amount
-              currencyCode
-            }
-            image {
-              url
-              altText
-            }
-            selectedOptions {
-              name
-              value
-            }
-          }
-        }
-        metafield(namespace: "custom", key: "swatches") {
-          references(first: 100) {
-            nodes {
-              __typename
-              ... on Metaobject {
-                id
-                type
-                fields {
-                  key
-                  value
-                  reference {
-                    __typename
-                    ... on MediaImage {
-                      image {
-                        url
-                        altText
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-`;
+import { PRODUCT_BY_HANDLE_QUERY, PRODUCT_BY_LIMIT_QUERY } from "@/lib/shopify-queries.ts";
 
 // -----------------------------------------------------------------------------
 // SUPPORT TYPES
@@ -292,7 +89,7 @@ export class ShopifyClient {
   // STOREFRONT: get product by handle (simple mapped Product)
   // ---------------------------------------------------------------------------
 
-  async getProductByHandle(handle: string): Promise<Product | null> {
+  async getProduct(handle: string): Promise<Product | null> {
     const data = await this.sfRequest<{ product: ShopifyProductResponse | null }>(
       PRODUCT_BY_HANDLE_QUERY,
       { handle },
@@ -326,10 +123,10 @@ export class ShopifyClient {
   }
 
   // ---------------------------------------------------------------------------
-  // STOREFRONT — Full product with options + variants + swatch metaobjects
+  // STOREFRONT — Full product with options + variants + swatch
   // ---------------------------------------------------------------------------
 
-  async getProductFullOptions(handle: string): Promise<ProductFullData | null> {
+  async getFullProduct(handle: string): Promise<ProductFullData | null> {
     const sf = await this.sfRequest<{ product: ShopifyProductResponse }>(
       PRODUCT_BY_HANDLE_QUERY,
       { handle },
@@ -338,92 +135,25 @@ export class ShopifyClient {
     const product = sf.product;
     if (!product) return null;
 
-    // --- 1) Build variants with Storefront inventory (quantityAvailable) ----
     const variants: ProductVariant[] = product.variants.nodes.map(mapVariant);
 
-    // --- 2) Swatches via product metafield → metaobjects ---------------------
-    const metaOptionsMap: Record<string, OptionValue[]> = {};
+    const options: ProductOption = mapProductOptions(product.options);
 
-    const swatchMetafield = product.metafield;
-    const swatchNodes: any[] =
-      swatchMetafield?.references?.nodes?.filter(
-        (n: any) => n && n.__typename === "Metaobject",
-      ) ?? [];
-
-    for (const node of swatchNodes) {
-      const record = metaobjectToRecord(node) ?? {};
-
-      const optionName = record.option_name as string | undefined;
-      const optionValue = record.option_value as string | undefined;
-
-      if (!optionName || !optionValue) continue;
-
-      if (!metaOptionsMap[optionName]) {
-        metaOptionsMap[optionName] = [];
-      }
-
-      metaOptionsMap[optionName].push({
-        name: optionValue,
-        value: optionValue,
-        meta: record,
-      });
-    }
-
-    // --- 3) Build options array, merging Storefront options + swatch meta ----
-    const options: ProductOption[] = product.options.map((o: any) => {
-      const metaValues = metaOptionsMap[o.name];
-
-      if (!metaValues || metaValues.length === 0) {
-        // No metaobjects for this option → plain values
-        return {
-          name: o.name,
-          values: o.values.map(
-            (val: string): OptionValue => ({
-              name: val,
-              value: val,
-            }),
-          ),
-        };
-      }
-
-      // Index swatch meta by value for quick lookup
-      const byValue = new Map<string, OptionValue>();
-      for (const mv of metaValues) {
-        byValue.set(mv.value, mv);
-      }
-
-      // Preserve Storefront order, inject meta if we have it
-      const values: OptionValue[] = o.values.map((val: string) => {
-        const metaVal = byValue.get(val);
-        if (metaVal) return metaVal;
-        return { name: val, value: val };
-      });
-
-      return { name: o.name, values };
-    });
-
-    // --- 4) Grouped: Color → Size → Variant (same structure as before) ------
+    // Grouped: Color → Size → Variant
     const grouped: Record<string, Record<string, ProductVariant | null>> = {};
 
-    const colorOption = options.find(
-      (o) => o.name.toLowerCase() === "color",
-    );
-    const sizeOption = options.find((o) => o.name.toLowerCase() === "size");
+    for (const color of options.colors) {
+      grouped[color.name] = {};
 
-    if (colorOption && sizeOption) {
-      for (const color of colorOption.values) {
-        grouped[color.value] = {};
+      for (const size of options.sizes) {
+        const match = variants.find((v) => {
+          return (
+            v.selectedOptions.some((o: any) => o.name.toLowerCase() === ShopifyProductOptionsName.COLOR && o.value === color.name)
+            && v.selectedOptions.some((o: any) => o.name.toLowerCase() === ShopifyProductOptionsName.SIZE && o.value === size.name)
+          );
+        });
 
-        for (const size of sizeOption.values) {
-          const match = variants.find((v) => {
-            return (
-              v.selectedOptions.some((o: any) => o.name === "Color" && o.value === color.value)
-              && v.selectedOptions.some((o: any) => o.name === "Size" && o.value === size.value)
-            );
-          });
-
-          grouped[color.value][size.value] = match ?? null;
-        }
+        grouped[color.name][size.name] = match ?? null;
       }
     }
 
