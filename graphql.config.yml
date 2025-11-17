@@ -1,0 +1,26 @@
+projects:
+  shopify:
+    schema:
+      url: https://${SHOPIFY_STORE_DOMAIN}/admin/api/2024-10/graphql.json
+      headers:
+        X-Shopify-Access-Token: ${SHOPIFY_ADMIN_TOKEN}
+    includes:
+      - src/**/*.graphql
+      - lib/**/*.graphql
+    excludes:
+      - node_modules
+
+documents:
+  - src/**/*.graphql
+  - lib/**/*.graphql
+
+extensions:
+  endpoints:
+    shopify_admin:
+      url: https://${SHOPIFY_STORE_DOMAIN}/admin/api/2025-10/graphql.json
+      headers:
+        X-Shopify-Access-Token: ${SHOPIFY_ADMIN_TOKEN}
+    shopify_storefront:
+      url: https://${SHOPIFY_STORE_DOMAIN}/api/2025-10/graphql.json
+      headers:
+        X-Shopify-Storefront-Access-Token: ${SHOPIFY_STOREFRONT_TOKEN}

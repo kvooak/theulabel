@@ -13,6 +13,69 @@ import type {
 // GRAPHQL QUERIES (STOREFRONT ONLY)
 // -----------------------------------------------------------------------------
 
+export const PRODUCT_BY_TAG_QUERY = gql`
+query ProductsByTagStorefront($tag: String!, $limit: Int!) {
+  products(first: $limit, query: $tag) {
+    edges {
+      node {
+        id
+        title
+        handle
+        description
+        tags
+        featuredImage {
+          url
+          altText
+        }
+        images(first: 50) {
+          nodes {
+            url
+            altText
+          }
+        }
+        options {
+          name
+          optionValues {
+            id
+            name
+            swatch {
+              color
+              image {
+                previewImage {
+                  url
+                  altText
+                }
+                alt
+              }
+            }
+          }
+        }
+        variants(first: 50) {
+          nodes {
+            id
+            title
+            availableForSale
+            quantityAvailable
+            price {
+              amount
+              currencyCode
+            }
+            image {
+              url
+              altText
+            }
+            selectedOptions {
+              name
+              value
+            }
+          }
+        }
+      }
+    }
+  }
+}
+`;
+
 export const PRODUCT_BY_HANDLE_QUERY = gql`
   query ProductFullStorefront($handle: String!) {
     product(handle: $handle) {
@@ -20,6 +83,7 @@ export const PRODUCT_BY_HANDLE_QUERY = gql`
       title
       handle
       description
+      tags
       featuredImage {
         url
         altText
@@ -32,12 +96,26 @@ export const PRODUCT_BY_HANDLE_QUERY = gql`
       }
       options {
         name
-        values
+        optionValues {
+          id
+          name
+          swatch {
+            color
+            image {
+              previewImage {
+                url
+                altText
+              }
+              alt    
+            }
+          }
+        }
       }
       variants(first: 100) {
         nodes {
           id
           title
+          sku
           availableForSale
           quantityAvailable
           price {
@@ -54,37 +132,12 @@ export const PRODUCT_BY_HANDLE_QUERY = gql`
           }
         }
       }
-      # Swatch metaobjects linked via product metafield
-      metafield(namespace: "custom", key: "swatches") {
-        references(first: 100) {
-          nodes {
-            __typename
-            ... on Metaobject {
-              id
-              type
-              fields {
-                key
-                value
-                reference {
-                  __typename
-                  ... on MediaImage {
-                    image {
-                      url
-                      altText
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
     }
   }
 `;
 
 export const PRODUCT_BY_LIMIT_QUERY = gql`
-  query ProductsByLimit($limit: Int!, $cursor: String) {
+  query ProductsByLimitStorefront($limit: Int!, $cursor: String) {
     products(first: $limit, after: $cursor) {
       pageInfo {
         hasNextPage
