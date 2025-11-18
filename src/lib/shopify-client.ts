@@ -4,7 +4,7 @@ import type {
   ProductVariant,
   Product,
   ProductFullData,
-  ShopifyProductResponse, ProductOption,
+  ShopifyProductResponse, ProductOption, ProductGroupedVariants,
 } from "@/types/shopify";
 import { PRODUCT_BY_HANDLE_QUERY, PRODUCT_BY_LIMIT_QUERY } from "@/lib/shopify-queries.ts";
 
@@ -140,20 +140,17 @@ export class ShopifyClient {
     const options: ProductOption = mapProductOptions(product.options);
 
     // Grouped: Color → Size → Variant
-    const grouped: Record<string, Record<string, ProductVariant | null>> = {};
+    const grouped: ProductGroupedVariants = {};
 
     for (const color of options.colors) {
-      grouped[color.name] = {};
+      grouped[color.name] = [];
 
       for (const size of options.sizes) {
-        const match = variants.find((v) => {
-          return (
-            v.selectedOptions.some((o: any) => o.name.toLowerCase() === ShopifyProductOptionName.COLOR && o.value === color.name)
-            && v.selectedOptions.some((o: any) => o.name.toLowerCase() === ShopifyProductOptionName.SIZE && o.value === size.name)
-          );
-        });
+        const match = variants.find((v) => v.colorName === color.name && v.size === size.name);
 
-        grouped[color.name][size.name] = match ?? null;
+        if (match) {
+          grouped[color.name].push({ ...match, colorHex: color.hex});
+        }
       }
     }
 

@@ -64,27 +64,15 @@ export function mapVariant(v: ShopifyProductVariantResponse): ProductVariant {
   return ({
     id: v.id,
     title: v.title,
+    colorName: v.selectedOptions?.find((option: ShopifySelectedOption) => option.name.toLowerCase() === ShopifyProductOptionName.COLOR)?.value || '',
+    colorHex: null,
+    size:v.selectedOptions?.find((option: ShopifySelectedOption) => option.name.toLowerCase() === ShopifyProductOptionName.SIZE)?.value || '',
     price: parseFloat(v.price.amount),
     currency: v.price.currencyCode,
-    available: v.availableForSale,
-    inventoryQuantity: v.quantityAvailable,
-    selectedOptions: v.selectedOptions,
-    image: v.image,
+    available: v.availableForSale || true,
+    inventoryQuantity: v.quantityAvailable || null,
+    image: v.image || null,
   });
-}
-
-// ------------------------
-//  Color Mapper
-// ------------------------
-
-export function mapColors(
-  variants: ShopifyProductVariantResponse[],
-): string[] {
-  const colors = variants
-    .map(v => v.selectedOptions.find((o: ShopifySelectedOption) => o.name.toLowerCase() === ShopifyProductOptionName.COLOR)?.value)
-    .filter((v) => v !== undefined);
-
-  return Array.from(new Set(colors));
 }
 
 // ------------------------

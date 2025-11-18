@@ -14,7 +14,7 @@ export interface ShopifyImage {
 
 // Returned inside variant.selectedOptions
 export interface ShopifySelectedOption {
-  name:  string;
+  name: string;
   value: string;
 }
 
@@ -22,17 +22,16 @@ export interface ShopifySelectedOption {
 export interface ShopifyProductVariantResponse {
   id: string;
   title: string;
-  availableForSale: boolean;
-  quantityAvailable: number | null;
-
   price: {
     amount: string;
     currencyCode: string;
   };
 
-  selectedOptions: ShopifySelectedOption[];
-
-  image: ShopifyImage | null;
+  sku?: string | null;
+  availableForSale?: boolean;
+  quantityAvailable?: number | null;
+  selectedOptions?: ShopifySelectedOption[];
+  image?: ShopifyImage | null;
 }
 
 // Storefront Product response
@@ -82,6 +81,8 @@ export interface ProductOption {
   sizes: ProductSize[];
 }
 
+export type ProductGroupedVariants = Record<string, Array<ProductVariant>>;
+
 export interface ShopifySwatch {
   color: string;
   image: {
@@ -105,19 +106,20 @@ export interface ShopifyProductOption {
 export interface ProductVariant {
   id: string;
   title: string;
+  colorName: string;
+  colorHex: string | null;
+  size: string;
   price: number;
   currency: string;
   available: boolean;
   inventoryQuantity: number | null;
-  selectedOptions: ShopifySelectedOption[];
   image: ShopifyImage | null;
 }
 
 // Final mapped product with enriched options + swatches
 export interface ProductFullData extends Product {
   variants: ProductVariant[];
-  // grouped[color][size] = variant | null
-  grouped: Record<string, Record<string, ProductVariant | null>>;
+  grouped: ProductGroupedVariants;
 }
 
 // -----------------------------------------------------------------------------
