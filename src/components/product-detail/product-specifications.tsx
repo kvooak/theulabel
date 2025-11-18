@@ -34,18 +34,14 @@ export default function ProductSpecifications({ product, productsBySku }: Produc
           <p className="text-xs text-foreground">{colors.map((c) => c.name).join(" / ")}</p>
           <div className="flex gap-2">
             {colors.map((color) => (
-
               <Link
-                href={`/products/${productsBySku.find((product) => product.options.colors[0].name === color.name)?.handle || "#"}`}
+                href={`/products/${productsBySku.find((product) => product.options.colors[0].name === color.name)?.handle || "/#"}`}
                 key={color.name.toLowerCase()}
               >
                 <div
+                  style={{ backgroundColor: color.hex }}
                   className={
-                    cn(
-                      "border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50",
-                      "w-10 h-10 p-0 border-foreground transition-none cursor-pointer",
-                      `bg-[${color.hex}]`,
-                    )
+                    cn("border w-10 h-10 border-foreground transition-none cursor-pointer")
                   }
                 />
               </Link>

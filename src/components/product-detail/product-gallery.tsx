@@ -3,17 +3,19 @@
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { type Product } from "@/types/shopify.ts";
+import useMobile from "@/components/hooks/use-mobile.tsx";
 
 interface ProductGalleryProps {
   product: Product;
-  isMobile: boolean;
 }
 
-export default function ProductGallery({ product, isMobile }: ProductGalleryProps) {
+export default function ProductGallery({ product }: ProductGalleryProps) {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [canScrollUp, setCanScrollUp] = useState(false);
   const [canScrollDown, setCanScrollDown] = useState(true);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  const isMobile = useMobile();
 
   const handleScroll = (e: WheelEvent) => {
     if (!scrollContainerRef.current) return;
