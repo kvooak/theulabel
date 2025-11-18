@@ -1,5 +1,5 @@
 import { GraphQLClient } from "graphql-request";
-import { mapProduct, mapProductOptions, mapVariant, ShopifyProductOptionName } from "@/lib/utils";
+import { mapProduct, mapProductOptions, mapVariant } from "@/lib/utils";
 import type {
   ProductVariant,
   Product,
@@ -149,7 +149,7 @@ export class ShopifyClient {
         const match = variants.find((v) => v.colorName === color.name && v.size === size.name);
 
         if (match) {
-          grouped[color.name].push({ ...match, colorHex: color.hex});
+          grouped[color.name].push({ ...match, colorHex: color.hex });
         }
       }
     }

@@ -1039,12 +1039,20 @@
     border-style: none;
   }
 
+  .border-background {
+    border-color: var(--background);
+  }
+
   .border-black {
     border-color: var(--color-black);
   }
 
   .border-border {
     border-color: var(--border);
+  }
+
+  .border-foreground {
+    border-color: var(--foreground);
   }
 
   .border-input {
@@ -1061,6 +1069,10 @@
 
   .bg-background {
     background-color: var(--background);
+  }
+
+  .bg-black {
+    background-color: var(--color-black);
   }
 
   .bg-black\/80 {
@@ -1300,6 +1312,10 @@
     font-size: 10px;
   }
 
+  .text-\[12px\] {
+    font-size: 12px;
+  }
+
   .leading-none {
     --tw-leading: 1;
     line-height: 1;
@@ -1518,6 +1534,10 @@
     transition-duration: var(--tw-duration, var(--default-transition-duration));
   }
 
+  .transition-none {
+    transition-property: none;
+  }
+
   .duration-200 {
     --tw-duration: .2s;
     transition-duration: .2s;
@@ -1639,6 +1659,24 @@
   }
 
   @media (hover: hover) {
+    .hover\:h-11:hover {
+      height: calc(var(--spacing) * 11);
+    }
+  }
+
+  @media (hover: hover) {
+    .hover\:w-11:hover {
+      width: calc(var(--spacing) * 11);
+    }
+  }
+
+  @media (hover: hover) {
+    .hover\:w-15:hover {
+      width: calc(var(--spacing) * 15);
+    }
+  }
+
+  @media (hover: hover) {
     .hover\:border-\[var\(--foreground\)\]:hover {
       border-color: var(--foreground);
     }
@@ -1647,6 +1685,12 @@
   @media (hover: hover) {
     .hover\:bg-accent:hover {
       background-color: var(--accent);
+    }
+  }
+
+  @media (hover: hover) {
+    .hover\:bg-background:hover {
+      background-color: var(--background);
     }
   }
 
@@ -1699,6 +1743,13 @@
   }
 
   @media (hover: hover) {
+    .hover\:font-semibold:hover {
+      --tw-font-weight: var(--font-weight-semibold);
+      font-weight: var(--font-weight-semibold);
+    }
+  }
+
+  @media (hover: hover) {
     .hover\:text-accent:hover {
       color: var(--accent);
     }
@@ -1713,6 +1764,12 @@
   @media (hover: hover) {
     .hover\:underline:hover {
       text-decoration-line: underline;
+    }
+  }
+
+  @media (hover: hover) {
+    .hover\:underline-offset-2:hover {
+      text-underline-offset: 2px;
     }
   }
 
