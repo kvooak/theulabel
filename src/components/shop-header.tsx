@@ -22,9 +22,9 @@ export function ShopHeader() {
   return (
     <header>
       {/* Top announcement bars */}
-      <div className="font-good-sans w-full bg-background text-foreground py-[10.5px] text-center text-xs italic">
-        <p>New Drop coming soon.</p>
-      </div>
+      {/*<div className="font-good-sans w-full bg-background text-foreground py-[10.5px] text-center text-xs italic">*/}
+      {/*  <p>New Drop coming soon.</p>*/}
+      {/*</div>*/}
       <div className="font-good-sans w-full bg-foreground text-background py-[10.5px] text-center text-xs italic">
         <p>Chat with us by following the link →</p>
       </div>
@@ -43,6 +43,7 @@ export function ShopHeader() {
                       {
                         label === "SHOP" ? (
                           <NavigationDropdown
+                            triggerClassName={buttonVariants({ variant: "link" })}
                             contentClassName="font-good-sans shadow-none w-[133px]"
                             label={label}
                             items={[
@@ -56,7 +57,7 @@ export function ShopHeader() {
                             href="/"
                             className={cn(
                               buttonVariants({ variant: "link" }),
-                              "px-4 text-xs w-full justify-center",
+                              "text-xs w-full justify-center",
                             )}
                           >
                             {label}
@@ -142,22 +143,34 @@ export function ShopHeader() {
 
           {/* Center: Brand */}
           <div className="absolute left-1/2 -translate-x-1/2 text-center pt-3">
-            <Image
-              className="text-foreground"
-              src="/logo.svg"
-              alt="The U Label Vietnam"
-              width={300}
-              height={300}
-              priority
-            />
+            <Link href="/">
+              <Image
+                className="text-foreground object-cover"
+                src="/logo.svg"
+                alt="The U Label Vietnam"
+                width={250}
+                height={250}
+              />
+            </Link>
           </div>
 
           {/* Right: Bag + Search (search is hidden on mobile) */}
-          <div className="flex items-center gap-1 lg:gap-6 lg:pr-6">
-            <Button variant="outline" size="sm" className="relative flex items-center gap-1">
+          <div className="flex items-center gap-1 lg:gap-6">
+            <Link
+              href="#"
+              className={cn(
+                buttonVariants({ variant: "link" }),
+                "text-balance justify-start px-0",
+              )}
+            >
               <ShoppingBag className="h-4 w-4" />
               <span className="text-xs">BAG 00</span>
-            </Button>
+            </Link>
+
+            {/*<Button variant="link" size="sm" className="relative cursor-pointer flex items-center gap-1">*/}
+            {/*  <ShoppingBag className="h-4 w-4" />*/}
+            {/*  <span className="text-xs">BAG 00</span>*/}
+            {/*</Button>*/}
 
             <div className="relative hidden md:flex md:w-50 lg:w-80">
               <Input

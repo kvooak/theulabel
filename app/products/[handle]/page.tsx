@@ -15,7 +15,7 @@ export default async function Page({ params }: { params: Promise<{ handle: strin
   const { items: productsBySku } = await shopify.getProductsByTag({ tag: product.tags[0] || "" });
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="container mt-27 mx-auto min-h-screen bg-background">
       <div className="flex overflow-hidden">
         <ProductInfo product={product} />
         <ProductGallery product={product} />

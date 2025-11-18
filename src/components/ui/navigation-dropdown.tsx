@@ -38,29 +38,30 @@ export function NavigationDropdown({
     <DropdownMenu open={open} onOpenChange={setOpen}>
       <DropdownMenuTrigger
         className={cn(
-          "flex items-center gap-1 text-xs uppercase py-3 ",
           triggerClassName,
+          "cursor-pointer flex items-center gap-2 text-xs uppercase",
         )}
       >
-        {label} {open ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+        {label} {open ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
       </DropdownMenuTrigger>
 
       <DropdownMenuContent
         align="start"
         className={cn(
-          "-mt-1 p-0 border-none bg-background text-foreground rounded-none shadow-md",
+          "-mt-1 ml-2 p-0 border-none bg-background/80 text-foreground rounded-none",
           contentClassName,
         )}
       >
         {items.map((item) => (
           <DropdownMenuItem
-            className="px-0 py-[1px] focus:bg-muted-foreground focus:text-background hover:text-background hover:bg-muted-foreground"
-            key={item.label} asChild
+            className="cursor-pointer px-1 py-0.5 focus:bg-muted-foreground focus:text-background hover:text-foreground/80"
+            key={item.label}
+            asChild
           >
             <Link
               href={item.href}
               className={cn(
-                "hover:text-white hover:bg-black block w-full text-left text-[12px] uppercase tracking-tight ",
+                "hover:text-white hover:bg-black block w-full text-left text-xs uppercase tracking-tight ",
                 itemClassName,
                 item.className,
               )}

@@ -75,19 +75,13 @@ export default function ProductGallery({ product }: ProductGalleryProps) {
       className={`product-gallery overflow-y-scroll ${
         isMobile
           ? "w-full h-auto"
-          : "w-1/3 h-screen sticky top-0 "
+          : "w-1/3 h-screen sticky top-0"
       }`}
       style={{
         scrollbarWidth: "none",
         msOverflowStyle: "none",
       }}
     >
-      <style>{`
-        .product-gallery::-webkit-scrollbar {
-          display: none;
-        }
-      `}</style>
-
       <div className="flex flex-col gap-y-1 px-1">
         {product.images.map((image, index) => (
           <div
