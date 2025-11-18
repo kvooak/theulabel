@@ -52,7 +52,7 @@ export async function ProductGrid() {
         </div>
       </div>
       <div
-        className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-1 w-screen max-w-none relative left-1/2 right-1/2 -translate-x-1/2">
+        className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-[2px] w-screen max-w-none relative left-1/2 right-1/2 -translate-x-1/2">
         {page.items.map((product: Product) => (
           <ProductCard key={product.id} product={product} />
         ))}
