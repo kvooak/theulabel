@@ -9,16 +9,17 @@ export default async function Page({ params }: { params: Promise<{ handle: strin
   const shopify = ShopifyClient.getInstance();
 
   const product: ProductFullData | null = await shopify.getFullProduct(resolved.handle);
-  // console.log(JSON.stringify(product, null, 2));
 
   if (!product) return null;
+
+  const { items: productsBySku } = await shopify.getProductsByTag({ tag: product.tags[0] || "" });
 
   return (
     <div className="min-h-screen bg-background">
       <div className="flex overflow-hidden">
         <ProductInfo product={product} />
         <ProductGallery product={product} isMobile={false} />
-        <ProductSpecifications product={product} />
+        <ProductSpecifications product={product} productsBySku={productsBySku} />
       </div>
     </div>
   );

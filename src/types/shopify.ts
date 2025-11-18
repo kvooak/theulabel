@@ -40,6 +40,7 @@ export interface ShopifyProductResponse {
   title: string;
   handle: string;
   description: string | null;
+  tags: string[];
 
   featuredImage: ShopifyImage | null;
 
@@ -131,9 +132,10 @@ export interface Product {
   title: string;
   handle: string;
   description: string | null;
+  tags: string[];
   currency: string | null;
 
-  options?: ProductOption;
+  options: ProductOption;
   featuredImage: ProductImage | null;
   images: ProductImage[];
   variants: ProductVariant[];

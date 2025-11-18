@@ -18,7 +18,7 @@ export const PRODUCT_BY_TAG_QUERY = gql`
                         url
                         altText
                     }
-                    images(first: 50) {
+                    images(first: 10) {
                         nodes {
                             url
                             altText
@@ -45,6 +45,7 @@ export const PRODUCT_BY_TAG_QUERY = gql`
                         nodes {
                             id
                             title
+                            sku
                             availableForSale
                             quantityAvailable
                             price {
@@ -102,7 +103,7 @@ export const PRODUCT_BY_HANDLE_QUERY = gql`
                     }
                 }
             }
-            variants(first: 100) {
+            variants(first: 50) {
                 nodes {
                     id
                     title

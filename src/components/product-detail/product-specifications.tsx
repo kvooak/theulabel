@@ -1,19 +1,23 @@
 import { Button } from "@/components/ui/button";
 import type { ProductFullData, ProductVariant } from "@/types/shopify.ts";
 import { cn, formatPrice } from "@/lib/utils.ts";
+import Link from "next/link";
 
 interface ProductSpecificationsProps {
   product: ProductFullData;
+  productsBySku: ProductFullData[];
 }
 
-export default function ProductSpecifications({ product }: ProductSpecificationsProps) {
-  console.log(JSON.stringify(product, null, 2));
-
-  const colorNames: string[] = [];
-  Object.entries(product.grouped).forEach(([colorName, variants]: [string, ProductVariant[]]) => {
-    colorNames.push(colorName);
+export default function ProductSpecifications({ product, productsBySku }: ProductSpecificationsProps) {
+  const colors = productsBySku.map((product: ProductFullData) => {
+    return ({
+      name: product.options.colors[0].name,
+      hex: product.options.colors[0].hex,
+    });
   });
 
+  // console.log("product", product);
+  // console.log("productsBySku", productsBySku);
 
   return (
     <div
@@ -27,22 +31,31 @@ export default function ProductSpecifications({ product }: ProductSpecifications
       <div className="font-good-sans flex flex-col gap-4">
         <p className="text-xs text-foreground uppercase">Color</p>
         <div className="flex flex-col gap-2">
-          <p className="text-xs text-foreground">{colorNames.join(" / ")}</p>
+          <p className="text-xs text-foreground">{colors.map((c) => c.name).join(" / ")}</p>
           <div className="flex gap-2">
-            {colorNames.map((colorName: string) => (
-              <div
-                key={colorName.toLowerCase()}
-                className={cn(
-                  "w-10 h-10 border border-border",
-                  `bg-[${product.grouped[colorName][0].colorHex}]`,
-                )}
-              />
+            {colors.map((color) => (
+
+              <Link
+                href={`/products/${productsBySku.find((product) => product.options.colors[0].name === color.name)?.handle || "#"}`}
+                key={color.name.toLowerCase()}
+              >
+                <div
+                  className={
+                    cn(
+                      "border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50",
+                      "w-10 h-10 p-0 border-foreground transition-none cursor-pointer",
+                      `bg-[${color.hex}]`,
+                    )
+                  }
+                />
+              </Link>
             ))}
           </div>
         </div>
       </div>
 
-      {/* Size Selection */}
+      {/* Size Selection */
+      }
       <div className="font-good-sans flex flex-col gap-4">
         <p className="text-xs text-foreground uppercase">Size</p>
         <div className="flex gap-2">
@@ -58,7 +71,6 @@ export default function ProductSpecifications({ product }: ProductSpecifications
         </div>
       </div>
 
-      {/* Price */}
       <div className="font-good-sans flex flex-col gap-2">
         <p className="text-xs text-foreground uppercase">Price</p>
         <p

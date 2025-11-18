@@ -6,15 +6,24 @@ import type {
   ProductFullData,
   ShopifyProductResponse, ProductOption, ProductGroupedVariants,
 } from "@/types/shopify";
-import { PRODUCT_BY_HANDLE_QUERY, PRODUCT_BY_LIMIT_QUERY } from "@/lib/shopify-queries.ts";
+import { PRODUCT_BY_HANDLE_QUERY, PRODUCT_BY_LIMIT_QUERY, PRODUCT_BY_TAG_QUERY } from "@/lib/shopify-queries.ts";
 
 // -----------------------------------------------------------------------------
 // SUPPORT TYPES
 // -----------------------------------------------------------------------------
 
-type PaginationArgs = {
+interface PaginationArgs {
   limit?: number;
   cursor?: string | null;
+}
+
+interface SearchByTagArgs {
+  limit?: number;
+  tag: string;
+}
+
+type Result<T> = {
+  items: T[];
 };
 
 type PaginatedResult<T> = {
@@ -120,6 +129,56 @@ export class ShopifyClient {
       nextCursor: pageInfo.endCursor,
       hasNextPage: pageInfo.hasNextPage,
     };
+  }
+
+  // ---------------------------------------------------------------------------
+  // STOREFRONT: Get Full Products By Tags
+  // ---------------------------------------------------------------------------
+
+  async getProductsByTag({ limit = 10, tag }: SearchByTagArgs): Promise<Result<ProductFullData>> {
+    if (tag === "") {
+      return {
+        items: [],
+      };
+    }
+
+    const data = await this.sfRequest<{
+      products: {
+        edges: { node: ShopifyProductResponse }[];
+      };
+    }>(PRODUCT_BY_TAG_QUERY, { limit, tag });
+
+    const { edges } = data.products;
+
+    const items = edges
+      .map((edge) => edge.node)
+      .map((node) => {
+        const variants: ProductVariant[] = node.variants.nodes.map(mapVariant);
+        const options: ProductOption = mapProductOptions(node.options);
+
+        // Grouped: Color → Size → Variant
+        const grouped: ProductGroupedVariants = {};
+
+        for (const color of options.colors) {
+          grouped[color.name] = [];
+
+          for (const size of options.sizes) {
+            const match = variants.find((v) => v.colorName === color.name && v.size === size.name);
+
+            if (match) {
+              grouped[color.name].push({ ...match, colorHex: color.hex });
+            }
+          }
+        }
+        return ({
+          ...mapProduct(node),
+          options,
+          variants,
+          grouped,
+        });
+      });
+
+    return { items };
   }
 
   // ---------------------------------------------------------------------------

@@ -85,7 +85,14 @@ export function mapProduct(p: ShopifyProductResponse): Product {
     title: p.title,
     handle: p.handle,
     description: p.description ?? null,
+    tags: p.tags,
     currency: p.variants.nodes[0].price.currencyCode,
+
+    // Here to comply with the Full Product Data type. TODO fix this
+    options: {
+      colors: [],
+      sizes: []
+    },
 
     // Featured image (Storefront API)
     featuredImage: mapPreviewImage(p.featuredImage ?? null),
