@@ -18,6 +18,7 @@ export default function ProductSpecifications({ product, productsBySku }: Produc
 
   // console.log("product", product);
   // console.log("productsBySku", productsBySku);
+  // console.log('colors', colors);
 
   return (
     <div
@@ -29,9 +30,8 @@ export default function ProductSpecifications({ product, productsBySku }: Produc
 
       {/* Color Selection */}
       <div className="font-good-sans flex flex-col gap-4">
-        <p className="text-xs text-foreground uppercase">Color</p>
+        <p className="text-[10px] text-foreground uppercase">Color</p>
         <div className="flex flex-col gap-2">
-          <p className="text-xs text-foreground">{colors.map((c) => c.name).join(" / ")}</p>
           <div className="flex gap-2">
             {colors.map((color) => (
               <Link
@@ -41,7 +41,7 @@ export default function ProductSpecifications({ product, productsBySku }: Produc
                 <div
                   style={{ backgroundColor: color.hex }}
                   className={
-                    cn("border w-10 h-10 border-foreground transition-none cursor-pointer")
+                    cn("hover:border-muted-foreground hover:border-3 border w-10 h-10 border-foreground transition-none cursor-pointer")
                   }
                 />
               </Link>
@@ -53,7 +53,7 @@ export default function ProductSpecifications({ product, productsBySku }: Produc
       {/* Size Selection */
       }
       <div className="font-good-sans flex flex-col gap-4">
-        <p className="text-xs text-foreground uppercase">Size</p>
+        <p className="text-[10px] text-foreground uppercase">Size</p>
         <div className="flex gap-2">
           {product.variants.map((v: ProductVariant) => v.size).map((size) => (
             <Button
@@ -68,7 +68,7 @@ export default function ProductSpecifications({ product, productsBySku }: Produc
       </div>
 
       <div className="font-good-sans flex flex-col gap-2">
-        <p className="text-xs text-foreground uppercase">Price</p>
+        <p className="text-[10px] text-foreground uppercase">Price</p>
         <p
           className="text-[8px] lg:text-xs font-good-sans underline-offset-2 lg:underline-offset-5 underline leading-none">
           {product.variants[1].currency}{formatPrice(product.variants[0].price)}
@@ -76,7 +76,7 @@ export default function ProductSpecifications({ product, productsBySku }: Produc
       </div>
 
       <Button
-        className="font-good-sans text-sm w-2/3 bg-primary cursor-pointer hover:bg-primary/85 text-primary-foreground tracking-wider py-6 duration-300 rounded-full">
+        className="font-good-sans text-sm w-2/3 bg-foreground cursor-pointer hover:bg-primary/85 text-primary-foreground tracking-wider py-6 duration-300 rounded-full">
         ORDER
       </Button>
     </div>
