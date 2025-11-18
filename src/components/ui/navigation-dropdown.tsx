@@ -48,16 +48,19 @@ export function NavigationDropdown({
       <DropdownMenuContent
         align="start"
         className={cn(
-          "mt-2 w-48 bg-background text-foreground border border-border rounded-none shadow-md",
+          "-mt-1 p-0 border-none bg-background text-foreground rounded-none shadow-md",
           contentClassName,
         )}
       >
         {items.map((item) => (
-          <DropdownMenuItem key={item.href} asChild>
+          <DropdownMenuItem
+            className="px-0 py-[1px] focus:bg-muted-foreground focus:text-background hover:text-background hover:bg-muted-foreground"
+            key={item.label} asChild
+          >
             <Link
               href={item.href}
               className={cn(
-                "block w-full text-left text-xs uppercase tracking-widest py-1.5 hover:bg-muted/40",
+                "hover:text-white hover:bg-black block w-full text-left text-[12px] uppercase tracking-tight ",
                 itemClassName,
                 item.className,
               )}
