@@ -34,7 +34,7 @@ export default function ProductSpecifications({ product }: ProductSpecifications
                 key={colorName.toLowerCase()}
                 className={cn(
                   "w-10 h-10 border border-border",
-                  `bg-[${product.grouped[colorName][0].colorHex}]`
+                  `bg-[${product.grouped[colorName][0].colorHex}]`,
                 )}
               />
             ))}
@@ -67,10 +67,9 @@ export default function ProductSpecifications({ product }: ProductSpecifications
         </p>
       </div>
 
-      {/* Pre-order Button */}
       <Button
-        className="font-good-sans w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold py-6 rounded-full">
-        BUY
+        className="font-good-sans text-sm w-2/3 bg-primary cursor-pointer hover:bg-primary/85 text-primary-foreground tracking-wider py-6 duration-300 rounded-full">
+        ORDER
       </Button>
     </div>
   )
