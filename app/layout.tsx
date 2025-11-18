@@ -18,10 +18,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <title>THE U LABEL SHOP</title>
       </head>
       <body className="bg-background text-foreground">
-      <div className="min-h-screen bg-background">
-        <ShopHeader />
-        {children}
-      </div>
+        <div className="min-h-screen bg-background">
+          <ShopHeader />
+          {children}
+        </div>
       </body>
     </html>
 );

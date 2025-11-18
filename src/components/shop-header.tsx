@@ -153,7 +153,7 @@ export function ShopHeader() {
           </div>
 
           {/* Right: Bag + Search (search is hidden on mobile) */}
-          <div className="flex items-center gap-1 lg:gap-8 lg:pr-18">
+          <div className="flex items-center gap-1 lg:gap-6 lg:pr-6">
             <Button variant="outline" size="sm" className="relative flex items-center gap-1">
               <ShoppingBag className="h-4 w-4" />
               <span className="text-xs">BAG 00</span>
