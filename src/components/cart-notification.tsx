@@ -50,7 +50,7 @@ export function CartNotification({ item, isVisible, onClose }: CartNotificationP
         </div>
 
         {/* Product Details */}
-        <div className="py-6 px-8 space-y-4">
+        <div className="pt-2 pb-6 px-8 space-y-4">
           <div className="flex gap-4">
             <div className="w-20 h-32 flex-shrink-0 overflow-hidden">
               <Image width={400} height={600} src={item.image || "/placeholder.svg"} alt={item.name}
@@ -71,7 +71,7 @@ export function CartNotification({ item, isVisible, onClose }: CartNotificationP
               // className="w-full border-2 border-gray-900 bg-white text-gray-900 hover:bg-gray-50"
               className="w-full border border-foreground hover:border-foreground/95 hover:text-muted-foreground/95 uppercase transition-none font-good-sans font-thin text-[10px] bg-background cursor-pointer hover:bg-background/85 text-foreground tracking-wide py-6 rounded-full"
             >
-              VIEW MY CART ({item.quantity})
+              VIEW MY BAG ({item.quantity})
             </Button>
             <Button// className="w-full bg-gray-900 text-white hover:bg-gray-800"
               className="w-full uppercase transition-none font-good-sans font-thin text-[10px] bg-foreground cursor-pointer hover:bg-primary/85 text-background tracking-wide py-6 rounded-full"

@@ -47,7 +47,7 @@ export function AddToCartButton({
   return (
     <>
       <Button onClick={handleAddToCart} className={className}>
-        Add to Cart
+        Add to Bag
       </Button>
 
       <CartNotification item={notificationItem} isVisible={showNotification}
