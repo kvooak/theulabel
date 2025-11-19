@@ -15,9 +15,13 @@ import Link from "next/link";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { NavigationDropdown } from "@/components/ui/navigation-dropdown.tsx";
+import { useCart } from "@/lib/card-context.tsx";
+import useItemCount from "@/components/hooks/use-item-count.tsx";
 
 export function ShopHeader() {
   const navItems = ["HOME", "SHOP", "NEW ARRIVALS"];
+  const { items } = useCart();
+  const itemCount = useItemCount(items);
 
   return (
     <header>
@@ -164,7 +168,7 @@ export function ShopHeader() {
               )}
             >
               <ShoppingBag className="h-4 w-4" />
-              <span className="text-xs">BAG 00</span>
+              <span className="text-xs">BAG {itemCount.toString().padStart(2, "0")}</span>
             </Link>
 
             {/*<Button variant="link" size="sm" className="relative cursor-pointer flex items-center gap-1">*/}

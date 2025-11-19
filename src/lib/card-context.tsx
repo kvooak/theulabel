@@ -52,7 +52,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       );
 
       if (existingItem) {
-        return prevItems.map((item) =>
+        return prevItems.map((item: CartItem) =>
           item === existingItem ? { ...item, quantity: item.quantity + newItem.quantity } : item,
         );
       }

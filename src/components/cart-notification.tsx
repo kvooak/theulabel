@@ -3,8 +3,9 @@
 import { useState, useEffect } from "react";
 import { X, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { type CartItem } from "@/lib/card-context.tsx";
+import { type CartItem, useCart } from "@/lib/card-context.tsx";
 import Image from "next/image";
+import useItemCount from "@/components/hooks/use-item-count.tsx";
 
 interface CartNotificationProps {
   item: CartItem | null;
@@ -14,6 +15,8 @@ interface CartNotificationProps {
 
 export function CartNotification({ item, isVisible, onClose }: CartNotificationProps) {
   const [autoClose, setAutoClose] = useState(false);
+  const { items } = useCart();
+  const itemCount = useItemCount(items);
 
   useEffect(() => {
     if (isVisible) {
@@ -42,7 +45,7 @@ export function CartNotification({ item, isVisible, onClose }: CartNotificationP
         <div className="flex items-center justify-between p-6">
           <div className="flex items-center gap-2">
             <Check className="w-4 h-4" />
-            <span className="text-xs">ITEM ADDED TO YOUR CART</span>
+            <span className="text-xs">ITEM ADDED TO YOUR BAG</span>
           </div>
           <Button variant={"link"} className="hover:cursor-pointer absolute top-2 right-2" onClick={onClose}>
             <X width={16} height={16} />
@@ -68,12 +71,11 @@ export function CartNotification({ item, isVisible, onClose }: CartNotificationP
           {/* Actions */}
           <div className="space-y-2 pt-2">
             <Button
-              // className="w-full border-2 border-gray-900 bg-white text-gray-900 hover:bg-gray-50"
               className="w-full border border-foreground hover:border-foreground/95 hover:text-muted-foreground/95 uppercase transition-none font-good-sans font-thin text-[10px] bg-background cursor-pointer hover:bg-background/85 text-foreground tracking-wide py-6 rounded-full"
             >
-              VIEW MY BAG ({item.quantity})
+              VIEW MY BAG ({itemCount})
             </Button>
-            <Button// className="w-full bg-gray-900 text-white hover:bg-gray-800"
+            <Button
               className="w-full uppercase transition-none font-good-sans font-thin text-[10px] bg-foreground cursor-pointer hover:bg-primary/85 text-background tracking-wide py-6 rounded-full"
             >
               CHECK OUT
