@@ -1,7 +1,11 @@
-import { Button } from "@/components/ui/button";
+"use client";
+
+import { useState, useMemo } from "react";
+import { Button } from "@/components/ui/button.tsx";
 import type { ProductFullData, ProductVariant } from "@/types/shopify.ts";
 import { cn, formatPrice } from "@/lib/utils.ts";
 import Link from "next/link";
+import { AddToCartButton } from "@/components/add-to-card-button.tsx";
 
 interface ProductSpecificationsProps {
   product: ProductFullData;
@@ -9,6 +13,9 @@ interface ProductSpecificationsProps {
 }
 
 export default function ProductSpecifications({ product, productsBySku }: ProductSpecificationsProps) {
+  const [selectedSize, setSelectedSize] = useState<string>(product.variants[0].size);
+  const [selectedColor, setSelectedColor] = useState<string>(product.options.colors[0].name);
+
   const colors = productsBySku.map((product: ProductFullData) => {
     return ({
       name: product.options.colors[0].name,
@@ -16,13 +23,14 @@ export default function ProductSpecifications({ product, productsBySku }: Produc
     });
   });
 
-  // console.log("product", product);
-  // console.log("productsBySku", productsBySku);
-  // console.log('colors', colors);
+  const selectedVariant = useMemo(() => {
+    return product.variants.find(
+      (v) => v.size === selectedSize && v.colorName === selectedColor,
+    ) || product.variants[0];
+  }, [selectedSize, selectedColor, product.variants]);
 
   return (
-    <div
-      className="lg:flex flex-col w-1/3 pl-16 pr-8 pb-12 overflow-y-auto scrollable-container gap-8">
+    <div className="lg:flex flex-col w-1/3 pl-16 pr-8 pb-12 overflow-y-auto scrollable-container gap-8">
       {/* Product Title and ID */}
       <div className="font-serif flex flex-col gap-1">
         <h1 className="text-4xl italic font-light text-foreground">{product.title}</h1>
@@ -41,7 +49,7 @@ export default function ProductSpecifications({ product, productsBySku }: Produc
                 <div
                   style={{ backgroundColor: color.hex }}
                   className={
-                    cn("hover:border-muted-foreground hover:border-3 border w-10 h-10 border-foreground transition-none cursor-pointer")
+                    cn("hover:border-muted-foreground hover:border-3 border w-10 h-10 border-foreground transition-none cursor-pointer", selectedColor === color.name && "border-2")
                   }
                 />
               </Link>
@@ -50,16 +58,20 @@ export default function ProductSpecifications({ product, productsBySku }: Produc
         </div>
       </div>
 
-      {/* Size Selection */
-      }
+      {/* Size Selection */}
       <div className="font-good-sans flex flex-col gap-4">
         <p className="text-[10px] text-foreground uppercase">Size</p>
         <div className="flex gap-2">
-          {product.variants.map((v: ProductVariant) => v.size).map((size) => (
+          {Array.from(new Set(product.variants.map((v: ProductVariant) => v.size))).map((size) => (
             <Button
               key={`${product.title.toLowerCase()}-size-${size}`}
+              onClick={() => setSelectedSize(size)}
               variant="outline"
-              className="w-10 h-10 p-0 border-foreground hover:bg-background transition-none hover:font-semibold hover:underline hover:underline-offset-2 cursor-pointer text-sm"
+              className={cn(
+                "w-10 h-10 p-0 border-foreground hover:bg-background transition-none cursor-pointer text-sm",
+                "hover:border-foreground/80 hover:border-2",
+                selectedSize === size ? "underline underline-offset-4 font-normal" : "",
+              )}
             >
               {size}
             </Button>
@@ -71,15 +83,19 @@ export default function ProductSpecifications({ product, productsBySku }: Produc
         <p className="text-[10px] text-foreground uppercase">Price</p>
         <p
           className="text-[8px] lg:text-xs font-good-sans underline-offset-2 lg:underline-offset-5 underline leading-none">
-          {product.variants[1].currency}{formatPrice(product.variants[0].price)}
+          {selectedVariant.currency}{formatPrice(selectedVariant.price)}
         </p>
       </div>
 
-      <Button
-        className="font-good-sans text-sm w-2/3 bg-foreground cursor-pointer hover:bg-primary/85 text-primary-foreground tracking-wider py-6 duration-300 rounded-full">
-        ORDER
-      </Button>
+      <AddToCartButton
+        productId={selectedVariant.id}
+        productName={product.title}
+        productImage={selectedVariant.image?.url || product.featuredImage?.url || ""}
+        productPrice={selectedVariant.price}
+        selectedSize={selectedSize}
+        selectedColor={selectedColor}
+        className="uppercase transition-none font-good-sans font-thin text-xs w-2/3 bg-foreground cursor-pointer hover:bg-primary/85 text-background tracking-widest py-6 rounded-full"
+      />
     </div>
-  )
-    ;
+  );
 }

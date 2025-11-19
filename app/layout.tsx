@@ -1,6 +1,7 @@
 import React, { ReactNode } from "react";
 import "./globals.css";
 import { ShopHeader } from "@/components/shop-header.tsx";
+import { CartProvider } from "@/lib/card-context.tsx";
 
 export const metadata = {
   title: "The U Label",
@@ -22,19 +23,21 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         scrollbarWidth: "none",
         msOverflowStyle: "none",
       }}
-      className="overflow-y-scroll bg-background text-foreground"
+      className="font-good-sans subpixel-antialiased overflow-y-scroll bg-background text-foreground"
     >
-      <style>
-        {`
+    <style>
+      {`
           ::-webkit-scrollbar {
             display: none;
           }
         `}
-      </style>
-      <div className="min-h-screen bg-background">
+    </style>
+    <div className="min-h-screen bg-background">
+      <CartProvider>
         <ShopHeader />
         {children}
-      </div>
+      </CartProvider>
+    </div>
     </body>
     </html>
   );

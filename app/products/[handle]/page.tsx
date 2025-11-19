@@ -1,6 +1,6 @@
-import ProductInfo from "@/components/product-detail/product-info.tsx";
-import ProductGallery from "@/components/product-detail/product-gallery.tsx";
-import ProductSpecifications from "@/components/product-detail/product-specifications.tsx";
+import ProductInfo from "@/components/product-info.tsx";
+import ProductGallery from "@/components/product-gallery.tsx";
+import ProductSpecifications from "@/components/product-specifications.tsx";
 import { ShopifyClient } from "@/lib/shopify-client.ts";
 import { ProductFullData } from "@/types/shopify.ts";
 
