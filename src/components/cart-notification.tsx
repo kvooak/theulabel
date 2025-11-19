@@ -2,10 +2,12 @@
 
 import { useState, useEffect } from "react";
 import { X, Check } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { type CartItem, useCart } from "@/lib/card-context.tsx";
 import Image from "next/image";
 import useItemCount from "@/components/hooks/use-item-count.tsx";
+import Link from "next/link";
+import { cn } from "@/lib/utils.ts";
 
 interface CartNotificationProps {
   item: CartItem | null;
@@ -14,7 +16,7 @@ interface CartNotificationProps {
 }
 
 export function CartNotification({ item, isVisible, onClose }: CartNotificationProps) {
-  const [autoClose, setAutoClose] = useState(false);
+  const [_autoClose, setAutoClose] = useState(false);
   const { items } = useCart();
   const itemCount = useItemCount(items);
 
@@ -70,11 +72,15 @@ export function CartNotification({ item, isVisible, onClose }: CartNotificationP
 
           {/* Actions */}
           <div className="space-y-2 pt-2">
-            <Button
-              className="w-full border border-foreground hover:border-foreground/95 hover:text-muted-foreground/95 uppercase transition-none font-good-sans font-thin text-[10px] bg-background cursor-pointer hover:bg-background/85 text-foreground tracking-wide py-6 rounded-full"
+            <Link
+              className={cn(
+                buttonVariants({ variant: 'default'}),
+                "w-full border border-foreground hover:border-foreground/95 hover:text-muted-foreground/95 uppercase transition-none font-good-sans font-thin text-[10px] bg-background cursor-pointer hover:bg-background/85 text-foreground tracking-wide py-6 rounded-full"
+              )}
+              href="/cart"
             >
               VIEW MY BAG ({itemCount})
-            </Button>
+            </Link>
             <Button
               className="w-full uppercase transition-none font-good-sans font-thin text-[10px] bg-foreground cursor-pointer hover:bg-primary/85 text-background tracking-wide py-6 rounded-full"
             >

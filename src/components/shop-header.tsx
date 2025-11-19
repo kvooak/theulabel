@@ -161,7 +161,7 @@ export function ShopHeader() {
           {/* Right: Bag + Search (search is hidden on mobile) */}
           <div className="flex items-center gap-1 lg:gap-6">
             <Link
-              href="#"
+              href="/cart"
               className={cn(
                 buttonVariants({ variant: "link" }),
                 "text-balance justify-start px-0",

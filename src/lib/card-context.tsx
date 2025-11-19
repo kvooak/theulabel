@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 
 export interface CartItem {
+  cartId: string; // Unique ID for this cart item (combines productId + size + color)
   id: string;
   name: string;
   price: number;
@@ -15,8 +16,8 @@ export interface CartItem {
 interface CartContextType {
   items: CartItem[];
   addItem: (item: CartItem) => void;
-  removeItem: (id: string) => void;
-  updateQuantity: (id: string, quantity: number) => void;
+  removeItem: (cartId: string) => void;
+  updateQuantity: (cartId: string, quantity: number) => void;
   clearCart: () => void;
   cartCount: number;
 }
@@ -48,12 +49,12 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const addItem = (newItem: CartItem) => {
     setItems((prevItems) => {
       const existingItem = prevItems.find(
-        (item) => item.id === newItem.id && item.size === newItem.size && item.color === newItem.color,
+        (item) => item.cartId === newItem.cartId,
       );
 
       if (existingItem) {
-        return prevItems.map((item: CartItem) =>
-          item === existingItem ? { ...item, quantity: item.quantity + newItem.quantity } : item,
+        return prevItems.map((item) =>
+          item.cartId === newItem.cartId ? { ...item, quantity: item.quantity + newItem.quantity } : item,
         );
       }
 
@@ -61,16 +62,16 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     });
   };
 
-  const removeItem = (id: string) => {
-    setItems((prevItems) => prevItems.filter((item) => item.id !== id));
+  const removeItem = (cartId: string) => {
+    setItems((prevItems) => prevItems.filter((item) => item.cartId !== cartId));
   };
 
-  const updateQuantity = (id: string, quantity: number) => {
+  const updateQuantity = (cartId: string, quantity: number) => {
     if (quantity <= 0) {
-      removeItem(id);
+      removeItem(cartId);
     } else {
       setItems((prevItems) =>
-        prevItems.map((item) => (item.id === id ? { ...item, quantity } : item)),
+        prevItems.map((item) => (item.cartId === cartId ? { ...item, quantity } : item)),
       );
     }
   };
