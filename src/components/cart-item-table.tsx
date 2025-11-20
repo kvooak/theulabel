@@ -1,25 +1,20 @@
-"use client";
-
 import { CartItemRow } from "@/components/cart-item-row";
-import { useCart } from "@/lib/card-context.tsx";
+import { type CartItem } from "@/lib/card-context.tsx";
 
-export function CartItemsTable() {
-  const { items } = useCart();
-
+export function CartItemsTable({ items }: { items: CartItem[] }) {
   return (
     <div>
       {/* Table Header */}
-      <div className="grid grid-cols-12 gap-4 pb-4 border-b border-gray-300 mb-8">
-        <div className="col-span-4 text-xs font-semibold text-gray-700">PRODUCT</div>
-        <div className="col-span-3 text-xs font-semibold text-gray-700">AVAILABILITY</div>
-        <div className="col-span-3 text-xs font-semibold text-gray-700">QUANTITY</div>
-        <div className="col-span-2 text-xs font-semibold text-gray-700 text-right">TOTAL</div>
+      <div className="grid grid-cols-12 gap-4 border-gray-300 mb-8">
+        <div className="col-span-6 text-[10px] uppercase">PRODUCT</div>
+        <div className="col-span-3 text-[10px] text-center uppercase">QUANTITY</div>
+        <div className="col-span-3 text-[10px] text-right uppercase">TOTAL</div>
       </div>
 
       {/* Cart Items */}
       <div className="space-y-8">
         {items.map((item) => (
-          <CartItemRow key={item.cartId} item={item} />
+          <CartItemRow key={item.id} item={item} />
         ))}
       </div>
     </div>

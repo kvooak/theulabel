@@ -63,7 +63,7 @@ export function CartNotification({ item, isVisible, onClose }: CartNotificationP
             </div>
 
             <div className="text-xs flex-1 space-y-1">
-              <h3 className="ont-semibold tracking-wide">{item.name}</h3>
+              <h3 className="font-semibold tracking-wide">{item.name}</h3>
               <p className="tracking-wide">Size: {item.size}</p>
               <p className="tracking-wide">Color: {item.color}</p>
               <p className="tracking-wide font-semibold">Available</p>

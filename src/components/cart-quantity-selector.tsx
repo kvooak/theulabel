@@ -1,6 +1,7 @@
 "use client";
 
 import { useCart } from "@/lib/card-context";
+import { Button } from "@/components/ui/button.tsx";
 
 interface CartQuantitySelectorProps {
   cartId: string;
@@ -11,20 +12,22 @@ export function CartQuantitySelector({ cartId, quantity }: CartQuantitySelectorP
   const { updateQuantity } = useCart();
 
   return (
-    <div className="flex items-center justify-center gap-3 border border-gray-800 rounded-full px-4 py-2 w-fit">
-      <button
+    <div className="flex items-center justify-center gap-4 border border-foreground rounded-full px-2 py-1.5 w-fit">
+      <Button
+        variant="outline"
         onClick={() => updateQuantity(cartId, quantity - 1)}
-        className="text-gray-800 hover:opacity-60 font-semibold"
+        className="border-none outline-none shadow-none bg-transparent hover:bg-transparent hover:text-foreground/60 cursor-pointer font-semibold"
       >
         −
-      </button>
-      <span className="w-8 text-center font-semibold text-sm">{quantity}</span>
-      <button
+      </Button>
+      <span className="w-5 text-center text-xs">{quantity}</span>
+      <Button
+        variant="outline"
         onClick={() => updateQuantity(cartId, quantity + 1)}
-        className="text-gray-800 hover:opacity-60 font-semibold"
+        className="border-none outline-none shadow-none bg-transparent hover:bg-transparent hover:text-foreground/60 cursor-pointer font-semibold"
       >
         +
-      </button>
+      </Button>
     </div>
   );
 }

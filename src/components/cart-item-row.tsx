@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Trash2 } from "lucide-react";
 import { type CartItem, useCart } from "@/lib/card-context.tsx";
 import { CartQuantitySelector } from "@/components/cart-quantity-selector.tsx";
+import { Button } from "@/components/ui/button.tsx";
 
 interface CartItemRowProps {
   item: CartItem;
@@ -13,10 +14,10 @@ export function CartItemRow({ item }: CartItemRowProps) {
   const { removeItem } = useCart();
 
   return (
-    <div className="grid grid-cols-12 gap-4 items-start pb-8 border-b border-gray-200">
+    <div className="grid grid-cols-12 gap-4 items-start pb-8 border-b border-foreground">
       {/* Product Image & Details */}
-      <div className="col-span-4 flex gap-4">
-        <div className="relative w-24 h-32 bg-gray-100 flex-shrink-0">
+      <div className="col-span-6 flex gap-4">
+        <div className="relative w-40 h-65 bg-gray-100 flex-shrink-0">
           <Image
             src={item.image || "/placeholder.svg"}
             alt={item.name}
@@ -24,36 +25,33 @@ export function CartItemRow({ item }: CartItemRowProps) {
             className="object-cover"
           />
         </div>
-        <div className="flex-1">
-          <h3 className="font-semibold text-sm mb-1">{item.name}</h3>
-          <p className="text-xs text-gray-600 mb-1">Color: {item.color}</p>
-          <p className="text-xs text-gray-600">Size: {item.size}</p>
+        <div className="text-xs flex-1 space-y-1">
+          <h3 className="font-semibold tracking-wide">{item.name}</h3>
+          <p className="text-xs tracking-wide">Color: {item.color}</p>
+          <p className="text-xs tracking-wide">Size: {item.size}</p>
+          {item.availability ? (
+            <div className="text-xs font-semibold">{item.availability}</div>
+          ) : (
+            <div className="text-xs font-semibold">Available</div>
+          )}
         </div>
-      </div>
-
-      {/* Availability */}
-      <div className="col-span-3 text-sm">
-        {item.availability ? (
-          <span>{item.availability}</span>
-        ) : (
-          <span className="font-semibold">Available</span>
-        )}
       </div>
 
       {/* Quantity Selector */}
       <div className="col-span-3 flex items-center gap-2">
         <CartQuantitySelector cartId={item.id} quantity={item.quantity} />
-        <button
+        <Button
+          variant="outline"
           onClick={() => removeItem(item.id)}
-          className="ml-4 p-2 hover:bg-gray-100 rounded"
+          className="border-none outline-none shadow-none bg-background hover:bg-background hover:text-foreground/60 cursor-pointer font-semibold"
           aria-label="Remove item"
         >
-          <Trash2 size={18} className="text-gray-600" />
-        </button>
+          <Trash2 size={16} />
+        </Button>
       </div>
 
       {/* Total Price */}
-      <div className="col-span-2 text-right font-semibold text-sm">
+      <div className="col-span-3 text-right text-xs">
         {(item.price * item.quantity).toLocaleString("vi-VN")}₫
       </div>
     </div>

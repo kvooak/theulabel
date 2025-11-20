@@ -3,7 +3,6 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 
 export interface CartItem {
-  cartId: string; // Unique ID for this cart item (combines productId + size + color)
   id: string;
   name: string;
   price: number;
@@ -11,6 +10,7 @@ export interface CartItem {
   size: string;
   color: string;
   quantity: number;
+  availability: string;
 }
 
 interface CartContextType {
@@ -49,12 +49,12 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const addItem = (newItem: CartItem) => {
     setItems((prevItems) => {
       const existingItem = prevItems.find(
-        (item) => item.cartId === newItem.cartId,
+        (item) => item.id === newItem.id,
       );
 
       if (existingItem) {
         return prevItems.map((item) =>
-          item.cartId === newItem.cartId ? { ...item, quantity: item.quantity + newItem.quantity } : item,
+          item.id === newItem.id ? { ...item, quantity: item.quantity + newItem.quantity } : item,
         );
       }
 
@@ -63,15 +63,17 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   };
 
   const removeItem = (cartId: string) => {
-    setItems((prevItems) => prevItems.filter((item) => item.cartId !== cartId));
+    setItems((prevItems) => prevItems.filter((item) => item.id !== cartId));
   };
 
   const updateQuantity = (cartId: string, quantity: number) => {
     if (quantity <= 0) {
-      removeItem(cartId);
+      setItems((prevItems) =>
+        prevItems.map((item) => (item.id === cartId ? { ...item, quantity: 0 } : item)),
+      );
     } else {
       setItems((prevItems) =>
-        prevItems.map((item) => (item.cartId === cartId ? { ...item, quantity } : item)),
+        prevItems.map((item) => (item.id === cartId ? { ...item, quantity } : item)),
       );
     }
   };
