@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { X, ChevronLeft, ChevronRight, ZoomIn } from "lucide-react";
 import Image from "next/image";
 import { type ProductImage } from "@/types/shopify.ts";
+import { Button } from "@/components/ui/button.tsx";
 
 interface ProductImageCarouselProps {
   images: ProductImage[];
@@ -14,6 +15,10 @@ export function ProductImageCarousel({ images, productName }: ProductImageCarous
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
+  const [touchStartX, setTouchStartX] = useState(0);
+  const [dragX, setDragX] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+
   const goToPrevious = () => {
     setCurrentIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
   };
@@ -22,54 +27,119 @@ export function ProductImageCarousel({ images, productName }: ProductImageCarous
     setCurrentIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
   };
 
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setTouchStartX(e.changedTouches[0].clientX);
+    setIsDragging(true);
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (!isDragging) return;
+    e.preventDefault();
+    const currentX = e.changedTouches[0].clientX;
+    setDragX(currentX - touchStartX);
+  };
+
+  const threshold = 100;
+  useEffect(() => {
+    if (dragX > threshold) {
+      goToPrevious();
+    } else if (dragX < -threshold) {
+      goToNext();
+    }
+  }, [dragX]);
+
+
+  const clientXRef = useRef(0);
+  useEffect(() => {
+    const handleMove = (e: TouchEvent) => {
+      clientXRef.current = e.touches[0].clientX;
+    };
+
+    window.addEventListener("touchmove", handleMove);
+
+    return () => window.removeEventListener("touchmove", handleMove);
+  }, []);
+
+  useEffect(() => {
+    setTouchStartX(clientXRef.current);
+  }, [currentIndex]);
+
+  const handleTouchEnd = () => {
+    setIsDragging(false);
+    setDragX(0);
+  };
+
   return (
     <>
       {/* Mobile Carousel */}
-      <div className="relative w-full bg-gray-100">
-        {/* Zoom Icon */}
-        <button
-          onClick={() => setIsFullscreen(true)}
-          className="absolute top-4 left-4 z-10 bg-white rounded-full p-3 shadow-md hover:shadow-lg transition-shadow"
-          aria-label="Zoom image"
+      <div className="font-good-sans relative w-full bg-transparent">
+        {/* Main Image Container with Swipe */}
+        <div
+          className="relative w-full pt-[135%] overflow-hidden touch-none"
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
         >
-          <ZoomIn className="w-5 h-5 text-gray-700" />
-        </button>
 
-        {/* Main Image */}
-        <div className="relative w-full pt-[100%]">
-          <Image
-            src={images[currentIndex].url || "/placeholder.svg"}
-            alt={`${productName} image ${currentIndex + 1}`}
-            fill
-            className="object-cover cursor-pointer"
+          {/* Zoom Icon */}
+          <button
             onClick={() => setIsFullscreen(true)}
-            priority={currentIndex === 0}
-          />
+            className="absolute top-3 left-3 z-10 bg-background rounded-full p-2"
+            aria-label="Zoom image"
+          >
+            <ZoomIn className="w-4 h-4 text-foreground" />
+          </button>
+
+          <div
+            className="absolute inset-0 duration-300"
+            style={{
+              transform: `translateX(calc(${-currentIndex * 100}% + ${dragX}px))`,
+            }}
+          >
+            {/* Render all images in a row for carousel effect */}
+            <div className="flex h-full">
+              {images.map((image, index) => (
+                <div key={index} className="min-w-full h-full relative">
+                  <Image
+                    src={image.url || "/placeholder.svg"}
+                    alt={`${productName} - ${image.alt}`}
+                    fill
+                    className="object-cover cursor-pointer"
+                    onClick={() => setIsFullscreen(true)}
+                    priority={index === 0}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
 
-        {/* Navigation Arrows */}
-        <button
-          onClick={goToPrevious}
-          className="absolute left-4 top-1/2 -translate-y-1/2 z-10 bg-white/80 rounded-full p-2 hover:bg-white transition-colors"
-          aria-label="Previous image"
-        >
-          <ChevronLeft className="w-5 h-5 text-gray-700" />
-        </button>
-        <button
-          onClick={goToNext}
-          className="absolute right-4 top-1/2 -translate-y-1/2 z-10 bg-white/80 rounded-full p-2 hover:bg-white transition-colors"
-          aria-label="Next image"
-        >
-          <ChevronRight className="w-5 h-5 text-gray-700" />
-        </button>
+        {/* Navigation Arrows & Counter */}
+        <div className="flex justify-center items-center gap-3 py-4 bg-transparent">
+          <div className="flex gap-x-2 items-center">
+            <Button
+              onClick={goToPrevious}
+              variant="outline"
+              className="border-none outline-none shadow-none bg-transparent hover:bg-transparent hover:text-foreground/60 cursor-pointer font-semibold"
+              aria-label="Previous image"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </Button>
 
-        {/* Counter */}
-        <div className="flex justify-center items-center gap-3 py-4 bg-white">
-          <ChevronLeft className="w-4 h-4 text-gray-400" />
-          <span className="text-sm font-medium text-gray-700">
-            {currentIndex + 1}/{images.length}
-          </span>
-          <ChevronRight className="w-4 h-4 text-gray-400" />
+            <span className="-ml-2 inline-flex w-8 justify-between text-[10px]">
+              <span className="w-2 text-left">{currentIndex + 1}</span>
+              <span className="w-3 text-left">/{images.length}</span>
+            </span>
+
+            <Button
+              onClick={goToNext}
+              variant="outline"
+              className="border-none outline-none shadow-none bg-transparent hover:bg-transparent hover:text-foreground/60 cursor-pointer font-semibold"
+              aria-label="Next image"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </Button>
+          </div>
         </div>
       </div>
 

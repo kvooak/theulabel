@@ -79,11 +79,7 @@ export default function ProductGallery({ product }: ProductGalleryProps) {
   return (
     <div
       ref={scrollContainerRef}
-      className={`product-gallery overflow-y-scroll ${
-        isMobile
-          ? "w-full h-auto"
-          : "w-1/3 h-screen sticky top-0"
-      }`}
+      className="product-gallery overflow-y-scroll w-1/3 h-screen sticky top-0"
       style={{
         scrollbarWidth: "none",
         msOverflowStyle: "none",

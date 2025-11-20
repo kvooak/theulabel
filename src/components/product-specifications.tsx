@@ -30,10 +30,16 @@ export default function ProductSpecifications({ product, productsBySku }: Produc
   }, [selectedSize, selectedColor, product.variants]);
 
   return (
-    <div className="lg:flex flex-col pl-16 pr-8 pb-12 overflow-y-auto scrollable-container gap-8">
+    <div className="p-12 pt-2 md:p-0 flex flex-col w-full lg:w-1/3 gap-8">
       {/* Product Title and ID */}
       <div className="font-serif flex flex-col gap-1">
         <h1 className="text-4xl italic font-light text-foreground">{product.title}</h1>
+      </div>
+
+      <div className="font-good-sans">
+        <p className="text-xs leading-relaxed text-foreground">
+          {product.description}
+        </p>
       </div>
 
       {/* Color Selection */}
@@ -82,7 +88,7 @@ export default function ProductSpecifications({ product, productsBySku }: Produc
       <div className="font-good-sans flex flex-col gap-2">
         <p className="text-[10px] text-foreground uppercase">Price</p>
         <p
-          className="text-[8px] lg:text-xs font-good-sans underline-offset-2 lg:underline-offset-5 underline leading-none">
+          className="text-xs lg:text-xs font-good-sans underline-offset-2 lg:underline-offset-5 underline">
           {selectedVariant.currency}{formatPrice(selectedVariant.price)}
         </p>
       </div>
@@ -96,7 +102,7 @@ export default function ProductSpecifications({ product, productsBySku }: Produc
         productAvailability={selectedVariant.available}
         selectedSize={selectedSize}
         selectedColor={selectedColor}
-        className="uppercase transition-none font-good-sans font-thin text-xs w-2/3 bg-foreground cursor-pointer hover:bg-primary/85 text-background tracking-widest py-6 rounded-full"
+        className="mx-auto md:mx-0 uppercase transition-none font-good-sans font-thin text-xs w-2/3 bg-foreground cursor-pointer hover:bg-primary/85 text-background tracking-widest py-6 rounded-full"
       />
     </div>
   );
