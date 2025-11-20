@@ -14,7 +14,7 @@ interface ProductSpecificationsProps {
 
 export default function ProductSpecifications({ product, productsBySku }: ProductSpecificationsProps) {
   const [selectedSize, setSelectedSize] = useState<string>(product.variants[0].size);
-  const [selectedColor, setSelectedColor] = useState<string>(product.options.colors[0].name);
+  const [selectedColor] = useState<string>(product.options.colors[0].name);
 
   const colors = productsBySku.map((product: ProductFullData) => {
     return ({
