@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useRef, useEffect } from "react";
 import Image from "next/image";
 import { type Product } from "@/types/shopify.ts";
 import useMobile from "@/components/hooks/use-mobile.tsx";
+import { ProductImageCarousel } from "@/components/product-mobile-carousel.tsx";
 
 interface ProductGalleryProps {
   product: Product;
@@ -11,9 +12,9 @@ interface ProductGalleryProps {
 
 export default function ProductGallery({ product }: ProductGalleryProps) {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
-  const [canScrollUp, setCanScrollUp] = useState(false);
-  const [canScrollDown, setCanScrollDown] = useState(true);
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  // const [canScrollUp, setCanScrollUp] = useState(false);
+  // const [canScrollDown, setCanScrollDown] = useState(true);
+  // const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   const isMobile = useMobile();
 
@@ -51,14 +52,14 @@ export default function ProductGallery({ product }: ProductGalleryProps) {
     });
 
     const handleScrollUpdate = () => {
-      setCanScrollUp(container.scrollTop > 0);
-      setCanScrollDown(
-        container.scrollTop + container.clientHeight < container.scrollHeight - 10,
-      );
+      // setCanScrollUp(container.scrollTop > 0);
+      // setCanScrollDown(
+      //   container.scrollTop + container.clientHeight < container.scrollHeight - 10,
+      // );
       // Update current image index based on scroll position
-      const imageHeight = container.clientHeight;
-      const index = Math.round(container.scrollTop / imageHeight);
-      setCurrentImageIndex(Math.min(index, product.images.length - 1));
+      // const imageHeight = container.clientHeight;
+      // const index = Math.round(container.scrollTop / imageHeight);
+      // setCurrentImageIndex(Math.min(index, product.images.length - 1));
     };
 
     container.addEventListener("scroll", handleScrollUpdate);
@@ -68,6 +69,12 @@ export default function ProductGallery({ product }: ProductGalleryProps) {
       container.removeEventListener("scroll", handleScrollUpdate);
     };
   }, []);
+
+  if (isMobile) {
+    return (
+      <ProductImageCarousel images={product.images} productName={product.title} />
+    );
+  }
 
   return (
     <div

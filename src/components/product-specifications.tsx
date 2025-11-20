@@ -30,7 +30,7 @@ export default function ProductSpecifications({ product, productsBySku }: Produc
   }, [selectedSize, selectedColor, product.variants]);
 
   return (
-    <div className="lg:flex flex-col w-1/3 pl-16 pr-8 pb-12 overflow-y-auto scrollable-container gap-8">
+    <div className="lg:flex flex-col pl-16 pr-8 pb-12 overflow-y-auto scrollable-container gap-8">
       {/* Product Title and ID */}
       <div className="font-serif flex flex-col gap-1">
         <h1 className="text-4xl italic font-light text-foreground">{product.title}</h1>

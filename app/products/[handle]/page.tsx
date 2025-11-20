@@ -16,7 +16,7 @@ export default async function Page({ params }: { params: Promise<{ handle: strin
 
   return (
     <div className="container mt-27 mx-auto min-h-screen bg-background">
-      <div className="flex overflow-hidden">
+      <div className="flex flex-col lg:flex-row overflow-hidden">
         <ProductInfo product={product} />
         <ProductGallery product={product} />
         <ProductSpecifications product={product} productsBySku={productsBySku} />
