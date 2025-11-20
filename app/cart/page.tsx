@@ -23,9 +23,9 @@ export default function CartPage() {
   return (
     <div className="max-w-7xl mx-auto px-8 py-12">
 
-      <div className="flex justify-between items-center mb-12">
+      <div className="flex justify-between items-end mb-12">
         <h1 className="font-good-sans text-2xl font-bold">YOUR CART</h1>
-        <Link href="/" className="font-good-sans underline hover:no-underline text-sm">
+        <Link href="/" className="pb-1.5 lg:pb-0 font-good-sans underline underline-offset-4 hover:text-foreground/60 text-xs">
           Continue shopping
         </Link>
       </div>

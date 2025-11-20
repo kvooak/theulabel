@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { useCart } from "@/lib/card-context.tsx";
+import { type CartItem, useCart } from "@/lib/card-context.tsx";
 import { formatPrice } from "@/lib/utils.ts";
 
 export function CartSummary() {
@@ -22,7 +22,7 @@ export function CartSummary() {
   };
 
   return (
-    <div className="space-y-6 font-good-sans">
+    <div className="flex space-y-6 font-good-sans flex-col">
       {/* Order Instructions */}
       <div>
         <label className="text-xs block mb-3">Order special instructions</label>
@@ -34,23 +34,31 @@ export function CartSummary() {
         />
       </div>
 
+      <div className="text-right">
+        {items.map((item: CartItem) => (
+          <p key={item.id} className="whitespace-pre w-full text-xs text-foreground">
+            {item.quantity.toString().padStart(2, "0")}{" x "}{item.name}{" / "}{item.color}{" / "}{item.size}
+          </p>
+        ))}
+      </div>
+
       {/* Subtotal */}
-      <div className="space-y-1">
-        <div className="flex justify-between text-sm">
-          <span className="font-semibold">SUBTOTAL</span>
-          <span className="text-xl">{formatPrice(subtotal)} VND</span>
+      <div className="space-y-1 pb-6">
+        <div className="flex justify-between items-center text-sm">
+          <span className="tracking-wider font-semibold">SUBTOTAL</span>
+          <span className="tracking-wide text-xl">{formatPrice(subtotal)} VND</span>
         </div>
       </div>
 
       {/* Error Message */}
       {error && (
-        <p className="text-sm text-red-600 font-semibold">{error}</p>
+        <p className="text-xs text-foreground">{error}</p>
       )}
 
       {/* Checkout Button */}
       <Button
         onClick={handleCheckout}
-        className="w-full bg-gray-900 hover:bg-gray-800 text-white py-3 rounded-full font-semibold text-sm"
+        className="pb-8 mx-auto uppercase transition-none font-good-sans font-thin text-[10px] w-3/4 bg-foreground cursor-pointer hover:bg-primary/85 text-background tracking-widest py-6 rounded-full"
       >
         CHECK OUT
       </Button>
