@@ -7,9 +7,11 @@ import { type CartItem, useCart } from "@/lib/card-context.tsx";
 
 interface AddToCartButtonProps {
   productId: string;
+  productHandle: string;
   productName: string;
   productImage: string;
   productPrice: number;
+  productAvailability: boolean;
   selectedSize: string;
   selectedColor: string;
   className?: string;
@@ -17,9 +19,11 @@ interface AddToCartButtonProps {
 
 export function AddToCartButton({
                                   productId,
+                                  productHandle,
                                   productName,
                                   productImage,
                                   productPrice,
+                                  productAvailability,
                                   selectedSize,
                                   selectedColor,
                                   className,
@@ -31,9 +35,11 @@ export function AddToCartButton({
   const handleAddToCart = () => {
     const cartItem: CartItem = {
       id: productId,
+      handle: productHandle,
       name: productName,
       price: productPrice,
       image: productImage,
+      availability: productAvailability ? "Available" : "Out of stock.",
       size: selectedSize,
       color: selectedColor,
       quantity: 1,

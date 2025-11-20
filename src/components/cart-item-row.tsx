@@ -6,6 +6,7 @@ import { type CartItem, useCart } from "@/lib/card-context.tsx";
 import { CartQuantitySelector } from "@/components/cart-quantity-selector.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import { formatPrice } from "@/lib/utils.ts";
+import Link from "next/link";
 
 interface CartItemRowProps {
   item: CartItem;
@@ -21,16 +22,21 @@ export function CartItemRow({ item }: CartItemRowProps) {
         <div className="grid-cols-3 flex flex-col gap-4">
           <div className="flex gap-4 md:gap-12">
             <div className="relative w-27 h-45 md:w-40 md:h-65 bg-gray-100 flex-shrink-0">
-              <Image
-                src={item.image || "/placeholder.svg"}
-                alt={item.name}
-                fill
-                className="object-cover"
-              />
+              <Link href={`/products/${item.handle}`}>
+                <Image
+                  src={item.image || "/placeholder.svg"}
+                  alt={item.name}
+                  fill
+                  className="hover:opacity-80 object-cover"
+                />
+              </Link>
             </div>
             <div className="space-y-5">
               <div className="text-xs flex-1 space-y-1">
-                <h3 className="font-semibold tracking-wide">{item.name}</h3>
+                <Link href={`/products/${item.handle}`}>
+                  <h3
+                    className="font-semibold tracking-wide underline underline-offset-2 md:no-underline hover:underline hover:underline-offset-2 hover:lg:text-foreground/60">{item.name}</h3>
+                </Link>
                 <p className="text-xs tracking-wide">Color: {item.color}</p>
                 <p className="text-xs tracking-wide">Size: {item.size}</p>
                 {item.availability ? (
@@ -55,7 +61,7 @@ export function CartItemRow({ item }: CartItemRowProps) {
           </div>
         </div>
       </div>
-      
+
       <div className="col-span-3 hidden lg:flex">
         {/* Quantity Selector desktop */}
         <div className="flex w-full items-center gap-2">

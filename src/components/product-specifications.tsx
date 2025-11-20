@@ -89,9 +89,11 @@ export default function ProductSpecifications({ product, productsBySku }: Produc
 
       <AddToCartButton
         productId={selectedVariant.id}
+        productHandle={product.handle}
         productName={product.title}
         productImage={selectedVariant.image?.url || product.featuredImage?.url || ""}
         productPrice={selectedVariant.price}
+        productAvailability={selectedVariant.available}
         selectedSize={selectedSize}
         selectedColor={selectedColor}
         className="uppercase transition-none font-good-sans font-thin text-xs w-2/3 bg-foreground cursor-pointer hover:bg-primary/85 text-background tracking-widest py-6 rounded-full"
