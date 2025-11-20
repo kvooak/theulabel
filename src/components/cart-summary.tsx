@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/lib/card-context.tsx";
+import { formatPrice } from "@/lib/utils.ts";
 
 export function CartSummary() {
   const { items } = useCart();
@@ -21,15 +22,15 @@ export function CartSummary() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 font-good-sans">
       {/* Order Instructions */}
       <div>
-        <label className="text-sm font-semibold block mb-3">Order special instructions</label>
+        <label className="text-xs block mb-3">Order special instructions</label>
         <textarea
           value={instructions}
           onChange={(e) => setInstructions(e.target.value)}
-          placeholder="Add any special requests..."
-          className="w-full border border-gray-800 p-4 text-sm font-sans h-24 focus:outline-none focus:ring-1 focus:ring-gray-800"
+          aria-label="Add your special requests"
+          className="font-good-sans w-full border border-foreground p-4 text-xs h-24 focus:outline-none focus:ring-1 focus:ring-forefround"
         />
       </div>
 
@@ -37,9 +38,8 @@ export function CartSummary() {
       <div className="space-y-1">
         <div className="flex justify-between text-sm">
           <span className="font-semibold">SUBTOTAL</span>
-          <span className="font-semibold">{subtotal.toLocaleString("vi-VN")} VND</span>
+          <span className="text-xl">{formatPrice(subtotal)} VND</span>
         </div>
-        <p className="text-xs text-gray-600">Taxes and shipping calculated at checkout</p>
       </div>
 
       {/* Error Message */}

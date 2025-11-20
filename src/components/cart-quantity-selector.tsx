@@ -12,7 +12,7 @@ export function CartQuantitySelector({ cartId, quantity }: CartQuantitySelectorP
   const { updateQuantity } = useCart();
 
   return (
-    <div className="flex items-center justify-center gap-4 border border-foreground rounded-full px-2 py-1.5 w-fit">
+    <div className="flex items-center justify-center gap-4 border border-foreground rounded-full px-1 py-1 w-fit">
       <Button
         variant="outline"
         onClick={() => updateQuantity(cartId, quantity - 1)}
@@ -20,7 +20,7 @@ export function CartQuantitySelector({ cartId, quantity }: CartQuantitySelectorP
       >
         −
       </Button>
-      <span className="w-5 text-center text-xs">{quantity}</span>
+      <span className="w-4 text-center text-xs">{quantity}</span>
       <Button
         variant="outline"
         onClick={() => updateQuantity(cartId, quantity + 1)}

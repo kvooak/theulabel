@@ -24,18 +24,18 @@ export default function CartPage() {
     <div className="max-w-7xl mx-auto px-8 py-12">
 
       <div className="flex justify-between items-center mb-12">
-        <h1 className="text-4xl font-bold">YOUR CART</h1>
-        <Link href="/" className="underline hover:no-underline text-sm">
+        <h1 className="font-good-sans text-2xl font-bold">YOUR CART</h1>
+        <Link href="/" className="font-good-sans underline hover:no-underline text-sm">
           Continue shopping
         </Link>
       </div>
 
       <div className="grid grid-cols-3 gap-12">
-        <div className="col-span-2">
+        <div className="col-span-3 lg:col-span-2">
           <CartItemsTable items={items} />
         </div>
 
-        <div>
+        <div className="col-span-3 lg:col-span-1">
           <CartSummary />
         </div>
       </div>
