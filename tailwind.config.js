@@ -1,4 +1,4 @@
-/** @type {import('tailwindcss').Config} */
+/** @type {import("tailwindcss").Config} */
 
 export default {
   darkMode: ["class"],
@@ -11,8 +11,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        "good-sans": ['var(--font-good-sans)', 'sans-serif'],
-        serif: ['var(--font-serif)', 'serif'],
+        "good-sans": ["var(--font-good-sans)", "sans-serif"],
+        serif: ["var(--font-serif)", "serif"],
       },
     },
   },

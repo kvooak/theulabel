@@ -102,7 +102,7 @@ export default function ProductSpecifications({ product, productsBySku }: Produc
         productAvailability={selectedVariant.available}
         selectedSize={selectedSize}
         selectedColor={selectedColor}
-        className="mx-auto md:mx-0 uppercase transition-none font-good-sans font-thin text-xs w-2/3 bg-foreground cursor-pointer hover:bg-primary/85 text-background tracking-widest py-6 rounded-full"
+        className="mx-auto mt-2 md:mt-0 md:mx-0 uppercase transition-none font-good-sans font-thin text-xs w-3/4 md:w-2/3 bg-foreground cursor-pointer hover:bg-primary/85 text-background tracking-widest py-6 rounded-full"
       />
     </div>
   );
