@@ -146,7 +146,7 @@ export function ProductImageCarousel({ images, productName }: ProductImageCarous
         </div>
 
         {/* Navigation Arrows & Counter */}
-        <div className="flex justify-center items-center gap-3 py-2 bg-transparent">
+        <div className="flex justify-center items-center gap-3 pt-2 bg-transparent">
           <div className="flex gap-x-2 items-center">
             <Button
               onClick={goToPrevious}
