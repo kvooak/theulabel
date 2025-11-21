@@ -16,8 +16,8 @@ export default function ProductGallery({ product }: ProductGalleryProps) {
   // const [canScrollDown, setCanScrollDown] = useState(true);
   // const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
-  const isMobile = useMobile();
-
+  const [isMobile, isLoading] = useMobile();
+  
   const handleScroll = (e: WheelEvent) => {
     if (!scrollContainerRef.current) return;
 
@@ -69,6 +69,12 @@ export default function ProductGallery({ product }: ProductGalleryProps) {
       container.removeEventListener("scroll", handleScrollUpdate);
     };
   }, []);
+
+  if (isLoading) {
+    return (
+      <div className="w-full h-[611px]" />
+    );
+  }
 
   if (isMobile) {
     return (

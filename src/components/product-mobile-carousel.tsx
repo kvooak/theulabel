@@ -20,8 +20,10 @@ export function ProductImageCarousel({ images, productName }: ProductImageCarous
   const [touchStartX, setTouchStartX] = useState(0);
   const [dragX, setDragX] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
+  const [translateX, setTranslateX] = useState<number>(100); // percent of image width
+  const [imageGapOffsetX, setImageGapOffsetX] = useState<number>(0); // pixels
 
-  const [threshold] = useState(window.innerWidth / 3.6);
+  const [threshold] = useState(window.innerWidth / 5);
 
   const clientX = useClientX();
 
@@ -61,6 +63,24 @@ export function ProductImageCarousel({ images, productName }: ProductImageCarous
     setDragX(0);
     setIsDragging(false);
   };
+
+  useEffect(() => {
+    let _imageGapOffsetX = 0;
+
+    const atFirst = currentIndex === 0;
+    const atLast = currentIndex === images.length - 1;
+
+    if (atFirst) {
+      _imageGapOffsetX = 0;
+    } else if (atLast) {
+      _imageGapOffsetX = -(images.length + 2) * 2;
+    } else {
+      _imageGapOffsetX = -(currentIndex + 1.5) * 2;
+    }
+
+    setImageGapOffsetX(_imageGapOffsetX);
+    setTranslateX(-currentIndex * 100);
+  }, [currentIndex]);
 
   // useEffect(() => {
   //   if (!isDragging) {
@@ -104,13 +124,13 @@ export function ProductImageCarousel({ images, productName }: ProductImageCarous
           <div
             className="absolute inset-0 transition-transform ease-out duration-300"
             style={{
-              transform: `translateX(calc(${-currentIndex * 100}% + ${dragX}px))`,
+              transform: `translateX(calc(${translateX}% + ${imageGapOffsetX}px + ${dragX}px))`,
             }}
           >
             {/* Render all images in a row for carousel effect */}
             <div className="flex h-full w-auto flex-grow gap-x-1">
               {images.map((image, index) => (
-                <div key={index} className="flex gap-x-2 min-w-full h-full relative">
+                <div key={index} className="flex gap-x-[2px] min-w-full h-full relative">
                   <Image
                     src={image.url || "/placeholder.svg"}
                     alt={`${productName} - ${image.alt}`}
@@ -126,7 +146,7 @@ export function ProductImageCarousel({ images, productName }: ProductImageCarous
         </div>
 
         {/* Navigation Arrows & Counter */}
-        <div className="flex justify-center items-center gap-3 py-4 bg-transparent">
+        <div className="flex justify-center items-center gap-3 py-2 bg-transparent">
           <div className="flex gap-x-2 items-center">
             <Button
               onClick={goToPrevious}
@@ -141,7 +161,7 @@ export function ProductImageCarousel({ images, productName }: ProductImageCarous
             </Button>
 
             <span className="-ml-2 inline-flex w-8 justify-between text-[10px]">
-              <span className="w-2 text-left">{currentIndex + 1}</span>
+              <span className="w-3 text-left">{currentIndex + 1}</span>
               <span className="w-3 text-left">/{images.length}</span>
             </span>
 

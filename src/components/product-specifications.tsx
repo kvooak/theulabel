@@ -30,10 +30,10 @@ export default function ProductSpecifications({ product, productsBySku }: Produc
   }, [selectedSize, selectedColor, product.variants]);
 
   return (
-    <div className="p-12 pt-2 md:p-0 flex flex-col w-full lg:w-1/3 gap-8">
+    <div className="p-12 pt-2 md:p-0 flex flex-col w-full lg:w-1/3 gap-4 md:gap-8">
       {/* Product Title and ID */}
       <div className="font-serif flex flex-col gap-1">
-        <h1 className="text-4xl italic font-light text-foreground">{product.title}</h1>
+        <h1 className="text-4xl italic text-foreground">{product.title}</h1>
       </div>
 
       <div className="font-good-sans">
