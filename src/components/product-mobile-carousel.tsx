@@ -19,7 +19,7 @@ export function ProductImageCarousel({ images, productName }: ProductImageCarous
 
   const [touchStartX, setTouchStartX] = useState(0);
   const [dragX, setDragX] = useState(0);
-  const [isDragging, setIsDragging] = useState(false);
+  // const [isDragging, setIsDragging] = useState(false);
   const [translateX, setTranslateX] = useState<number>(100); // percent of image width
   const [imageGapOffsetX, setImageGapOffsetX] = useState<number>(0); // pixels
 
@@ -36,7 +36,7 @@ export function ProductImageCarousel({ images, productName }: ProductImageCarous
   };
 
   const handleTouchStart = (e: React.TouchEvent) => {
-    setIsDragging(true);
+    // setIsDragging(true);
     setTouchStartX(Math.round(e.touches[0].clientX));
   };
 
@@ -61,11 +61,11 @@ export function ProductImageCarousel({ images, productName }: ProductImageCarous
       goToNext();
     }
     setDragX(0);
-    setIsDragging(false);
+    // setIsDragging(false);
   };
 
   useEffect(() => {
-    let _imageGapOffsetX = 0;
+    let _imageGapOffsetX;
 
     const atFirst = currentIndex === 0;
     const atLast = currentIndex === images.length - 1;
