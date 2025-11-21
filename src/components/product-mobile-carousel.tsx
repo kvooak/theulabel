@@ -102,7 +102,7 @@ export function ProductImageCarousel({ images, productName }: ProductImageCarous
           </button>
 
           <div
-            className="absolute inset-0 transition-transform ease-linear duration-50"
+            className="absolute inset-0 transition-transform ease-out duration-300"
             style={{
               transform: `translateX(calc(${-currentIndex * 100}% + ${dragX}px))`,
             }}
