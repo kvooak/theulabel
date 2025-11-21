@@ -5,19 +5,26 @@ import Link from "next/link";
 import { useState } from "react";
 import { cn, formatPrice } from "@/lib/utils.ts";
 import { type Product } from "@/types/shopify.ts";
+import useMobile from "@/components/hooks/use-mobile.tsx";
 
 export function ProductCard({ product }: { product: Product }) {
   const [isHovered, setIsHovered] = useState(false);
 
+  const [isMobile] = useMobile();
+
   const placeholder = "/placeholder.svg";
   const baseImage = product.featuredImage?.url || placeholder;
   const hoverImage = product.images[1]?.url || baseImage;
-  
+
   return (
     <Link href={`/products/${product.handle}`}>
       <div
         className="bg-background relative group cursor-pointer"
-        onMouseEnter={() => setIsHovered(true)}
+        onMouseEnter={() => {
+          if (!isMobile) {
+            setIsHovered(true);
+          }
+        }}
         onMouseLeave={() => setIsHovered(false)}
       >
         <div
@@ -50,7 +57,8 @@ export function ProductCard({ product }: { product: Product }) {
           {/*)}*/}
         </div>
 
-        {/* --- Sliding Drawer (desktop only) --- */}
+        {/* --- Sliding Drawer (desktop only) --- */
+        }
         <div
           className="absolute bottom-0 left-0 w-full bg-none px-4 py-3 translate-y-2 opacity-0 transition-all duration-300 ease-out group-hover:-translate-y-3 group-hover:opacity-100 hidden md:block">
           <div className="flex items-center justify-between">
@@ -60,7 +68,8 @@ export function ProductCard({ product }: { product: Product }) {
           </div>
         </div>
 
-        {/* --- Mobile static info (always visible) --- */}
+        {/* --- Mobile static info (always visible) --- */
+        }
         <div className="flex items-start lg:items-center justify-between p-3 lg:hidden">
           <h3 className="w-20 lg:w-auto text-sm lg:text-2xl italic font-serif leading-none">
             {product.title}
@@ -72,5 +81,6 @@ export function ProductCard({ product }: { product: Product }) {
         </div>
       </div>
     </Link>
-  );
+  )
+    ;
 }
