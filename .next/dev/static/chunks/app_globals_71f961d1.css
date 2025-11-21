@@ -1897,6 +1897,11 @@
     transition-property: none;
   }
 
+  .duration-50 {
+    --tw-duration: 50ms;
+    transition-duration: 50ms;
+  }
+
   .duration-100 {
     --tw-duration: .1s;
     transition-duration: .1s;

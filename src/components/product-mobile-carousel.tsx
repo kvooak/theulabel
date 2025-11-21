@@ -21,7 +21,7 @@ export function ProductImageCarousel({ images, productName }: ProductImageCarous
   const [dragX, setDragX] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
 
-  const [threshold] = useState(window.innerWidth / 2.4);
+  const [threshold] = useState(window.innerWidth / 3.6);
 
   const clientX = useClientX();
 
@@ -102,7 +102,7 @@ export function ProductImageCarousel({ images, productName }: ProductImageCarous
           </button>
 
           <div
-            className="absolute inset-0 transition-transform ease-linear duration-100"
+            className="absolute inset-0 transition-transform ease-linear duration-50"
             style={{
               transform: `translateX(calc(${-currentIndex * 100}% + ${dragX}px))`,
             }}
