@@ -94,6 +94,8 @@ export function ShopHeader() {
                     "animate-slide-in-left data-[state=closed]:animate-slide-out-left",
                     "bg-background",
                   )}
+                  autoFocus={false}
+                  onOpenAutoFocus={(e) => e.preventDefault()}
                 >
                   <VisuallyHidden>
                     <SheetTitle>
@@ -130,7 +132,7 @@ export function ShopHeader() {
                     {navItems.map((label) => (
                       <Link
                         key={label}
-                        href="#"
+                        href="/"
                         className={cn(
                           buttonVariants({ variant: "link" }),
                           "text-4xl font-bold text-balance justify-start px-0",
@@ -170,11 +172,6 @@ export function ShopHeader() {
               <ShoppingBag className="h-4 w-4" />
               <span className="text-xs">BAG {itemCount.toString().padStart(2, "0")}</span>
             </Link>
-
-            {/*<Button variant="link" size="sm" className="relative cursor-pointer flex items-center gap-1">*/}
-            {/*  <ShoppingBag className="h-4 w-4" />*/}
-            {/*  <span className="text-xs">BAG 00</span>*/}
-            {/*</Button>*/}
 
             <div className="relative hidden md:flex md:w-50 lg:w-80">
               <Input
