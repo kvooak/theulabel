@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { X, ChevronLeft, ChevronRight, ZoomIn } from "lucide-react";
 import Image from "next/image";
 import { type ProductImage } from "@/types/shopify.ts";
@@ -22,7 +22,7 @@ export function ProductImageCarousel({ images, productName }: ProductImageCarous
   // const [isDragging, setIsDragging] = useState(false);
   const [translateX, setTranslateX] = useState<number>(100); // percent of image width
 
-  const [threshold] = useState(window.innerWidth / 5);
+  const threshold = useRef<number>(window.innerWidth / 5);
 
   const clientX = useClientX();
 
@@ -39,29 +39,33 @@ export function ProductImageCarousel({ images, productName }: ProductImageCarous
     setTouchStartX(Math.round(e.touches[0].clientX));
   };
 
-  const handleTouchMove = (e: React.TouchEvent) => {
+  const _dragX = useRef<number>(0);
+  const atFirst = useRef<boolean>(true);
+  const atLast = useRef<boolean>(false);
+  
+  const handleTouchMove = useCallback((e: React.TouchEvent) => {
     clientX.current = e.touches[0].clientX;
-    const _dragX = e.touches[0].clientX - touchStartX;
+    _dragX.current = e.touches[0].clientX - touchStartX;
 
-    const atFirst = currentIndex === 0;
-    const atLast = currentIndex === images.length - 1;
+    atFirst.current = currentIndex === 0;
+    atLast.current = currentIndex === images.length - 1;
 
-    if ((atFirst && _dragX > 0) || (atLast && _dragX < 0)) {
+    if ((atFirst.current && _dragX.current > 0) || (atLast.current && _dragX.current < 0)) {
       return;
     }
 
-    setDragX(_dragX * 1.15);
-  };
+    setDragX(_dragX.current * 1.15);
+  }, [clientX, _dragX, atFirst, atLast, currentIndex, images.length]);
 
-  const handleTouchEnd = () => {
-    if (dragX > threshold) {
+  const handleTouchEnd = useCallback(() => {
+    if (dragX > threshold.current) {
       goToPrevious();
-    } else if (dragX < -threshold) {
+    } else if (dragX < -threshold.current) {
       goToNext();
     }
     setDragX(0);
     // setIsDragging(false);
-  };
+  }, [dragX, threshold, goToNext, goToPrevious]);
 
   useEffect(() => {
     // let _imageGapOffsetX;
@@ -121,7 +125,7 @@ export function ProductImageCarousel({ images, productName }: ProductImageCarous
           </button>
 
           <div
-            className="absolute inset-0 ease-linear duration-200"
+            className="absolute inset-0 ease-linear duration-50"
             style={{
               transform: `translateX(calc(${translateX}% + ${dragX}px))`,
             }}
