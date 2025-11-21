@@ -41,7 +41,7 @@ export function ProductImageCarousel({ images, productName }: ProductImageCarous
 
   const handleTouchMove = (e: React.TouchEvent) => {
     clientX.current = e.touches[0].clientX;
-    const _dragX = Math.round(e.touches[0].clientX - touchStartX);
+    const _dragX = e.touches[0].clientX - touchStartX;
 
     const atFirst = currentIndex === 0;
     const atLast = currentIndex === images.length - 1;
@@ -121,10 +121,9 @@ export function ProductImageCarousel({ images, productName }: ProductImageCarous
           </button>
 
           <div
-            className="absolute inset-0 transition-transform ease-linear duration-200"
+            className="absolute inset-0 ease-linear duration-200"
             style={{
-              transform: `translate3d(calc(${translateX}% + ${dragX}px), 0, 0)`,
-              willChange: 'transform',
+              transform: `translateX(calc(${translateX}% + ${dragX}px))`,
             }}
           >
             {/* Render all images in a row for carousel effect */}
@@ -146,7 +145,7 @@ export function ProductImageCarousel({ images, productName }: ProductImageCarous
         </div>
 
         {/* Navigation Arrows & Counter */}
-        <div className="flex justify-center items-center gap-3 pt-2 bg-transparent">
+        <div className="flex justify-center items-center gap-3 pt-1 bg-transparent">
           <div className="flex gap-x-2 items-center">
             <Button
               onClick={goToPrevious}
