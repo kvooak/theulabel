@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { X, ChevronLeft, ChevronRight, ZoomIn } from "lucide-react";
 import Image from "next/image";
 import { type ProductImage } from "@/types/shopify.ts";
 import { Button } from "@/components/ui/button.tsx";
 import { useClientX } from "@/components/hooks/use-client-x.tsx";
+import { cn } from "@/lib/utils.ts";
 
 interface ProductImageCarouselProps {
   images: ProductImage[];
@@ -20,58 +21,72 @@ export function ProductImageCarousel({ images, productName }: ProductImageCarous
   const [dragX, setDragX] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
 
-  const clientX = useRef(0);
+  const [threshold] = useState(window.innerWidth / 2.4);
+
+  const clientX = useClientX();
 
   const goToPrevious = () => {
-    setCurrentIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
+    setCurrentIndex((prev) => (prev === 0 ? prev : prev - 1));
   };
 
   const goToNext = () => {
-    setCurrentIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
+    setCurrentIndex((prev) => (prev === images.length - 1 ? prev : prev + 1));
   };
 
   const handleTouchStart = (e: React.TouchEvent) => {
-    setTouchStartX(Math.round(e.touches[0].clientX));
-    clientX.current = Math.round(e.touches[0].clientX);
     setIsDragging(true);
+    setTouchStartX(Math.round(e.touches[0].clientX));
   };
 
   const handleTouchMove = (e: React.TouchEvent) => {
-    clientX.current = Math.round(e.touches[0].clientX);
-    console.log('touch move', clientX.current, touchStartX, clientX.current - touchStartX);
-    setDragX(clientX.current - touchStartX);
+    clientX.current = e.touches[0].clientX;
+    const _dragX = Math.round(e.touches[0].clientX - touchStartX);
+
+    const atFirst = currentIndex === 0;
+    const atLast = currentIndex === images.length - 1;
+
+    if ((atFirst && _dragX > 0) || (atLast && _dragX < 0)) {
+      return;
+    }
+
+    setDragX(_dragX);
   };
 
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    setIsDragging(false);
+  const handleTouchEnd = () => {
+    if (dragX > threshold) {
+      goToPrevious();
+    } else if (dragX < -threshold) {
+      goToNext();
+    }
     setDragX(0);
-    // clientX.current = Math.round(e.changedTouches[0].clientX);
+    setIsDragging(false);
   };
-
 
   // useEffect(() => {
-  //   console.log(isDragging);
-  //   console.log(clientX.current, touchStartX, clientX.current - touchStartX);
-  //   setDragX(clientX.current - touchStartX);
-  // }, [isDragging, clientX.current, touchStartX]);
+  //   if (!isDragging) {
+  //     return;
+  //   }
+  //
+  //   if (dragX > threshold) {
+  //     setDisplayIndex((prev) => prev === 0 ? 0 : prev - 1);
+  //   } else if (dragX < -threshold) {
+  //     setDisplayIndex((prev) => prev === images.length - 1 ? prev : prev + 1);
+  //   }
+  // }, [dragX]);
 
-  const threshold = 200;
-  useEffect(() => {
-    if (dragX > threshold) {
-      // goToPrevious();
-    } else if (dragX < -threshold) {
-      // goToNext();
-    }
-  }, [dragX]);
-
+  // useEffect(() => {
+  //   if (!isDragging) {
+  //     setDisplayIndex(currentIndex);
+  //   }
+  // }, [isDragging, currentIndex]);
 
   return (
     <>
       {/* Mobile Carousel */}
-      <div className="font-good-sans bg-transparent relative w-full bg-red-500">
+      <div className="font-good-sans bg-transparent relative w-full">
         {/* Main Image Container with Swipe */}
         <div
-          className="relative w-full pt-[135%] overflow-hidden touch-none"
+          className="relative w-full pt-[130%] overflow-hidden touch-none"
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
@@ -87,13 +102,13 @@ export function ProductImageCarousel({ images, productName }: ProductImageCarous
           </button>
 
           <div
-            className="absolute inset-0 duration-300"
+            className="absolute inset-0 transition-transform ease-linear duration-100"
             style={{
               transform: `translateX(calc(${-currentIndex * 100}% + ${dragX}px))`,
             }}
           >
             {/* Render all images in a row for carousel effect */}
-            <div className="flex h-full">
+            <div className="flex h-full w-auto flex-grow gap-x-1">
               {images.map((image, index) => (
                 <div key={index} className="flex gap-x-2 min-w-full h-full relative">
                   <Image
@@ -116,7 +131,10 @@ export function ProductImageCarousel({ images, productName }: ProductImageCarous
             <Button
               onClick={goToPrevious}
               variant="outline"
-              className="border-none outline-none shadow-none bg-transparent hover:bg-transparent hover:text-foreground/60 cursor-pointer font-semibold"
+              className={cn(
+                "border-none outline-none shadow-none bg-transparent hover:bg-transparent hover:text-foreground/60 cursor-pointer font-semibold",
+                currentIndex === 0 && "text-foreground/60",
+              )}
               aria-label="Previous image"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -130,7 +148,11 @@ export function ProductImageCarousel({ images, productName }: ProductImageCarous
             <Button
               onClick={goToNext}
               variant="outline"
-              className="border-none outline-none shadow-none bg-transparent hover:bg-transparent hover:text-foreground/60 cursor-pointer font-semibold"
+              className={cn(
+                "border-none outline-none shadow-none bg-transparent hover:bg-transparent hover:text-foreground/60 cursor-pointer font-semibold",
+                currentIndex === images.length - 1 && "text-foreground/60",
+              )}
+
               aria-label="Next image"
             >
               <ChevronRight className="w-4 h-4" />
