@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { X, ChevronLeft, ChevronRight, ZoomIn } from "lucide-react";
 import Image from "next/image";
 import { type ProductImage } from "@/types/shopify.ts";
 import { Button } from "@/components/ui/button.tsx";
+import { useClientX } from "@/components/hooks/use-client-x.tsx";
 
 interface ProductImageCarouselProps {
   images: ProductImage[];
@@ -19,6 +20,8 @@ export function ProductImageCarousel({ images, productName }: ProductImageCarous
   const [dragX, setDragX] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
 
+  const clientX = useRef(0);
+
   const goToPrevious = () => {
     setCurrentIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
   };
@@ -28,51 +31,44 @@ export function ProductImageCarousel({ images, productName }: ProductImageCarous
   };
 
   const handleTouchStart = (e: React.TouchEvent) => {
-    setTouchStartX(e.changedTouches[0].clientX);
+    setTouchStartX(Math.round(e.touches[0].clientX));
+    clientX.current = Math.round(e.touches[0].clientX);
     setIsDragging(true);
   };
 
   const handleTouchMove = (e: React.TouchEvent) => {
-    if (!isDragging) return;
-    e.preventDefault();
-    const currentX = e.changedTouches[0].clientX;
-    setDragX(currentX - touchStartX);
+    clientX.current = Math.round(e.touches[0].clientX);
+    console.log('touch move', clientX.current, touchStartX, clientX.current - touchStartX);
+    setDragX(clientX.current - touchStartX);
   };
 
-  const threshold = 100;
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    setIsDragging(false);
+    setDragX(0);
+    // clientX.current = Math.round(e.changedTouches[0].clientX);
+  };
+
+
+  // useEffect(() => {
+  //   console.log(isDragging);
+  //   console.log(clientX.current, touchStartX, clientX.current - touchStartX);
+  //   setDragX(clientX.current - touchStartX);
+  // }, [isDragging, clientX.current, touchStartX]);
+
+  const threshold = 200;
   useEffect(() => {
     if (dragX > threshold) {
-      goToPrevious();
+      // goToPrevious();
     } else if (dragX < -threshold) {
-      goToNext();
+      // goToNext();
     }
   }, [dragX]);
 
 
-  const clientXRef = useRef(0);
-  useEffect(() => {
-    const handleMove = (e: TouchEvent) => {
-      clientXRef.current = e.touches[0].clientX;
-    };
-
-    window.addEventListener("touchmove", handleMove);
-
-    return () => window.removeEventListener("touchmove", handleMove);
-  }, []);
-
-  useEffect(() => {
-    setTouchStartX(clientXRef.current);
-  }, [currentIndex]);
-
-  const handleTouchEnd = () => {
-    setIsDragging(false);
-    setDragX(0);
-  };
-
   return (
     <>
       {/* Mobile Carousel */}
-      <div className="font-good-sans relative w-full bg-transparent">
+      <div className="font-good-sans bg-transparent relative w-full bg-red-500">
         {/* Main Image Container with Swipe */}
         <div
           className="relative w-full pt-[135%] overflow-hidden touch-none"
@@ -99,13 +95,13 @@ export function ProductImageCarousel({ images, productName }: ProductImageCarous
             {/* Render all images in a row for carousel effect */}
             <div className="flex h-full">
               {images.map((image, index) => (
-                <div key={index} className="min-w-full h-full relative">
+                <div key={index} className="flex gap-x-2 min-w-full h-full relative">
                   <Image
                     src={image.url || "/placeholder.svg"}
                     alt={`${productName} - ${image.alt}`}
                     fill
                     className="object-cover cursor-pointer"
-                    onClick={() => setIsFullscreen(true)}
+                    // onClick={() => setIsFullscreen(true)}
                     priority={index === 0}
                   />
                 </div>
