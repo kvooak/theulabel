@@ -50,7 +50,7 @@ export function ProductImageCarousel({ images, productName }: ProductImageCarous
       return;
     }
 
-    setDragX(_dragX);
+    setDragX(_dragX * 1.15);
   };
 
   const handleTouchEnd = () => {
@@ -123,7 +123,8 @@ export function ProductImageCarousel({ images, productName }: ProductImageCarous
           <div
             className="absolute inset-0 transition-transform ease-linear duration-200"
             style={{
-              transform: `translateX(calc(${translateX}% + ${dragX}px))`,
+              transform: `translate3d(calc(${translateX}% + ${dragX}px), 0, 0)`,
+              willChange: 'transform',
             }}
           >
             {/* Render all images in a row for carousel effect */}
