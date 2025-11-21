@@ -421,6 +421,10 @@
     inset: calc(var(--spacing) * 0);
   }
 
+  .inset-1 {
+    inset: calc(var(--spacing) * 1);
+  }
+
   .inset-x-0 {
     inset-inline: calc(var(--spacing) * 0);
   }

@@ -95,7 +95,7 @@ export interface ShopifySwatch {
 export interface ShopifyProductOptionValue {
   id: string;
   name: string;
-  swatch: ShopifySwatch;
+  swatch: ShopifySwatch | null;
 }
 
 export interface ShopifyProductOption {

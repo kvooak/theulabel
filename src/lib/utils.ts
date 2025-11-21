@@ -122,8 +122,8 @@ export function mapProductOptions(options: ShopifyProductOption[]): ProductOptio
           option.colors.push({
             id: color.id,
             name: color.name,
-            hex: color.swatch.color,
-            image: color.swatch.image?.previewImage.url ?? null,
+            hex: color.swatch?.color || '',
+            image: color.swatch?.image?.previewImage.url ?? null,
           });
         });
         break;

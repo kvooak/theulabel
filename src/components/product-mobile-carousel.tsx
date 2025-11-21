@@ -21,7 +21,6 @@ export function ProductImageCarousel({ images, productName }: ProductImageCarous
   const [dragX, setDragX] = useState(0);
   // const [isDragging, setIsDragging] = useState(false);
   const [translateX, setTranslateX] = useState<number>(100); // percent of image width
-  const [imageGapOffsetX, setImageGapOffsetX] = useState<number>(0); // pixels
 
   const [threshold] = useState(window.innerWidth / 5);
 
@@ -65,20 +64,20 @@ export function ProductImageCarousel({ images, productName }: ProductImageCarous
   };
 
   useEffect(() => {
-    let _imageGapOffsetX;
+    // let _imageGapOffsetX;
+    //
+    // const atFirst = currentIndex === 0;
+    // const atLast = currentIndex === images.length - 1;
+    //
+    // if (atFirst) {
+    //   _imageGapOffsetX = 0;
+    // } else if (atLast) {
+    //   _imageGapOffsetX = -(images.length + 2) * 2;
+    // } else {
+    //   _imageGapOffsetX = -(currentIndex + 1.5) * 2;
+    // }
 
-    const atFirst = currentIndex === 0;
-    const atLast = currentIndex === images.length - 1;
-
-    if (atFirst) {
-      _imageGapOffsetX = 0;
-    } else if (atLast) {
-      _imageGapOffsetX = -(images.length + 2) * 2;
-    } else {
-      _imageGapOffsetX = -(currentIndex + 1.5) * 2;
-    }
-
-    setImageGapOffsetX(_imageGapOffsetX);
+    // setImageGapOffsetX(_imageGapOffsetX);
     setTranslateX(-currentIndex * 100);
   }, [currentIndex]);
 
@@ -124,13 +123,13 @@ export function ProductImageCarousel({ images, productName }: ProductImageCarous
           <div
             className="absolute inset-0 transition-transform ease-out duration-300"
             style={{
-              transform: `translateX(calc(${translateX}% + ${imageGapOffsetX}px + ${dragX}px))`,
+              transform: `translateX(calc(${translateX}% + ${dragX}px))`,
             }}
           >
             {/* Render all images in a row for carousel effect */}
-            <div className="flex h-full w-auto flex-grow gap-x-1">
+            <div className="flex h-full w-auto flex-grow">
               {images.map((image, index) => (
-                <div key={index} className="flex gap-x-[2px] min-w-full h-full relative">
+                <div key={index} className="flex min-w-full h-full relative">
                   <Image
                     src={image.url || "/placeholder.svg"}
                     alt={`${productName} - ${image.alt}`}
