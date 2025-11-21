@@ -121,7 +121,7 @@ export function ProductImageCarousel({ images, productName }: ProductImageCarous
           </button>
 
           <div
-            className="absolute inset-0 transition-transform ease-out duration-300"
+            className="absolute inset-0 transition-transform ease-linear duration-200"
             style={{
               transform: `translateX(calc(${translateX}% + ${dragX}px))`,
             }}
@@ -152,16 +152,18 @@ export function ProductImageCarousel({ images, productName }: ProductImageCarous
               variant="outline"
               className={cn(
                 "border-none outline-none shadow-none bg-transparent hover:bg-transparent hover:text-foreground/60 cursor-pointer font-semibold",
-                currentIndex === 0 && "text-foreground/60",
+                currentIndex === 0 && "text-foreground/30",
               )}
               aria-label="Previous image"
             >
               <ChevronLeft className="w-4 h-4" />
             </Button>
 
-            <span className="-ml-2 inline-flex w-8 justify-between text-[10px]">
-              <span className="w-3 text-left">{currentIndex + 1}</span>
-              <span className="w-3 text-left">/{images.length}</span>
+            <span className="ml-1 inline-flex w-8 text-[10px]">
+              <span>
+                <span className="w-3 text-left">{currentIndex + 1}</span>
+                <span className="w-3 text-left">/{images.length}</span>
+              </span>
             </span>
 
             <Button
@@ -169,7 +171,7 @@ export function ProductImageCarousel({ images, productName }: ProductImageCarous
               variant="outline"
               className={cn(
                 "border-none outline-none shadow-none bg-transparent hover:bg-transparent hover:text-foreground/60 cursor-pointer font-semibold",
-                currentIndex === images.length - 1 && "text-foreground/60",
+                currentIndex === images.length - 1 && "text-foreground/30",
               )}
 
               aria-label="Next image"
