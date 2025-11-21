@@ -39,7 +39,7 @@ export function CartNotification({ item, isVisible, onClose }: CartNotificationP
       )}
 
       <div
-        className={`fixed top-32 right-16 w-90 bg-background border-2 border-foreground/68 shadow-none z-50 transition-all duration-300 transform ${
+        className={`fixed top-12 self-center md:self-auto md:top-30 md:right-6 lg:top-32 lg:right-16 w-90 bg-background border-2 border-foreground/68 shadow-none z-50 transition-all duration-300 transform ${
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4 pointer-events-none"
         }`}
       >
