@@ -66,7 +66,7 @@ export function ShopHeader() {
       {/*  <p>New Drop coming soon.</p>*/}
       {/*</div>*/}
       <div className={cn(
-        "font-good-sans w-full bg-foreground tracking-wider text-background py-[10.5px] text-center text-xs italic duration-100",
+        "font-good-sans w-full bg-foreground tracking-wider text-background py-[10.5px] text-center text-xs italic duration-200",
         hideAnnouncement ? "-translate-y-full" : "translate-y-0",
       )}>
         <p>New collection coming 01.02.2026</p>
@@ -79,7 +79,7 @@ export function ShopHeader() {
           "font-good-sans sticky top-0 container mx-auto",
           hideAnnouncement ? "-translate-y-[37px]" : "translate-y-0",
           hideNav ? "-translate-y-[300%]" : "",
-          isMobile ? "duration-100" : "duration-300"
+          isMobile ? "duration-200" : "duration-300"
         )}
       >
         <div className="flex items-center justify-between my-4 relative">
