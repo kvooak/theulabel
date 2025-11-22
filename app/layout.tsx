@@ -2,6 +2,7 @@ import React, { ReactNode } from "react";
 import "./globals.css";
 import { ShopHeader } from "@/components/shop-header.tsx";
 import { CartProvider } from "@/lib/card-context.tsx";
+import { cn } from "@/lib/utils.ts";
 
 export const metadata = {
   title: "The U Label",
@@ -15,7 +16,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
     <head>
-      <link rel="stylesheet" href="https://use.typekit.net/abo7eot.css" />
       <title>THE U LABEL SHOP</title>
     </head>
     <body
@@ -23,7 +23,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         scrollbarWidth: "none",
         msOverflowStyle: "none",
       }}
-      className="font-good-sans subpixel-antialiased overflow-y-scroll bg-background text-foreground"
+      className={cn(
+        "font-good-sans subpixel-antialiased overflow-y-scroll bg-background text-foreground",
+        "min-h-screen bg-background",
+      )}
     >
     <style>
       {`
@@ -32,12 +35,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           }
         `}
     </style>
-    <div className="min-h-screen bg-background">
-      <CartProvider>
-        <ShopHeader />
-        {children}
-      </CartProvider>
-    </div>
+    <CartProvider>
+      <ShopHeader />
+      {children}
+    </CartProvider>
     </body>
     </html>
   );
