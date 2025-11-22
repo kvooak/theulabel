@@ -18,13 +18,17 @@ import { NavigationDropdown } from "@/components/ui/navigation-dropdown.tsx";
 import { useCart } from "@/lib/card-context.tsx";
 import useItemCount from "@/components/hooks/use-item-count.tsx";
 import { useEffect, useState } from "react";
+import useMobile from "@/components/hooks/use-mobile.tsx";
 
 export function ShopHeader() {
   const navItems = ["HOME", "SHOP", "NEW ARRIVALS"];
   const { items } = useCart();
   const itemCount = useItemCount(items);
 
+  const [hideAnnouncement, setHideAnnouncement] = useState(false);
   const [hideNav, setHideNav] = useState(false);
+
+  const [isMobile] = useMobile();
   const [lastY, setLastY] = useState(0);
 
   useEffect(() => {
@@ -34,15 +38,26 @@ export function ShopHeader() {
       const scrollingUp = currentY < lastY;
 
       // Stage 2 threshold (main nav)
-      if (scrollingDown && currentY > 88) setHideNav(true);
-      if (scrollingUp && currentY < 88) setHideNav(false);
+      if (isMobile) {
+        if (scrollingDown && currentY > 20) setHideAnnouncement(true);
+        if (scrollingUp && currentY < 20) setHideAnnouncement(false);
+
+        if (scrollingDown && currentY > 58) setHideNav(true);
+        if (scrollingUp && currentY < 58) setHideNav(false);
+      } else {
+        if (scrollingDown && currentY > 20) setHideAnnouncement(true);
+        if (scrollingUp && currentY < 20) setHideAnnouncement(false);
+
+        if (scrollingDown && currentY > 112) setHideNav(true);
+        if (scrollingUp && currentY < 112) setHideNav(false);
+      }
 
       setLastY(currentY);
     };
 
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [lastY]);
+  }, [lastY, isMobile]);
 
   return (
     <header className="sticky top-0 z-50">
@@ -50,15 +65,20 @@ export function ShopHeader() {
       {/*<div className="font-good-sans w-full bg-background text-foreground py-[10.5px] text-center text-xs italic">*/}
       {/*  <p>New Drop coming soon.</p>*/}
       {/*</div>*/}
-      {/*<div className="font-good-sans w-full bg-foreground text-background py-[10.5px] text-center text-xs italic duration-300">*/}
-      {/*  <p>Chat with us by following the link →</p>*/}
-      {/*</div>*/}
+      <div className={cn(
+        "font-good-sans w-full bg-foreground text-background py-[10.5px] text-center text-xs italic duration-100",
+        hideAnnouncement ? "-translate-y-full" : "translate-y-0",
+      )}>
+        <p>Chat with us by following the link →</p>
+      </div>
 
       {/* Main navigation */}
       <div
         className={cn(
-          "font-good-sans sticky top-0 container mx-auto duration-300",
-          hideNav ? "-translate-y-full" : "translate-y-0",
+          "font-good-sans sticky top-0 container mx-auto",
+          hideAnnouncement ? "-translate-y-[37px]" : "translate-y-0",
+          hideNav ? "-translate-y-[300%]" : "",
+          isMobile ? "duration-100" : "duration-300"
         )}
       >
         <div className="flex items-center justify-between my-4 relative">
@@ -104,7 +124,8 @@ export function ShopHeader() {
             <div className="md:hidden">
               <Sheet>
                 <SheetTrigger asChild>
-                  <Button variant="outline" size="sm" className="bg-transparent border-none flex items-center gap-1 text-xs">
+                  <Button variant="outline" size="sm"
+                          className="bg-transparent border-none flex items-center gap-1 text-xs">
                     <Menu className="h-4 w-4" />
                     MENU
                   </Button>

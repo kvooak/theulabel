@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { Button } from "@/components/ui/button.tsx";
 import type { ProductFullData, ProductVariant } from "@/types/shopify.ts";
 import { cn, formatPrice } from "@/lib/utils.ts";
 import Link from "next/link";
 import { AddToCartButton } from "@/components/add-to-card-button.tsx";
+import useMobile from "@/components/hooks/use-mobile.tsx";
 
 interface ProductSpecificationsProps {
   product: ProductFullData;
@@ -29,8 +30,35 @@ export default function ProductSpecifications({ product, productsBySku }: Produc
     ) || product.variants[0];
   }, [selectedSize, selectedColor, product.variants]);
 
+
+  const [isMobile] = useMobile();
+  const [lastY, setLastY] = useState(0);
+  const [isFixed, setIsFixed] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentY = window.scrollY;
+      const scrollingDown = currentY > lastY;
+      const scrollingUp = currentY < lastY;
+
+      // Stage 2 threshold (main nav)
+      if (!isMobile) {
+        if (scrollingDown && currentY > 112) setIsFixed(true);
+        if (scrollingUp && currentY < 112) setIsFixed(false);
+      }
+
+      setLastY(currentY);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [lastY, isMobile]);
+
   return (
-    <div className="p-12 pt-2 md:p-0 flex flex-col w-full lg:w-1/3 gap-4 md:gap-8">
+    <div className={cn(
+      "h-full px-18 md:px-12 md:py-0 flex flex-col gap-4 md:gap-8",
+      isFixed ? "md:fixed md:top-26 px-12" : ""
+    )}>
       {/* Product Title and ID */}
       <div className="font-serif flex flex-col gap-1">
         <h1 className="text-4xl italic text-foreground">{product.title}</h1>
@@ -102,7 +130,7 @@ export default function ProductSpecifications({ product, productsBySku }: Produc
         productAvailability={selectedVariant.available}
         selectedSize={selectedSize}
         selectedColor={selectedColor}
-        className="mx-auto mt-2 md:mt-0 md:mx-0 uppercase transition-none font-good-sans font-thin text-xs w-3/4 md:w-2/3 bg-foreground cursor-pointer hover:bg-primary/85 text-background tracking-widest py-6 rounded-full"
+        className="mx-auto mt-2 md:mt-0 md:mx-0 uppercase transition-none font-good-sans font-thin text-xs w-3/4 bg-foreground cursor-pointer hover:bg-primary/85 text-background tracking-widest py-6 rounded-full"
       />
     </div>
   );
