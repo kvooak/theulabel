@@ -66,10 +66,11 @@ export function ShopHeader() {
       {/*  <p>New Drop coming soon.</p>*/}
       {/*</div>*/}
       <div className={cn(
-        "font-good-sans w-full bg-foreground text-background py-[10.5px] text-center text-xs italic duration-100",
+        "font-good-sans w-full bg-foreground tracking-wider text-background py-[10.5px] text-center text-xs italic duration-100",
         hideAnnouncement ? "-translate-y-full" : "translate-y-0",
       )}>
-        <p>Chat with us by following the link →</p>
+        <p>New collection coming 01.02.2026</p>
+        {/*→*/}
       </div>
 
       {/* Main navigation */}
